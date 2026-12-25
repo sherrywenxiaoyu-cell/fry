@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>穿越亚洲炸鸡之旅</title><meta name="robots" content="noindex,nofollow"><meta name="description" content="开局一把转椅，回家全靠卖炸鸡。十座城市，八种结局。你能带着多少钱回上海？"><meta property="og:title" content="穿越亚洲炸鸡之旅"><meta property="og:description" content="和小岩、陆砚一起逛街找线索，研发招牌炸鸡。"><meta property="og:image" content="https://sherrywenxiaoyu-cell.github.io/fry/cover.jpg"><meta property="og:type" content="website"><meta name="theme-color" content="#281624"><link rel="icon" href="data:,"><link rel="preload" as="image" href="./a/a763890a3100e5ba.webp"><link rel="preload" as="image" href="./a/d641babd1b6ef3a7.webp"><link rel="preload" as="image" href="./a/566465a59f61c003.webp"><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>穿越亚洲炸鸡之旅</title><meta name="robots" content="noindex,nofollow"><meta name="description" content="开局一把转椅，回家全靠卖炸鸡。十座城市，八种结局。你能带着多少钱回上海？"><meta property="og:title" content="穿越亚洲炸鸡之旅"><meta property="og:description" content="和小岩、陆砚一起逛街找线索，研发招牌炸鸡。"><meta property="og:image" content="https://sherrywenxiaoyu-cell.github.io/fry/cover.jpg"><meta property="og:image:width" content="1672"><meta property="og:image:height" content="941"><meta property="og:image:alt" content="小岩坐着转椅飞进新加坡街市"><meta property="og:type" content="website"><meta name="theme-color" content="#281624"><link rel="icon" href="data:,"><link rel="preload" as="image" href="./a/709b12184aded1e1.jpg"><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--ink:#141122;--milk:#fff4d9;--tea:#ffc87b;--sun:#ffdfa8;--font:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",serif;--accent:#e6ac62;--glass:linear-gradient(126deg,#291b2bf5,#191729eb 60%,#372334eb);--fine:1px solid #efc88b80;--edge:clamp(16px,4vw,76px)}
 html,body{margin:0;background:var(--ink);color:var(--milk);font:16px/1.65 "PingFang SC","Hiragino Sans GB","Microsoft Yahei",sans-serif;overflow:hidden}
 button{font:inherit;cursor:pointer;background:none;border:0;color:inherit;touch-action:manipulation;padding:0;transition:background-color .16s,box-shadow .18s,transform .16s,border-color .2s}
@@ -2136,6 +2136,52 @@ button:disabled{opacity:.53;cursor:default}
 }
 @media(max-height:530px){.postTools{padding:2px}.postTools small{display:none}.postTools div{gap:5px}.postTools button{padding:6px 8px;min-height:30px}.shareTrip .postTools p{margin:3px 0 6px}}
 
+
+/* Cover art. Keep the flying chick and the startled cook in frame. */
+#app.launchScreen #wall{background-size:cover;background-position:50% 43%;filter:blur(19px) brightness(.64);transform:scale(1.11)}
+#app.launchScreen #play:before{background:none!important}
+.chairPoster{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#34132a24,transparent 20%,transparent 60%,#1d0c1e8c 88%,#160c20cf),var(--arrive) center 35% / cover no-repeat}
+@media (orientation:landscape){
+ #app.launchScreen .launch{left:41%;width:43%;top:auto;bottom:8.8%;transform:none;display:flex;justify-content:center;align-items:center;gap:2vw}
+ #app.launchScreen .launch h1{position:absolute;left:-40vw;bottom:-5.8dvh;width:min(40vw,61dvh);margin:0;transform:rotate(-5deg)}
+ #app.launchScreen .playGold{min-width:0;white-space:nowrap;flex-shrink:0;font-size:clamp(15px,min(2.05vw,4.15dvh),33px);padding:.42em 1.1em}
+ #app.launchScreen .moreModes{margin:0;gap:1vw}
+ #app.launchScreen .freeMode{white-space:nowrap;font-size:clamp(12px,1.45vw,21px);padding:.57em 1.26em}
+ #app.launchScreen .launch>small{top:calc(100% + 1.8dvh);font-size:clamp(11px,1.85dvh,18px)}
+}
+@media(min-aspect-ratio:2/1){
+ .chairPoster{background-position:center,center 30%;background-size:cover,cover}
+ #app.launchScreen .launch{left:34%;width:49%}
+ #app.launchScreen .launch h1{left:-33vw;width:63dvh}
+}
+@media(orientation:landscape) and (max-aspect-ratio:3/2){
+ .chairPoster{background:linear-gradient(180deg,#1c11244a,transparent 15%,transparent 59%,#1f0f22c9 87%,#200e1df5),var(--arrive) center 3% / 100vw auto no-repeat}
+ #app.launchScreen .launch{bottom:10%;width:58%;left:40%}
+}
+@media(orientation:portrait){
+ #app.launchScreen #wall{filter:blur(22px) brightness(.65) saturate(1.2)}
+ .chairPoster{inset:0;background:linear-gradient(180deg,#27121d91,transparent 18%,transparent 39%,#35111ea8 63%,#170d20f5 93%)}
+ .chairPoster:before{content:'';position:absolute;top:12%;right:0;width:max(100vw,min(111vw,74dvh));aspect-ratio:1672/941;background:var(--arrive) center/100% 100% no-repeat;mask-image:linear-gradient(transparent 0%,black 14%,black 79%,transparent 100%);-webkit-mask-image:linear-gradient(transparent 0%,black 14%,black 79%,transparent 100%)}
+ #app.launchScreen .launch{width:min(99vw,52dvh);bottom:max(10%,env(safe-area-inset-bottom))}
+}
+@media(orientation:portrait) and (min-aspect-ratio:3/4){
+ .chairPoster:before{top:6%}
+ #app.launchScreen .launch{width:48dvh;bottom:7%}
+}
+
+
+@media (orientation:portrait) and (max-aspect-ratio:1/2){
+ .chairPoster:before{top:14%}
+ #app.launchScreen .launch{bottom:13%}
+}
+@media(orientation:portrait) and (min-aspect-ratio:3/5) and (max-aspect-ratio:3/4){
+ .chairPoster:before{top:8%}
+ #app.launchScreen .launch{width:min(93vw,48dvh);bottom:8%}
+}
+@media (orientation:landscape) and (max-aspect-ratio:6/5){
+ .chairPoster{background-position:center,center 13%}
+ #app.launchScreen .launch{bottom:12%}
+}
 </style></head><body><div id="app"></div><dialog id="sheet"></dialog><audio id="theme"></audio><script>'use strict';const images={"shop":"./a/23409a80e570ea5d.webp","wing0":"./a/54e5bbf586f253aa.webp","wing1":"./a/e53c1fd326564a07.webp","wing2":"./a/26ec1867dd6959fc.webp","wing3":"./a/21cf894d1b0d03cf.webp","wing4":"./a/47a1137dafe1a6db.webp","wing5":"./a/2c8531779e5c4341.webp","wing6":"./a/16647690ba88148a.webp","wing7":"./a/e20cbc979238297a.webp","wing8":"./a/c27b4e434f2680a1.webp","wing9":"./a/1e078c19fc6ef3bf.webp","wing10":"./a/d1789869c95de3e5.webp","wing11":"./a/21f4b9452250369c.webp","wing12":"./a/7d8e8ccd95fc7800.webp","wing13":"./a/315c728f50f87d80.webp","wing14":"./a/f77aafd58a55768e.webp","ga0":"./a/3ffb9ab66cf628f7.webp","ga1":"./a/9416ddd5c1d0cbaa.webp","ga2":"./a/42c5e250572c51f7.webp","ga3":"./a/f376d3fac1b4b7b1.webp","ga4":"./a/ae41ea951f39a4d5.webp","ga5":"./a/f67ab2c68c7999b0.webp","ga6":"./a/e85f581206be26a5.webp","ga7":"./a/549729fc82885828.webp","ga8":"./a/2ec5f7bc14d3b1ab.webp","ga9":"./a/e812439678833fbc.webp","ga10":"./a/b70eb5287d896d12.webp","ga11":"./a/8c641918edd8e536.webp","ga12":"./a/48e4e7464227cb37.webp","ga13":"./a/957ddabf29dea748.webp","ga14":"./a/8c1528fe683f62d3.webp","ga15":"./a/c3750dcd8ad96bf0.webp","ga16":"./a/cad641173d1e7ea4.webp","ga17":"./a/f5f45b279babc09d.webp","ga18":"./a/194432ac02d71b32.webp","ga19":"./a/3c7d4c2d78849824.webp","ga20":"./a/c6410b6438ef1e56.webp","ga21":"./a/e43de52b117f8238.webp","ga22":"./a/af3ae25a9eaf7752.webp","ga23":"./a/871ca6a1b1408c8d.webp","ga24":"./a/f9ba0e5f923098b4.webp","gb0":"./a/60b1dcff2e907a08.webp","gb1":"./a/d62485c22acc8a91.webp","gb2":"./a/27f4ac8ede87fa4a.webp","gb3":"./a/df2e317b94e9aded.webp","gb4":"./a/ac788de02a99d855.webp","gb5":"./a/3108256b0128ed80.webp","gb6":"./a/ef2a6b4b8d50aa59.webp","gb7":"./a/9feffd891eb12a7c.webp","gb8":"./a/7c590213f7a1ec44.webp","gb9":"./a/cf7caf690d2bce17.webp","gb10":"./a/bf91e7447ae16765.webp","gb11":"./a/e82b8992323341eb.webp","gb12":"./a/e043b365d63c8690.webp","gb13":"./a/d19849138e221b19.webp","gb14":"./a/444b5ab42daaaf61.webp","gb15":"./a/fed305fa56ca7ef7.webp","gb16":"./a/605d4de47acd9197.webp","gb17":"./a/fd92838c840d375a.webp","gb18":"./a/00aaf45aead9a0e1.webp","gb19":"./a/1c013a8b9e8c4f39.webp","gb20":"./a/c2bb8051d855fa7a.webp","gb21":"./a/85b02943ff1456b6.webp","gb22":"./a/3e3f0035d7816015.webp","gb23":"./a/a8a16ff140df4dfc.webp","gb24":"./a/8196993f77a3f11b.webp","base0":"./a/967e7908b1728511.webp","base1":"./a/0369893c678676b8.webp","base2":"./a/ad15e31c8d80ec91.webp","base3":"./a/393cb7a569959f7a.webp","base4":"./a/3ac2f2422447d8ea.webp","base5":"./a/2ace5ebf310be206.webp","base6":"./a/6963b91dc54aef9f.webp","base7":"./a/cee25ed93deab244.webp","base8":"./a/1c12b6f84711c01a.webp","base9":"./a/85121b1f7ef9f2aa.webp","base10":"./a/ccdaaf04a8ebf84d.webp","sets0":"./a/9d02bd152cbf4658.webp","sets1":"./a/a763890a3100e5ba.webp","sets2":"./a/0d950b99f707f7e4.webp","sets3":"./a/acdb443ebb70f8c5.webp","lu0":"./a/6fff5bac1ad90687.webp","lu1":"./a/84799fc5b52d9ee5.webp","lu2":"./a/f0a3218b9a3fbdac.webp","lu3":"./a/fcde68c86a50a059.webp","lu4":"./a/4711df838e59052c.webp","lu5":"./a/76dba447d1a5d061.webp","lu6":"./a/9b2004231ce67c5c.webp","lu7":"./a/566465a59f61c003.webp","lu8":"./a/e4e6d61718497fa4.webp","lu9":"./a/ec36aaebfdb51dcb.webp","lu10":"./a/a2c67cd5720b6660.webp","lu11":"./a/549fbfe688e502b3.webp","sherry0":"./a/4641511a9bec47de.webp","sherry1":"./a/b5accae90c048b1e.webp","sherry2":"./a/cb31756e2a7bfbf4.webp","sherry3":"./a/066a8c439c045ffe.webp","sherry4":"./a/18fc524f64ca1816.webp","sherry5":"./a/72de8b9aa9ed2915.webp","sherry6":"./a/e7c801b887c7b558.webp","sherry7":"./a/d641babd1b6ef3a7.webp","sherry8":"./a/a15eaefbd96f401b.webp","sherry9":"./a/fbb16641636f1c1d.webp","sherry10":"./a/1d812cbfde3a10ef.webp","sherry11":"./a/ded78faadf0412b2.webp","tool0":"./a/55faf52488221cd5.webp","tool1":"./a/0ea479da6cc28f20.webp","tool2":"./a/1512121b1c1d2b88.webp","tool3":"./a/1b43047c3a70c2df.webp","tool4":"./a/27cf9aab73b2d945.webp","tool5":"./a/ea00584cb6c57320.webp","tool6":"./a/036152f13d26d6d2.webp","tool7":"./a/5fabb052b6519721.webp","tool8":"./a/bd4463236756da32.webp","raw0":"./a/fc2b3d30d2a5c7c3.webp","raw1":"./a/48d86cfefb320573.webp","raw2":"./a/4ea77c8ae9c56fd0.webp","raw3":"./a/888d1d058659f210.webp","raw4":"./a/eab69e40c60b0773.webp","raw5":"./a/c989ba40f305fec3.webp","raw6":"./a/808634143abfbbd4.webp","raw7":"./a/a3f947f3bdb13234.webp","raw8":"./a/ae273ff986062c0d.webp","raw9":"./a/fe0a7b729bc1111f.webp","raw10":"./a/7e6cbcece6bf91d7.webp","raw11":"./a/2146ae8d53bcb26b.webp","raw12":"./a/eca533dc08759313.webp","raw13":"./a/f40ad3b00018ddf1.webp","raw14":"./a/b07769daa540ce98.webp","scene":"./a/569e49f638b86867.jpg","arrive":"./a/709b12184aded1e1.jpg","cityeast":"./a/6f0dfec18333adaa.jpg","citysea":"./a/830b29165860f26e.jpg","citylast":"./a/2918c27eb8e7dbb6.jpg","vShop0":"./a/7eddf78a16bc1629.jpg","vShop1":"./a/c31f5c9a62f25939.jpg","pieces":"./a/9ddf99a2b857564a.png"};
 /*The MIT License
 
@@ -2438,13 +2484,13 @@ function titlePage(){
  trialBack=null;episodeMode=false;
  R=readSave(disk);const exists=!!R;if(!R)startDay();
  const label=!exists?'故事模式':R.at==='ending'?'回看结局':'继续冒险';
- scene('sets1',`<section class="coverCast">${actorSlot('lu','coverLu')}${actorSlot('sherry','coverShe')}</section>
+ scene('arrive',`<div class="chairPoster" role="img" aria-label="小岩连人带转椅冲进新加坡街市，一只小黄鸡从脚边弹了起来"></div>
  <div class="launch"><h1 aria-label="${gameName}">${emblem()}</h1>
  ${btn('<i></i>'+label+'<i></i>',exists?'continueStory()':'newStory()','playGold','start')}
  <div class="moreModes">${btn('自由经营','shopLobby()','freeMode','freeMode')+btn('首尔番外','previewEpisode()','freeMode alt','bonusFilm')}</div>
  ${exists?'<small>'+ (R.at==='ending'?'上海 · 通关纪念册':!R.crossed?'上海 · 序章':allStamps()?'上海 · 归程':(R.at==='atlas'?labelAt(wins()):M().town)+' · '+wins()+'/10')+'</small>':''}</div>
  <nav class="coverNav">${exists?btn("回看穿越","watchIntro()","screenTest","replaySpin"):""}${btn("快速试玩","quickStart()","screenTest","tryTokyo")}${dot(muted?'mute':'vol','声音设置','sound()','audioCover')}${dot('menu','游戏菜单','titleMenu()','titleMenu')}</nav>`,'coverpage launchScreen');
- actCharacter(document.querySelector('.coverLu'),'poster');actCharacter(document.querySelector('.coverShe'),'poster')
+
 }
 
 const svgSymbols={menu:'M4 4h16v16H4z M8 8h8 M8 12h8 M8 16h4',chat:'M3 4h18v13H11l-6 4 1-4H3z M8 10h.3 M12 10h.3 M16 10h.3',receipt:'M5 2l3 2 4-2 4 2 3-2v20l-4-2-3 2-4-2-3 2z M8 9h8 M8 13h8 M8 17h4',taste:'M9 2h6v5l4 5v9H5v-9l4-5z M5 14h14',pan:'M4 11a6 6 0 1 0 12 0z M16 12l6-3 M7 7q-2-2 0-4 M12 7q-2-2 0-4',pin:'M13 2L5 10l4 1-2 5 2 2 5-2 1 4 7-8z M7 17l-5 5',bag:'M6 6h12l2 15H4z M9 7V5a3 3 0 1 1 6 0v2 M4 13h16',shoe:'M5 3v10Q5 17 10 17H20V13L12 9V3Z M5 21h15',arrow:'M4 12h16M13 5l7 7-7 7',back:'M20 12H4M11 5l-7 7 7 7'};
