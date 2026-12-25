@@ -2527,6 +2527,97 @@ button.pSlip:disabled{opacity:1;filter:none}
 .quickTrip .roamSpot[hidden]{display:none!important}
 @media(max-height:470px){.slipper{font-size:12px}.pEnd .pSeal{margin-bottom:0;padding:3px 10px}.quickTrip .pShell.pEnd .pShow{gap:5px}}
 
+
+/* The navigator lives in the existing HUD, outside the playing surface. */
+#app .travelHUD nav{align-items:center;flex-shrink:0}
+.travelHUD .location{min-width:0;margin-right:6px}
+.travelHUD .location :is(span,strong){white-space:nowrap;display:block;text-overflow:ellipsis;overflow:hidden}
+#app button.gateButton{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:41px;width:auto;min-width:68px;padding:0 13px;border-radius:50px;background:#271e31d9;color:#ffe4ad;border:1px solid #ffc77a8c;white-space:nowrap;font:700 15px/1 system-ui,sans-serif;box-shadow:0 2px 12px #361c2730}
+#app button.gateButton svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round}
+#app .travelHUD button.botBadge,#sheet button.botBadge{display:grid;place-items:center;position:relative;overflow:visible;height:44px;width:46px;min-width:42px;flex:none;border-radius:100%;padding:0;border:1px solid #b5fff8ab;background:radial-gradient(#25bdc575,#31213be6);box-shadow:0 2px 12px #37253254;isolation:isolate}
+.botBadge>canvas{position:absolute;pointer-events:none;top:-18%;left:-12%;width:126%;height:136%;filter:drop-shadow(0 1px 3px #30173594);animation:pilotBob 3s infinite ease-in-out}
+.botBadge>i{display:grid;place-items:center;position:absolute;right:-4px;bottom:-2px;background:#a1fff0;border-radius:20px;width:17px;height:17px;font:900 13px/1 system-ui,sans-serif;color:#0d4249;border:1px solid #0e353f}
+.botBadge>.haloText{background:#183341e8;color:#bbfff9;position:absolute;top:115%;left:50%;transform:translateX(-50%);font:650 12px/1 system-ui,sans-serif;white-space:nowrap;padding:6px 9px;border-radius:18px;animation:hideHalo .4s 4s both;pointer-events:none}
+#sheet .panelHead:has(.botBadge){gap:12px}
+#sheet .panelHead:has(.botBadge) h2{font-size:clamp(16px,4.5vw,22px);margin-right:auto}
+#insideTip{border-left:3px solid #81f9e0;color:#c7fff6;padding:7px 12px;background:#33959e26;font-size:15px;margin-bottom:12px}
+@keyframes pilotBob{0%,100%{translate:0 1px;rotate:-4deg}50%{translate:0 -3px;rotate:4deg}}
+@keyframes hideHalo{from{opacity:1}to{opacity:0;visibility:hidden}}
+#sheet:has(.pilotCoach),#sheet:has(.gateSheet){color:#fff3dd;background:radial-gradient(ellipse at 48% 10%,#235261,#192233 55%,#221c30);border:1px solid #9ad9d39e;border-radius:26px;max-height:92dvh;width:min(92vw,420px)}
+#sheet:has(.gateSheet){width:min(94vw,536px)}
+#sheet:has(:is(.pilotCoach,.gateSheet)) .panelHead{background:#1a2837e8;color:#ffe3ab;padding:11px 16px 11px 20px;border-bottom:1px solid #91fcef33}
+#sheet:has(:is(.pilotCoach,.gateSheet)) h2{font-size:20px}
+#sheet:has(:is(.pilotCoach,.gateSheet)) .modalbody{padding:13px 18px 18px}
+.pilotCoach{text-align:center}
+.coachOrb{width:min(153px,22dvh);aspect-ratio:1;margin:4px auto 12px;position:relative;border:1px dashed #91e6db80;border-radius:100%;background:radial-gradient(#53e7d868,transparent 70%)}
+.coachOrb canvas{position:absolute;top:-12%;left:-10%;width:120%;height:126%;filter:drop-shadow(0 8px 11px #34183790);animation:pilotBob 3s ease-in-out infinite}
+.pilotCoach small{font-weight:bold;font-size:15px;color:#a4f7e6;letter-spacing:.04em}
+#sheet #answerLine{margin:9px auto 21px;max-width:21em;line-height:1.62;font-size:clamp(16px,4.8vw,18px);text-wrap:pretty}
+.coachActions{display:flex;gap:10px}
+.coachActions button{flex:1;font-weight:700;font-size:15px;border-radius:26px;background:#ffffff09;border:1px solid #e3fffd61;min-height:45px;color:#d1fff9}
+.coachActions .backToPan{background:linear-gradient(#fff1b4,#ffbf67);border:1px solid #ffda90;color:#632f20}
+.gateGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.gateSheet header{display:flex;align-items:center;justify-content:space-between;color:#aaffe8;font-size:14px;margin-bottom:10px}
+.gateSheet header span{color:#e2eeef;font-size:13px}
+.gateCard{margin:0;position:relative;isolation:isolate;display:flex;align-items:end;justify-content:flex-start;text-align:left;overflow:hidden;border:1px solid #ffecbd61;border-radius:12px;min-height:clamp(67px,10.7dvh,100px);padding:8px 10px;background:#221629}
+.gateCard .gateArt,.gateCard:before{position:absolute;inset:0;pointer-events:none;z-index:-2}
+.gateArt .streetFx{display:none}
+.gateArt .liveWorld{container-type:size}
+.gateCard:before{content:'';z-index:-1;background:linear-gradient(78deg,#150d24f0 0%,#21162b89 60%,#121d2e12)}
+.gateNumber{position:absolute;right:8px;top:5px;line-height:1.3;font:750 12px/1.5 system-ui;color:#ffffeb;text-shadow:0 1px 3px #150c28;background:#22182daa;border-radius:20px;padding:0 6px}
+.gateTown{display:grid;gap:4px}
+.gateTown b{font:800 clamp(17px,4.65vw,21px)/1.25 var(--font);text-shadow:0 2px 4px #170b1a;color:#fff2d0}
+.gateTown small{font-size:13px;line-height:1.3;color:#fff}
+.gateCard i{position:absolute;right:8px;bottom:8px;width:22px;line-height:22px;color:#104431;text-align:center;font-weight:900;font-style:normal;background:#8cf8d4;border-radius:99px}
+.gateCard.gateHere{border:2px solid #ffda81;box-shadow:0 0 10px #fcc68130}
+.gateHere .gateTown small{color:#ffd277;font-weight:bold}
+.gateSaved .gateTown small{color:#98ffe9;font-weight:bold}
+.gateSheet p:last-child{color:#dae7e8;line-height:1.55;margin:11px 0 0;font-size:13px;text-align:center}
+#firstSlip{display:none}
+.isOrder #firstSlip{display:grid;gap:3px;background:linear-gradient(160deg,#fff8dd,#ffe3ad);border-radius:6px 6px 15px 6px;color:#6c3928;font-size:14px;line-height:1.45;padding:10px 13px;margin-top:12px;animation:airText .36s}
+.isOrder #firstSlip b{font-size:16px}
+.isOrder .airLine{min-height:0}
+.isOrder .airLine p{margin:4px 0}
+@media(max-width:620px){
+ #app .travelHUD nav{gap:6px}
+ #app .travelHUD #audio{display:none}
+ #app .travelHUD .botBadge,#sheet .panelHead button.botBadge{width:40px;height:40px}
+ #app button.gateButton{min-width:0;gap:4px;padding:0 10px;height:39px;font-size:14px}
+ #app button.gateButton svg{width:16px;height:16px}
+ #app .travelHUD .location{padding-inline:6px 1px;margin-right:4px;max-width:calc(100% - 176px)}
+ #app .travelHUD .location strong{font-size:clamp(14px,4.15vw,17px)}
+ #app .travelHUD .location span{font-size:11px;letter-spacing:.02em}
+ #app .travelHUD #storeLedger{display:none}
+ #app .travelHUD :is(#history,#auto){display:none}
+ #app .coverNav{gap:5px}
+ #app .coverNav #tryTokyo{display:none}
+ #sheet:has(.gateSheet) .modalbody{padding:10px 12px 14px}
+ #sheet:has(.gateSheet) .panelHead{padding:8px 13px 8px 16px}
+ .gateGrid{gap:7px}
+}
+@media(max-height:685px){
+ .gateCard{min-height:clamp(57px,10.9dvh,72px);padding:6px 9px}
+ .gateTown{gap:2px}.gateTown b{font-size:16px}.gateTown small,.gateSheet p:last-child{font-size:12px}
+ .isOrder #firstSlip{font-size:12px;padding:6px 9px;margin-top:7px}
+ .isOrder #firstSlip b{font-size:14px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ #sheet:has(.gateSheet){width:min(94vw,850px)}.gateGrid{grid-template-columns:repeat(5,1fr)}
+ .gateCard{min-height:76px}.gateNumber{top:2px;right:3px;font-size:10px}.gateCard i{right:2px;bottom:2px;width:14px;line-height:14px}
+ #sheet:has(.gateSheet) .panelHead{padding:4px 14px}
+ #sheet:has(.gateSheet) .modalbody{padding:5px 10px 7px}
+ .gateSheet header{margin-bottom:4px}
+ .gateSheet p:last-child{margin-top:6px}.gateSheet br{display:none}
+ .coachOrb{float:left;margin-right:16px;width:104px}
+ .coachActions{clear:both}
+ #app .airShow.isOrder .transmission,.airShow.isOrder .transmission{padding:10px}
+ .isOrder .airLine{padding-top:3px}.isOrder .airLine p{line-height:1.28}
+ .isOrder .airDots{margin:6px 0}.isOrder .airStrip{font-size:11px}
+ .isOrder #firstSlip{padding:5px 7px;gap:0;font-size:11px}
+ .isOrder #firstSlip b{font-size:12px}
+ .travelHUD .botBadge>.haloText{display:none}
+}
+@media(prefers-reduced-motion:reduce){.botBadge>canvas,.coachOrb canvas{animation:none}.haloText{display:none}}
 </style></head><body><div id="app"></div><dialog id="sheet"></dialog><audio id="theme"></audio><script>'use strict';const images={"shop":"./a/23409a80e570ea5d.webp","wing0":"./a/54e5bbf586f253aa.webp","wing1":"./a/e53c1fd326564a07.webp","wing2":"./a/26ec1867dd6959fc.webp","wing3":"./a/21cf894d1b0d03cf.webp","wing4":"./a/47a1137dafe1a6db.webp","wing5":"./a/2c8531779e5c4341.webp","wing6":"./a/16647690ba88148a.webp","wing7":"./a/e20cbc979238297a.webp","wing8":"./a/c27b4e434f2680a1.webp","wing9":"./a/1e078c19fc6ef3bf.webp","wing10":"./a/d1789869c95de3e5.webp","wing11":"./a/21f4b9452250369c.webp","wing12":"./a/7d8e8ccd95fc7800.webp","wing13":"./a/315c728f50f87d80.webp","wing14":"./a/f77aafd58a55768e.webp","ga0":"./a/3ffb9ab66cf628f7.webp","ga1":"./a/9416ddd5c1d0cbaa.webp","ga2":"./a/42c5e250572c51f7.webp","ga3":"./a/f376d3fac1b4b7b1.webp","ga4":"./a/ae41ea951f39a4d5.webp","ga5":"./a/f67ab2c68c7999b0.webp","ga6":"./a/e85f581206be26a5.webp","ga7":"./a/549729fc82885828.webp","ga8":"./a/2ec5f7bc14d3b1ab.webp","ga9":"./a/e812439678833fbc.webp","ga10":"./a/b70eb5287d896d12.webp","ga11":"./a/8c641918edd8e536.webp","ga12":"./a/48e4e7464227cb37.webp","ga13":"./a/957ddabf29dea748.webp","ga14":"./a/8c1528fe683f62d3.webp","ga15":"./a/c3750dcd8ad96bf0.webp","ga16":"./a/cad641173d1e7ea4.webp","ga17":"./a/f5f45b279babc09d.webp","ga18":"./a/194432ac02d71b32.webp","ga19":"./a/3c7d4c2d78849824.webp","ga20":"./a/c6410b6438ef1e56.webp","ga21":"./a/e43de52b117f8238.webp","ga22":"./a/af3ae25a9eaf7752.webp","ga23":"./a/871ca6a1b1408c8d.webp","ga24":"./a/f9ba0e5f923098b4.webp","gb0":"./a/60b1dcff2e907a08.webp","gb1":"./a/d62485c22acc8a91.webp","gb2":"./a/27f4ac8ede87fa4a.webp","gb3":"./a/df2e317b94e9aded.webp","gb4":"./a/ac788de02a99d855.webp","gb5":"./a/3108256b0128ed80.webp","gb6":"./a/ef2a6b4b8d50aa59.webp","gb7":"./a/9feffd891eb12a7c.webp","gb8":"./a/7c590213f7a1ec44.webp","gb9":"./a/cf7caf690d2bce17.webp","gb10":"./a/bf91e7447ae16765.webp","gb11":"./a/e82b8992323341eb.webp","gb12":"./a/e043b365d63c8690.webp","gb13":"./a/d19849138e221b19.webp","gb14":"./a/444b5ab42daaaf61.webp","gb15":"./a/fed305fa56ca7ef7.webp","gb16":"./a/605d4de47acd9197.webp","gb17":"./a/fd92838c840d375a.webp","gb18":"./a/00aaf45aead9a0e1.webp","gb19":"./a/1c013a8b9e8c4f39.webp","gb20":"./a/c2bb8051d855fa7a.webp","gb21":"./a/85b02943ff1456b6.webp","gb22":"./a/3e3f0035d7816015.webp","gb23":"./a/a8a16ff140df4dfc.webp","gb24":"./a/8196993f77a3f11b.webp","base0":"./a/967e7908b1728511.webp","base1":"./a/0369893c678676b8.webp","base2":"./a/ad15e31c8d80ec91.webp","base3":"./a/393cb7a569959f7a.webp","base4":"./a/3ac2f2422447d8ea.webp","base5":"./a/2ace5ebf310be206.webp","base6":"./a/6963b91dc54aef9f.webp","base7":"./a/cee25ed93deab244.webp","base8":"./a/1c12b6f84711c01a.webp","base9":"./a/85121b1f7ef9f2aa.webp","base10":"./a/ccdaaf04a8ebf84d.webp","sets0":"./a/9d02bd152cbf4658.webp","sets1":"./a/a763890a3100e5ba.webp","sets2":"./a/0d950b99f707f7e4.webp","sets3":"./a/acdb443ebb70f8c5.webp","lu0":"./a/6fff5bac1ad90687.webp","lu1":"./a/84799fc5b52d9ee5.webp","lu2":"./a/f0a3218b9a3fbdac.webp","lu3":"./a/fcde68c86a50a059.webp","lu4":"./a/4711df838e59052c.webp","lu5":"./a/76dba447d1a5d061.webp","lu6":"./a/9b2004231ce67c5c.webp","lu7":"./a/566465a59f61c003.webp","lu8":"./a/e4e6d61718497fa4.webp","lu9":"./a/ec36aaebfdb51dcb.webp","lu10":"./a/a2c67cd5720b6660.webp","lu11":"./a/549fbfe688e502b3.webp","sherry0":"./a/4641511a9bec47de.webp","sherry1":"./a/b5accae90c048b1e.webp","sherry2":"./a/cb31756e2a7bfbf4.webp","sherry3":"./a/066a8c439c045ffe.webp","sherry4":"./a/18fc524f64ca1816.webp","sherry5":"./a/72de8b9aa9ed2915.webp","sherry6":"./a/e7c801b887c7b558.webp","sherry7":"./a/d641babd1b6ef3a7.webp","sherry8":"./a/a15eaefbd96f401b.webp","sherry9":"./a/fbb16641636f1c1d.webp","sherry10":"./a/1d812cbfde3a10ef.webp","sherry11":"./a/ded78faadf0412b2.webp","tool0":"./a/55faf52488221cd5.webp","tool1":"./a/0ea479da6cc28f20.webp","tool2":"./a/1512121b1c1d2b88.webp","tool3":"./a/1b43047c3a70c2df.webp","tool4":"./a/27cf9aab73b2d945.webp","tool5":"./a/ea00584cb6c57320.webp","tool6":"./a/036152f13d26d6d2.webp","tool7":"./a/5fabb052b6519721.webp","tool8":"./a/bd4463236756da32.webp","raw0":"./a/fc2b3d30d2a5c7c3.webp","raw1":"./a/48d86cfefb320573.webp","raw2":"./a/4ea77c8ae9c56fd0.webp","raw3":"./a/888d1d058659f210.webp","raw4":"./a/eab69e40c60b0773.webp","raw5":"./a/c989ba40f305fec3.webp","raw6":"./a/808634143abfbbd4.webp","raw7":"./a/a3f947f3bdb13234.webp","raw8":"./a/ae273ff986062c0d.webp","raw9":"./a/fe0a7b729bc1111f.webp","raw10":"./a/7e6cbcece6bf91d7.webp","raw11":"./a/2146ae8d53bcb26b.webp","raw12":"./a/eca533dc08759313.webp","raw13":"./a/f40ad3b00018ddf1.webp","raw14":"./a/b07769daa540ce98.webp","scene":"./a/569e49f638b86867.jpg","arrive":"./a/709b12184aded1e1.jpg","cityeast":"./a/6f0dfec18333adaa.jpg","citysea":"./a/830b29165860f26e.jpg","citylast":"./a/2918c27eb8e7dbb6.jpg","vShop0":"./a/7eddf78a16bc1629.jpg","vShop1":"./a/c31f5c9a62f25939.jpg","pieces":"./a/9ddf99a2b857564a.png"};
 /*The MIT License
 
@@ -2577,7 +2668,7 @@ const disk='gy.sherry.orders.2',readSave=(k,d=null)=>{try{return JSON.parse(loca
 let saved=true;
 function write(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{saved=false}}
 let R=readSave(disk),muted=readSave(disk+'.silent',false),audioCtx,raf=0,needle=0,typing,autoPlay=false,autoTimer,trialBack=null,paintId=0;
-function save(){if(!trialBack&&!episodeMode)write(R.store?businessKey(day()):disk,R)}
+function save(){if(!trialBack&&!episodeMode){R.openTab=pTab;R.pageInTab=pPage;R.jarPage=pFlavorPage;write(R.store?businessKey(day()):disk,R)}}
 function note(person,line){
  if(trialBack)return;
  const last=R.log.at(-1);
@@ -2778,12 +2869,12 @@ function scene(image,body,kind='',extra=''){
  }
  $('app').className=kind+((homeOpen?palmHome():palm())?' quickTrip':'');
  $('play').innerHTML=(kind==='taste'||kind==='shopShift'?'<div class="tasteStreet">'+artwork(day())+'</div>':'')+extra+head+body;
- if(palm()&&!homeOpen)pTrim(kind);paintMeals($('play'));scoreScene();warmWorld();roamScene(kind);
+ if(palm()&&!homeOpen)pTrim(kind);paintMeals($('play'));scoreScene();warmWorld();roamScene(kind);pilotHUD(kind);
 }
 function panel(title,body){
  const d=$('sheet');clearTimeout(autoTimer);
  d.innerHTML=`<div class="panelHead"><h2>${title}</h2>${dot('close','关闭','closePanel()','close')}</div><div class="modalbody">${body}</div>`;
- if(!d.open)d.showModal();$('sheet').scrollTop=0;paintMeals(d)
+ if(!d.open)d.showModal();$('sheet').scrollTop=0;paintMeals(d);pilotPanel(d)
 }
 function closePanel(){$('sheet').close()}
 $('sheet').onclose=()=>{if(radio?.replay&&!$('sheet').open)radio=null;if(autoPlay&&autoAdvance&&!revealText)autoTimer=setTimeout(step,2200)};
@@ -2833,8 +2924,8 @@ function titlePage(){
  <div class="launch"><h1 aria-label="${gameName}">${emblem()}</h1>
  ${btn('<i></i>'+label+'<i></i>',exists?'continueStory()':'newStory()','playGold','start')}
  <div class="moreModes">${btn('自由经营','shopLobby()','freeMode','freeMode')+btn('番外篇','filmLibrary()','freeMode alt','bonusFilm')}</div>
- ${exists?'<small>'+ (R.at==='ending'?'上海 · 通关纪念册':!R.crossed?'上海 · 序章':allStamps()?'上海 · 归程':(R.at==='atlas'?labelAt(wins()):M().town)+' · '+wins()+'/10')+'</small>':''}</div>
- <nav class="coverNav">${exists&&palmHome()?btn("系统介绍","replayAir()","screenTest","replayRadio"):""}${exists?btn("回看穿越","watchIntro()","screenTest","replaySpin"):""}${palmHome()?'':btn("快速试玩","quickStart()","screenTest","tryTokyo")}${dot(muted?'mute':'vol','声音设置','sound()','audioCover')}${dot('menu','游戏菜单','titleMenu()','titleMenu')}</nav>`,'coverpage launchScreen');
+ ${exists?'<small>'+ (R.at==='ending'?'上海 · 通关纪念册':!R.crossed?'上海 · 序章':allStamps()?'上海 · 归程':(R.at==='atlas'?labelAt(day()):M().town)+' · '+wins()+'/10')+'</small>':''}</div>
+ <nav class="coverNav">${gateButton()}${exists&&palmHome()?btn("系统介绍","replayAir()","screenTest","replayRadio"):""}${exists?btn("回看穿越","watchIntro()","screenTest","replaySpin"):""}${palmHome()?'':btn("快速试玩","quickStart()","screenTest","tryTokyo")}${dot(muted?'mute':'vol','声音设置','sound()','audioCover')}${dot('menu','游戏菜单','titleMenu()','titleMenu')}</nav>`,'coverpage launchScreen');
 
 }
 
@@ -2851,11 +2942,11 @@ const pins=[
 ].map(([lng,lat,d,off])=>({x:(lng-88)*12.5,y:(44-lat)*12.5,d,off}));
 function journeyMarkup(active,focus,mini=false){
  const marks=R.archive.length,home=allStamps();
- const p=pins[active],q=pins[active===0?9:active-1];
+ const p=pins[active],q=pins[marks?receiptCity(R.archive.at(-1)):9];
  const path=`M${q.x} ${q.y} Q${(p.x+q.x)/2+Math.min(96,Math.abs(q.y-p.y)*.4)} ${(p.y+q.y)/2-Math.min(120,Math.abs(q.x-p.x)*.4)} ${p.x} ${p.y}`;
  const dots=pins.map(({x,y,d,off},j)=>{
- let cls='stop '+(j===9?'shanghai ':'')+(j<marks?'done ':active===j?'live ':'')+(j===focus?'focused':'');
- return `<button type="button" style="left:${x/8}%;top:${y/7}%" class="${cls}" id="pinCity${j}" onclick="${mini?'peekCity':'pointCity'}(${j})" aria-label="${labelAt(j)}${j<marks?' 已集章':j===active?' 当前站':' 查看'}"><i></i><span class="${d===1?'east':'west'}" style="margin-top:${off}px">${j===9?'10 上海':(j<marks?'✓ ':pad(j+1)+' ')+labelAt(j)}</span></button>`
+ let cls='stop '+(j===9?'shanghai ':'')+(stampAt(j)?'done ':active===j?'live ':'')+(j===focus?'focused':'');
+ return `<button type="button" style="left:${x/8}%;top:${y/7}%" class="${cls}" id="pinCity${j}" onclick="${mini?'peekCity':'pointCity'}(${j})" aria-label="${labelAt(j)}${stampAt(j)?' 已集章':j===active?' 当前站':' 查看'}"><i></i><span class="${d===1?'east':'west'}" style="margin-top:${off}px">${j===9?'10 上海':(stampAt(j)?'✓ ':pad(j+1)+' ')+labelAt(j)}</span></button>`
  }).join('');
  return `<section class="globe">
  <svg class="ocean" viewBox="0 0 800 700" aria-hidden="true">
@@ -2868,7 +2959,7 @@ function journeyMarkup(active,focus,mini=false){
  <rect width="800" height="700" fill="url(#waves)"/>
  <g fill="#cfefdf" opacity=".46" font-size="18" letter-spacing="5"><text x="69" y="174">东 亚</text><text x="43" y="324">东 南 亚</text><text x="597" y="474" font-size="21">太 平 洋</text></g>
  <g transform="translate(714 567)" opacity=".63" stroke="#ebd69e" fill="none"><circle r="32"/><circle r="41" stroke-dasharray="1 4" stroke-width="4"/><path d="M0 -51L9 -9 51 0 9 9 0 51 -9 9 -51 0 -9 -9Z"/><path d="M0 -51L9 -9 0 0 -9 -9Z" fill="#ebd69e"/><text y="-60" x="-8" fill="#ebd69e" stroke="none" font-size="21">N</text></g>
- ${marks?`<polyline points="${[pins[9],...pins.slice(0,marks)].map(c=>c.x+','+c.y).join(' ')}" stroke="#a0e5bf" fill="none" opacity=".65" stroke-dasharray="2 6" stroke-linecap="round" stroke-width="2.3"/>`:''}
+ ${marks?`<polyline points="${[pins[9],...R.archive.map(x=>pins[receiptCity(x)])].map(c=>c.x+','+c.y).join(' ')}" stroke="#a0e5bf" fill="none" opacity=".65" stroke-dasharray="2 6" stroke-linecap="round" stroke-width="2.3"/>`:''}
  <path class="journeyPath" d="${path}" fill="none" stroke="#ffdb8a" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="5 10"/>
  <circle r="6" fill="#fff3b3"><animateMotion dur="3.5s" repeatCount="indefinite" path="${path}"/></circle>
  </svg>${dots}<div class="cartouche">十站炸鸡之旅</div></section>`
@@ -3443,7 +3534,7 @@ function plateControls(){
  el.onpointercancel=reset;el.onlostpointercapture=reset
 }
 
-const clearReel=()=>{},wins=()=>R.archive.length,validStamp=(a,j)=>a&&a.i===nights[j]&&a.vote>=7&&a.sold>0&&(a.field||a.links.length||a.clues?.length>=2)&&a.spec&&a.name,allStamps=()=>!episodeMode&&wins()===10&&R.archive.every(validStamp);
+const clearReel=()=>{},wins=()=>R.archive.length,validStamp=(a,j)=>a&&a.i===nights[j]&&a.vote>=7&&a.sold>0&&(a.field||a.links.length||a.clues?.length>=2)&&a.spec&&a.name,allStamps=()=>!episodeMode&&wins()===10&&nights.every((_,j)=>validStamp(stampAt(j),j));
 const logName='gy.sherry.orders.2.album',esc=s=>String(s??'').replace(/[&<>"']/g,x=>'&#'+x.charCodeAt(0)+';');
 const mainButton=(label,cmd,id='go')=>btn(label,cmd,'cta',id),sub=(label,cmd,id='')=>btn(label,cmd,'minor',id);
 const shelf=()=>readSave(logName,[]),storeEnd=j=>write(logName,[...new Set([...shelf(),j])]);
@@ -3451,17 +3542,17 @@ function startDay(j=0,archive=[],charm=0,auto=false){
  R={day:j,archive,charm,log:[],at:'atlas',crossed:!!j,side:j>=2?0:1,fastServe:auto,idx:0,room:-1,streetX:540,inX:480,clues:[],photos:[],bite:0,expect:null,interviews:[],recalled:archive.at(-1)?.recalled?.slice()||[],weeks:[0,0],pred:[null,null],links:[],theory:'',trials:[],mix:[],part:2,finish:0,base:4,qty:[10,12,13,9,11,12,13,11,10,14][j],price:18,channel:0,alias:'',gear:[],stamp:false};
 }
 function newStory(){episodeMode=homeOpen=false;startDay();go('intro')}
-function continueStory(){homeOpen=false;episodeMode=false;R.links=R.links.filter(([a,b])=>canJoin(a,b));render()}
+function continueStory(){homeOpen=false;pTab=R.openTab||'part';pPage=R.pageInTab||0;pFlavorPage=R.jarPage||0;episodeMode=false;R.links=R.links.filter(([a,b])=>canJoin(a,b));render()}
 function practice(j){episodeMode=true;homeOpen=false;startDay(j);R.crossed=true;go('cold')}
 function selectEpisode(){
  panel('单站练习',`<p>练习时提供前站的风味样品，不覆盖主线存档。</p><div class="tools">${route.map((c,j)=>btn(pad(j+1)+'　'+c.town,'practice('+j+')','','ep'+j)).join('')}</div>`)
 }
 function titleMenu(full=false){
  if(!full&&palmHome())return pMenu(true);
-panel('旅行背包',`<div class="tools">${pSwitch()}${pilotBtn()}${btn('邀请朋友开店','openTripCard(true)','','inviteTrip')+btn('番外篇','filmLibrary()','','shortcuts')+btn('自由经营','shopLobby()')+btn('单站练习','selectEpisode()','','episodes')+btn('研发图鉴','journal()')+btn('结局收藏','gallery()')+btn('玩法说明','help()')+(readSave(disk)?btn('重新开始','restartAsk()','','restart'):'')}</div>${sub('回到封面','closePanel()')}`)}
+panel('旅行背包',`<div class="tools">${pSwitch()}${pilotBtn()}${btn('邀请朋友开店','openTripCard(true)','','inviteTrip')+btn('番外篇','filmLibrary()','','shortcuts')+btn('自由经营','shopLobby()')+btn('单站练习','selectEpisode()','','episodes')+btn('研发图鉴','journal()')+btn('结局收藏','gallery()')+btn('玩法说明','help()')+btn('声音设置','sound()')+(readSave(disk)?btn('重新开始','restartAsk()','','restart'):'')}</div>${sub('回到封面','closePanel()')}`)}
 function menu(full=false){
  if(!full&&palm())return pMenu(false);
-if(R.sideFilm!=null)return panel('番外篇','<div class="tools">'+btn('继续看','closePanel()')+btn('重看这篇','playMatinee(R.sideFilm)')+btn('选其他番外','returnToFilms()')+btn('返回封面','titlePage()')+'</div>');if(R.store)return panel('自由经营 · '+M().town,`<p>${saved?'独立存档':'存档失败，请检查本地空间'}　·　第 ${R.store.cycles+1} 轮</p><div class="tools">${pSwitch()+btn('餐车与菜单','shopLog()','','journal')+btn('玩法说明','help()')+btn(R.fastServe?'亲手出餐':'自动出餐','R.fastServe=!R.fastServe;save();menu()')+btn('回封面','titlePage()','','home')}</div>${nav('继续游戏','closePanel()','resume')}`);panel('休息一下',`${pSwitch()}<p>${episodeMode?'单站练习 · 不影响故事进度':saved?'已自动保存　·　'+wins()+' 枚印章':'浏览器未允许存档，请换支持本机存储的浏览器'}</p><div class="tools">${pilotBtn()+btn('研发图鉴','journal()','','journal')+btn('玩法说明','help()')+btn('巡游地图','mapPopup()')+btn('另存随身游戏','portableSave()','','backup',episodeMode?'disabled':'')+btn(R.fastServe?'切为亲手出餐':'切为自动出餐','R.fastServe=!R.fastServe;save();menu()')+btn('返回封面','titlePage()','','home')}</div>${nav('继续游戏','closePanel()','resume')}`)}
+if(R.sideFilm!=null)return panel('番外篇','<div class="tools">'+btn('继续看','closePanel()')+btn('重看这篇','playMatinee(R.sideFilm)')+btn('声音设置','sound()')+btn('选其他番外','returnToFilms()')+btn('返回封面','titlePage()')+'</div>');if(R.store)return panel('自由经营 · '+M().town,`<p>${saved?'独立存档':'存档失败，请检查本地空间'}　·　第 ${R.store.cycles+1} 轮</p><div class="tools">${pSwitch()+btn('餐车与菜单','shopLog()','','journal')+btn('玩法说明','help()')+btn('声音设置','sound()')+btn(R.fastServe?'亲手出餐':'自动出餐','R.fastServe=!R.fastServe;save();menu()')+btn('回封面','titlePage()','','home')}</div>${nav('继续游戏','closePanel()','resume')}`);panel('休息一下',`${pSwitch()}<p>${episodeMode?'单站练习 · 不影响故事进度':saved?'已自动保存　·　'+wins()+' 枚印章':'浏览器未允许存档，请换支持本机存储的浏览器'}</p><div class="tools">${pilotBtn()+btn('研发图鉴','journal()','','journal')+btn('玩法说明','help()')+btn('声音设置','sound()')+btn('选站','cityGate()')+btn('另存随身游戏','portableSave()','','backup',episodeMode?'disabled':'')+btn(R.fastServe?'切为亲手出餐':'切为自动出餐','R.fastServe=!R.fastServe;save();menu()')+btn('返回封面','titlePage()','','home')}</div>${nav('继续游戏','closePanel()','resume')}`)}
 function help(){
  const notes=[
   ['怎么逛店？','点招牌，任选一家。拍菜单、听邻桌、翻小票，两家店各记一条就能试做。发光的地方只是建议。电脑也可以用方向键走，按 E 互动。'],
@@ -3480,7 +3571,7 @@ function place(){
  if(['intro','portal'].includes(a))return ['上海　·　23:47','家中'];
  if(a==='atlas')return ['GAOYAN　／　旅行手记','亚洲炸鸡巡游图'];
  if(a==='sponsor')return ['上海　·　特别鸣谢','神秘来宾'];if(a==='ending'||a==='last')return ['上海　·　收摊之后','第十一单'];
- return [(R.store?'自由经营':R.sideFilm!=null?'番外篇':episodeMode?'练习':pad(day()+1)+' / 10')+'　'+c.town,(a==='cold'?c.block:a==='street'&&R.room>=0?c.shops[R.room][0]+'　'+(day()===caseDay?'取材改编':''):({offer:'样品送哪家',corner:laneHere()?.title,extra:day()===5?'当红炸子鸡':'九味初稿',street:c.block,board:'推理墙',fusion:'调味台',lab:'新品试作',hands:'手作厨房',taste:'试吃现场',plan:'开摊计划',outlet:'出餐窗口',rush:'营业中',night:'打烊手账',result:'收摊账本',split:'第一佳 · 核对门店',detour:'街区奇遇'})[a]||c.episode)]
+ return [(R.store?'自由经营':R.sideFilm!=null?'番外篇':episodeMode||R.rehearsal?'试做':pad(day()+1)+' / 10')+'　'+c.town,(a==='cold'?c.block:a==='street'&&R.room>=0?c.shops[R.room][0]+'　'+(day()===caseDay?'取材改编':''):({offer:'样品送哪家',corner:laneHere()?.title,extra:day()===5?'当红炸子鸡':'九味初稿',street:c.block,board:'推理墙',fusion:'调味台',lab:'新品试作',hands:'手作厨房',taste:'试吃现场',plan:'开摊计划',outlet:'出餐窗口',rush:'营业中',night:'打烊手账',result:'收摊账本',split:'第一佳 · 核对门店',detour:'街区奇遇'})[a]||c.episode)]
 }
 function go(a){
  if(a==='cold'&&[5,9].includes(day())&&!R.store){a='extra';R.filmIdx=0}
@@ -3521,20 +3612,23 @@ const closing=[
  ['我','这份，留给自己。']
 ];
 function farewell(){
+ if(R.rehearsal)return [];
  if(day()===5&&R.autograph)return [['我','我发誓我没追星。'],['陆砚','那张签名你怎么还塑封了？'],['我','能核实用餐人数的小票，必须妥善保管。']];
  const food=R.receipt?.spec,scene=afterLane();
- if(day()===ubeDay&&food&&[food.root,food.src].includes(12))return [...scene,['我','首尔那杯紫色奶盖，杯贴上写着菲律宾。'],['陆砚','紫山药绕了半个亚洲，搭你的炸鸡回家了。']];
+ if(day()===ubeDay&&stampAt(5)&&food&&[food.root,food.src].includes(12))return [...scene,['我','首尔那杯紫色奶盖，杯贴上写着菲律宾。'],['陆砚','紫山药绕了半个亚洲，搭你的炸鸡回家了。']];
  if(day()===1||day()===2)scene.push(closing[day()]);
  return scene
 }
 function leaveTown(){
  if(episodeMode)return titlePage();
+ if(R.rehearsal)return cityGate();
  if(farewell().length)return go('after');
  advance()
 }
 function lines(){
  if(R.at==='returnHome')return [['我','上海，23:48。跑了九座城，才过去一分钟？'],['陆砚','楼下夜宵窗还亮着。小岩，最后一摊了。']];
  if(R.at==='after'){const ep=farewell();return ep.length?ep:[closing[day()]]}
+ if(day()===2&&(!stampAt(1)||R.archive.at(-1)?.j!==1))return [openings[2][0],openings[2][1],['陆砚','我叫陆砚，做过厨师。你记时间，我尝。']];
  return openings[day()]
 }
 function fullArt(d,room=-1,home=false){return `<div class="stillArt ${home?'house':''}">${artwork(d,room,home)}</div>`}
@@ -3543,14 +3637,14 @@ function story(){
  const last=R.idx===a.length-1;
  scene('sets1',fullArt(house?9:day(),-1,house)+
  (key?actorSlot(key,'speakCel'):'<div class="noteIcon">✉</div>')+
- `<button class="say" id="next" onclick="nextLine()">${bubble(person==='我'?'小岩':person,words)}<span class="more">${last?({intro:'看看电脑',cold:'去逛街',after:day()===8?'回上海':'去下一站',returnHome:'打开地图'})[R.at]:'继续'}　◆</span></button>`+(a.length>1&&!last?btn('▶▶ 跳过对话','nextLine(true)','skipLine','skip'):'')+(day()===caseDay&&!house?'<small class="fiction">游戏改编 · 店主、关系及订单均为虚构</small>':''),'cinema');
+ `<button class="say" id="next" onclick="nextLine()">${bubble(person==='我'?'小岩':person,words)}<span class="more">${last?({intro:'看看电脑',cold:'去逛街',after:nextStop()===9?'回上海':'去下一站',returnHome:'打开地图'})[R.at]:'继续'}　◆</span></button>`+(a.length>1&&!last?btn('▶▶ 跳过对话','nextLine(true)','skipLine','skip'):'')+(day()===caseDay&&!house?'<small class="fiction">游戏改编 · 店主、关系及订单均为虚构</small>':''),'cinema');
  if(key)actCharacter(document.querySelector('.speakCel'),R.idx?'scene':'turn',words)
 }
 function nextLine(skip=false){
  if(!skip&&R.idx<lines().length-1){R.idx++;save();return render()}
  if(R.at==='cold')go('street');else if(R.at==='after')advance();else go('atlas')
 }
-function glance(j){const a=R.archive[j];return a?a.name+'　·　试吃 '+a.vote+' 票，售出 '+a.sold+' 份':route[j].block}
+function glance(j){const a=stampAt(j);return a?a.name+'　·　试吃 '+a.vote+' 票，售出 '+a.sold+' 份':route[j].block}
 function peekCity(j){$('probeText').textContent=region(j)+'　'+glance(j)}
 function mapPopup(){panel('九站回家，上海开摊',`<div class="pocketMap">${journeyMarkup(Math.min(9,day()),day(),true)}</div><p id="probeText">${region(day())}　${glance(day())}</p>${sub('收好','closePanel()')}`)}
 function pointCity(j){mapBody(j)}
@@ -3558,20 +3652,20 @@ function routeMap(){scene('sets1','<div class="mapStage" id="atlasContent"></div
 function mapBody(j){
  if(palm())return pMap(j);
 
- const a=R.archive[j],c=route[j],k=day();
+ const a=stampAt(j),c=route[j],k=day();
  $('atlasContent').innerHTML=`<div class="chartWrap">${journeyMarkup(k,j)}</div><article class="visa"><div class="passportTitle"><b>${region(j)}</b> ${pad(j+1)} / 10</div>
  <h2>${a?a.name:headline[j]}</h2>${a?culinary(a.i,a.spec,'postMeal'):'<div class="thumb">'+artwork(j)+'</div>'}
- <p>${a?glance(j):j===k?landingSpot(j):region(j)}</p>
- <div class="stampRow">${each(10,i=>`<i class="${i<wins()?'stamped':i===k?'nowHere':''}">${i<wins()?'✓':i+1}</i>`)}</div>
+ <p>${a?glance(j):j===k?departureCue():region(j)}</p>
+ <div class="stampRow">${each(10,i=>`<i class="${stampAt(i)?'stamped':i===k?'nowHere':''}">${stampAt(i)?'✓':i+1}</i>`)}</div>
  
- ${mainButton((landCTA(k))+'　→',"depart()",'depart')}</article>`;
+ ${tourMapCTA(j)}</article>`;
  paintMeals($('atlasContent'))
 }
-function depart(){R.crossed=true;go(day()===0?'street':'cold')}
+function depart(){R.crossed=true;go(day()===0||R.rehearsal&&day()===9?'street':'cold')}
 function advance(){
- if(episodeMode)return titlePage();if(!validStamp(R.archive[day()],day()))return;
+ if(episodeMode)return titlePage();if(R.rehearsal)return cityGate();if(!validStamp(stampAt(day()),day()))return;
  if(day()===9)return go(balance()<0?'sponsor':'last');
- const k=day()+1;startDay(k,R.archive,R.charm,R.fastServe);go(k===9?'returnHome':'atlas')
+ visitCity(nextStop(),true)
 }
 document.addEventListener('keydown',e=>{
  if($('sheet').open||e.repeat||e.target.closest?.('input,textarea,button,select'))return;
@@ -3759,7 +3853,7 @@ function usePhoto(k){
 const recipeIds=()=>[...R.mix.map(x=>x.id),I()],tasteRatio=()=>R.mix.length===1?[1,2]:[2,1,3],needed=()=>day()===0&&!R.store?1:2;
 const recipeText=(s,i)=>[...new Set([i,s.root,s.src])].map(j=>flavors[j]).join(' × ');
 const sourceFor=id=>id===21?5:id===22?8:recollected(id)>=0?recollected(id):id>9?-1:nights.indexOf(id);
-function allowedTaste(){if(R.store)return [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22].filter(i=>i!==I());return [...new Set([...(day()>=8?[21,22]:[]),...R.recalled.map(j=>souvenirs[j][0]),...nights.slice(0,day()).reverse(),...(day()===9?R.inheritedFlavors||[]:[10,11])])]}
+function allowedTaste(){if(R.store)return [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22].filter(i=>i!==I());return [...new Set([...(day()>=8?[21,22]:[]),...R.recalled.map(j=>souvenirs[j][0]),...travelBag().map(i=>nights[i]).reverse(),...(day()===9?R.inheritedFlavors||[10,11]:[10,11])])]}
 function unlocked(){
  return R.mix.length>0&&R.mix.length<=needed()&&R.mix.every(q=>allowedTaste().includes(q.id))&&(day()!==9||R.legacy==null||!R.mix.some(q=>q.at===R.legacy))
 }
@@ -3779,7 +3873,7 @@ function pickBottle(id){
 }
 function legacy(j){
  if(R.mix.some(t=>t.at===j))return;
- if(R.legacy===j){R.legacy=null;save();return refreshDesk()}R.legacy=j;const now=R.archive[j]?.spec,st=route[j].fit;
+ if(R.legacy===j){R.legacy=null;save();return refreshDesk()}R.legacy=j;const now=stampAt(j)?.spec,st=route[j].fit;
  R.finish=now?.method??st[1];R.hand=null;save();refreshDesk()
 }
 function labHead(label,f=true){return `<div class="rackTop">${sub(f?'‹ 推理墙':'‹ 调味',f?'openWall()':"go('fusion')",'backLab')}<strong>${label}</strong>${btn(stampIcon('bag')+' 手记','recall()','caseButton','memo')}</div>`}
@@ -3787,7 +3881,7 @@ function fusion(){
  if(palm())return pMix();
 
  const m=R.mix,d=day(),bottles=allowedTaste().map(id=>{
- const at=sourceFor(id),j=m.findIndex(v=>v.id===id),a=R.archive[at];
+ const at=sourceFor(id),j=m.findIndex(v=>v.id===id),a=stampAt(at);
  return btn(scentJar(id,({21:'泡',22:'露'})[id]||souvenirs[recollected(id)]?.[4])+'<b>'+flavors[id]+'</b><small>'+(j>=0?(j===0?'✓ 主味':'✓ 提香'):id===21?'首尔带回':id===22?'会安鱼露':at<0?'家里带来':recollected(id)>=0?labelAt(at)+' · 手记':labelAt(at)+(a?' '+a.vote+'票':''))+'</small>','pickBottle('+id+')','bottle '+(j>=0?'picked':''),'jar'+id,'data-carry="yes"')
  }).join('');
  const stamp=d===9?`<div class="legacy"><b>工艺选填 · 再点取消</b><div>${each(9,i=>btn(labelAt(i)+' · '+skills[i],'legacy('+i+')','legacyItem '+(R.legacy===i?'chosen':''),'inherit'+i,m.some(q=>q.at===i)?'disabled':''))}</div></div>`:'';
@@ -3863,18 +3957,18 @@ function result(){
  if(palm())return pStamp();
 
  const a=R.receipt;
- scene('sets1',`<section class="sheetWrap"><article class="receiptEnd lightLeaf"><div class="chop">${episodeMode?'练习':pad(day()+1)}<small>${M().town}</small></div>
- <small>${region(day())}　／　${episodeMode?'试营业，不计入主线':'第 '+wins()+' 枚印章'}</small><h2>${a.name}</h2>
+ scene('sets1',`<section class="sheetWrap"><article class="receiptEnd lightLeaf"><div class="chop">${episodeMode||R.rehearsal?'试做':pad(day()+1)}<small>${M().town}</small></div>
+ <small>${region(day())}　／　${episodeMode||R.rehearsal?'试营业，不计入主线':'第 '+wins()+' 枚印章'}</small><h2>${a.name}</h2>
  ${culinary(a.i,a.spec,'previewDish')}
  <h3>试吃 ${a.vote} 票 · ${a.days?.length||1} 天售 ${a.sold} 份 · 经营盈亏 ${sign(a.profit??a.revenue-a.cost)}</h3>
  ${a.decision?decisionLine(a):""}${a.discovery?'<button class="discoverySlip" onclick="replayLab()" id="testAgain"><b>'+caseShort[day()]+'　›</b> '+a.discovery+'</button>':''}
  ${a.days?'<p>'+cohortLine(a.days)+'</p>':''}<p>营收 ${a.revenue} ＋ 小费与奖励 ${a.bonus} − 支出 ${a.cost} ＝ ${a.net} 币</p>
  <p>剩 ${a.remaining} 份　·　没买到 ${a.missed} 人　·　余额 ${a.balance} 币</p>
  <div class="weekly">${a.field? a.field+"<br>":""}${R.pred.map((v,i)=>v==null?'':shopName(i)+' · '+ticketLabel(i)+'　预测 '+v+'% · 第四周 '+M().shops[i][8][3]+'%<br>').join('')}${day()<9?'带走　'+skills[day()]:'上海限定　'+blendingLabel(a)}</div>
- <div class="actions">${sub('带回店里','inStore()','inStore')+sub(a.days?'逐日流水':'对比经营','review()','review')+(a.days?sub('熟客簿','guestList()','guestList'):'')+mainButton(episodeMode?'回到封面':day()===8?'打开回家门':day()===9?'留一份给自己':'收好印章','leaveTown()','stamp')}</div></article></section>`,'workspace')
+ <div class="actions">${sub('带回店里','inStore()','inStore')+sub(a.days?'逐日流水':'对比经营','review()','review')+(a.days?sub('熟客簿','guestList()','guestList'):'')+mainButton(episodeMode?'回到封面':onwardLabel(day()),'leaveTown()','stamp')}</div></article></section>`,'workspace')
 }
 function journal(){
- const list=R.archive;panel('小岩的炸鸡研发手记',`<div class="actions">${list.length?mainButton('导出图文手记','exportBook()','bookOut'):''}${sub('关闭','closePanel()')}</div>${list.map((a,i)=>`<details class="record" ${i===list.length-1?'open':''}><summary>${pad(i+1)}　${labelAt(i)}　${a.name}</summary>${culinary(a.i,a.spec,'previewDish')}<p>${blendingLabel(a)}　·　${cuts[a.spec.part][0]}　·　${methods[a.spec.method][0]}</p><small>${a.theory}</small>${experimentalNote(a)}${briefPrint(a)}<p>${a.vote} 票　售 ${a.sold} 份　余额变化 ${sign(a.net)} 币</p>${a.days?ledgerHtml(a.days,a.j):''}</details>`).join('')||'<p>开摊卖出第一道新品，它就会出现在这里。</p>'}`)
+ const list=R.archive;panel('小岩的炸鸡研发手记',`<div class="actions">${list.length?mainButton('导出图文手记','exportBook()','bookOut'):''}${sub('关闭','closePanel()')}</div>${list.map((a,i)=>`<details class="record" ${i===list.length-1?'open':''}><summary>${pad(receiptCity(a)+1)}　${labelAt(receiptCity(a))}　${a.name}</summary>${culinary(a.i,a.spec,'previewDish')}<p>${blendingLabel(a)}　·　${cuts[a.spec.part][0]}　·　${methods[a.spec.method][0]}</p><small>${a.theory}</small>${experimentalNote(a)}${briefPrint(a)}<p>${a.vote} 票　售 ${a.sold} 份　余额变化 ${sign(a.net)} 币</p>${a.days?ledgerHtml(a.days,a.j):''}</details>`).join('')||'<p>开摊卖出第一道新品，它就会出现在这里。</p>'}`)
 }
 function last(){
  scene('sets1',fullArt(9,-1,true)+`<div class="eventBox darkLeaf"><small>上海　·　夜宵时间</small><h2>还剩最后一份「${R.receipt.name}」</h2><p>陆砚站在路灯下，拎着两双筷子。</p><div class="actions">${endingChoices()}${sub('带回家，留给自己','finish(0)','end0')+sub('明天做联名菜单','finish(1)','end1')+mainButton('挤一挤，一起吃','finish(2)','end2')}</div></div>`,'cinema')
@@ -4013,18 +4107,18 @@ const souvenirs=[
 souvenirs.forEach(([id,n,,,letter,c])=>{flavors[id]=n;colors[id]=c});
 const recollected=id=>souvenirs.findIndex(([n])=>n===id);
 function pockets(j=null){
- if(!day())return recall();
+ if(!travelBag().length)return recall();
  if(j===null){
- panel('沿途手记',`<div class="stampsBook">${each(day(),i=>{let a=R.archive[i];return btn(`<small>${pad(i+1)} · ${labelAt(i)}</small><b>${route[i].block.split(' · ')[0]}</b><span>${R.recalled.includes(i)?'已带走样品':a?.clues?.length?a.clues.length+' 张记录':'翻开看看'}　›</span>`,'pockets('+i+')','oldStop','trip'+i)})}</div>${sub('收起','closePanel()')}`);return
+ panel('沿途手记',`<div class="stampsBook">${bagCards(i=>{let a=stampAt(i);return btn(`<small>${pad(i+1)} · ${labelAt(i)}</small><b>${route[i].block.split(' · ')[0]}</b><span>${R.recalled.includes(i)?'已带走样品':a?.clues?.length?a.clues.length+' 张记录':'翻开看看'}　›</span>`,'pockets('+i+')','oldStop','trip'+i)})}</div>${sub('收起','closePanel()')}`);return
  }
- if(j<0||j>=day())return;
- const [id,n,tag,desc,letter]=souvenirs[j],a=R.archive[j],have=R.recalled.includes(j);
+ if(!travelBag().includes(j))return;
+ const [id,n,tag,desc,letter]=souvenirs[j],a=stampAt(j),have=R.recalled.includes(j);
  panel(labelAt(j)+'　·　随手收下的东西',`<div class="scrap"><div class="kept">${j===teaDay?latte(0):scentJar(id,letter)}</div><div><small>${tag}</small><h3>${n}</h3><p>${desc}</p></div></div>
  ${a?`<div class="record"><small>那次 ${a.days?.length||1} 天卖了 ${a.sold} 份</small><b>　${a.name}</b><p>${a.theory}</p></div><details class="record"><summary>那天的记录</summary>${a.clues.map(s=>'<p>'+s+'</p>').join('')}</details>`:''}
  <div class="actions">${sub('‹ 翻别页','pockets()','older')+(R.at==='board'?sub('钉到墙上','pinMemory('+j+')','addMemory'):'')+btn(have?'已带到调味台':'带到调味台','takeOut('+j+')','cta','takeAway',have?'disabled':'')}</div>`)
 }
 function takeOut(j){
- if(!Number.isInteger(j)||j<0||j>=day())return;
+ if(!Number.isInteger(j)||!travelBag().includes(j))return;
  if(!R.recalled.includes(j))R.recalled.push(j);paperTap();
  save();closePanel();
  if(R.at==='fusion')refreshDesk();else if(R.at==='lab')go('fusion');else if(R.at==='board')boardPage()
@@ -4037,7 +4131,7 @@ function jot(){
  $('writeDown').focus()
 }
 function saveTheory(){R.theory=$('writeDown').value.trim();save();closePanel();refreshDesk()}
-function archivePrompt(){return day()?btn(stampIcon('bag')+' 翻旧手记 · 找样品','pockets()','spark','olderBook'):btn('✎ 写猜想','jot()','spark','jot')}
+function archivePrompt(){return travelBag().length?btn(stampIcon('bag')+' 翻旧手记 · 找样品','pockets()','spark','olderBook'):btn('✎ 写猜想','jot()','spark','jot')}
 function inquiry(){
  const h=lastTry();
  if(!h)return;
@@ -4147,7 +4241,7 @@ function firstDetail(g,bite,a,b,rnd,fill=2){
 
 
 function pinMemory(j){
- if(j<0||j>=day())return;
+ if(!travelBag().includes(j))return;
  if(R.memory!==j)R.links=R.links.filter(([a,b])=>b<6);
  R.memory=j;selected=6+j;takeOut(j)
 }
@@ -4657,7 +4751,7 @@ function endRiver(){let q=R.encounter,m=riverMetrics(q);fieldDone('渡船靠岸'
 function remixAlbum(q){
  q.picks??=[];const a=q.picks;
  const rows=each(9,i=>{
- const f=R.archive[i],idx=a.indexOf(i);
+ const f=stampAt(i),idx=a.indexOf(i);
  const spec=f?.spec||{root:nights[i],src:nights[i],part:route[i].fit[0],base:route[i].fit[2],method:route[i].fit[1]};
  return btn(culinary(nights[i],spec,'sampleMeal')+'<div><b>'+labelAt(i)+(idx<0?'':' · '+['主味','提香','手艺'][idx])+'</b><small>'+(idx===2||idx<0&&a.length===2?skills[i]:flavors[nights[i]])+'</small><small>'+(f?f.vote+'票 · 售'+f.sold+'份':'练习样品')+'</small></div>','draft('+i+')','stampDraft '+(idx>=0?'chosen':'') ,'draft'+i,idx<0&&a.length===3?'disabled':'')
  });
@@ -4665,7 +4759,7 @@ function remixAlbum(q){
 }
 function draft(i){let a=R.encounter.picks,n=a.indexOf(i);if(n<0)a.push(i);else a.splice(n,1);patchJob({})}
 function adoptLegacy(){
- const a=R.encounter.picks;R.mix=a.slice(0,2).map(at=>({id:nights[at],at}));R.legacy=a[2];R.finish=R.archive[a[2]]?.spec.method??route[a[2]].fit[1];R.base=1;R.hand=null;
+ const a=R.encounter.picks;R.mix=a.slice(0,2).map(at=>({id:nights[at],at}));R.legacy=a[2];R.finish=stampAt(a[2])?.spec.method??route[a[2]].fit[1];R.base=1;R.hand=null;
  fieldDone('今晚，上海的第一单',a.map((n,i)=>i===2?skills[n]:flavors[nights[n]]).join(' × ')+'。三站的经验都带到了，去调味台还能换。',6)
 }
 
@@ -4965,7 +5059,7 @@ function showPrototype(){
 function resetOffer(){const o=prototype();R.service=o.service;R.pieces=o.pcs;closePanel();save();refreshDesk()}
 function rush(){stockCounter(todaysPlan(),logDays().length+1)}
 function settle(j){
- if(R.at!=='rush'||R.stamp||!passed()||!R.store&&!episodeMode&&wins()!==day()||logDays().length>=8)return;
+ if(R.at!=='rush'||R.stamp||!passed()||!R.store&&!episodeMode&&!R.rehearsal&&!mayStamp()||logDays().length>=8)return;
  const plan=todaysPlan(),a=logDays();a.push(playDay(plan,a,j,R.tray?.tips||0));R.deal=0;R.tray=null;go('night')
 }
 function tradeTomorrow(){
@@ -5013,7 +5107,7 @@ function night(){
  <section class="weekPaper"><strong>${cohortLine(a)}</strong>${weeklyTrace(a)}
  <p>共售 ${x.sold} 盒 · ${x.buyers} 人购买 · 经营盈亏 ${sign(x.profit)} 币</p>
  <div class="actions">${sub('换个方案重算','shadowTest()','shadow')+sub('谁没买到','turnedAway()','detail')}</div></section></div>
- <footer class="actions">${turnKey(x)}${R.store?btn('结账 · 下一轮','cashDesk()','cta','wrapCycle'):x.sold?btn(episodeMode?'结算练习':'收摊领章','claimDay()','minor','collect'):sub('重新试卖','restartTrade()','retrySale')}${full?(R.store?'':x.sold?sub('重试这站','restartTrade()','retrySale'):''):sub('▶▶ 快进至第 8 天','fastAsk()','toWeek')+mainButton('调整第 '+(n+1)+' 天 →','tradeTomorrow()','tomorrow')}</footer></article>`)
+ <footer class="actions">${turnKey(x)}${R.store?btn('结账 · 下一轮','cashDesk()','cta','wrapCycle'):x.sold?btn(episodeMode||R.rehearsal?'结算试做':'收摊领章','claimDay()','minor','collect'):sub('重新试卖','restartTrade()','retrySale')}${full?(R.store?'':x.sold?sub('重试这站','restartTrade()','retrySale'):''):sub('▶▶ 快进至第 8 天','fastAsk()','toWeek')+mainButton('调整第 '+(n+1)+' 天 →','tradeTomorrow()','tomorrow')}</footer></article>`)
 }
 function fastAsk(){
  let a=logDays(),b=a.at(-1).plan;
@@ -5090,11 +5184,11 @@ function tryTomorrow(k,v){
 }
 function claimDay(){
  const a=logDays(),x=totals(a);
- if(R.store||R.at!=='night'||R.stamp||!passed()||!x.sold||(!episodeMode&&wins()!==day()))return;
+ if(R.store||R.at!=='night'||R.stamp||!passed()||!x.sold||(!episodeMode&&!R.rehearsal&&!mayStamp()))return;
  const test=lastTry(),d=a.at(-1),receipt={...x,decision:decisionSlip(a),originTest:sparkTrace(),alley:R.alley,discovery:discovery(),sign:R.autograph,firstTaste:test.people?.filter(p=>p.first).length,days:a,qty:a.reduce((s,c)=>s+c.plan.qty,0),price:d.plan.price,sale:x.discount,i:I(),j:day(),field:R.field?.summary||'',cup:!!R.cup,recalled:R.recalled.slice(),links:R.links.map(p=>p.slice()),clues:R.clues.map(evidence),memory:R.memory,vote:test.vote,reaction:test.line,spec:test.spec,
  name:esc(R.alias.trim())||test.spec.label,hand:test.hand,balance:balance()+x.net,aid:0,pred:R.pred.slice(),theory:myNote(),insight:linkText(),legacy:R.legacy,action:d.action};
  if(!validStamp(receipt,day()))return;
- R.stamp=true;R.receipt=receipt;if(!episodeMode)R.archive.push(receipt);go('result')
+ R.stamp=true;R.receipt=receipt;if(!episodeMode&&!R.rehearsal)R.archive.push(receipt);go('result')
 }
 
 
@@ -5920,7 +6014,7 @@ function experimentalNote(a){
  return sparkEvidence(a)+`<p>${a.discovery}</p><p>火候手记　${paletteText(a.spec)}（0–3 格）</p>${a.firstTaste!=null?'<p>第一口喜欢 '+a.firstTaste+' 人，第三口愿买 '+a.vote+' 人。</p>':''}${a.sign?'<p>小满的签名　辣蜜和原味各一盒，筷子只要一双。</p>':''}`
 }
 function borrowCity(i){
- const a=R.archive[i]?.spec;
+ const a=stampAt(i)?.spec;
  return a&&R.encounter?.personal?a.root:nights[i]
 }
 function ownMode(){
@@ -5929,13 +6023,13 @@ function ownMode(){
 }
 function travelAlbum(){
  const a=R.encounter.picks??=[];
- const items=each(9,i=>{const b=R.archive[i],pos=a.indexOf(i),dish=b?.spec||{root:nights[i],src:nights[i],part:route[i].fit[0],method:route[i].fit[1],base:route[i].fit[2]};
+ const items=each(9,i=>{const b=stampAt(i),pos=a.indexOf(i),dish=b?.spec||{root:nights[i],src:nights[i],part:route[i].fit[0],method:route[i].fit[1],base:route[i].fit[2]};
  return btn(culinary(nights[i],dish,'sampleMeal')+'<div><b>'+labelAt(i)+(pos<0?'':' · '+['主味','提香','工艺'][pos])+'</b><small>'+(pos===2||pos<0&&a.length===2?skills[i]:flavors[borrowCity(i)])+'</small><small>'+(b?b.vote+' 票 · '+(b.days?.length||1)+' 天售 '+b.sold+' 份':'练习样品')+'</small></div>','draft('+i+')','stampDraft '+(pos<0?'':'chosen'),'draft'+i,pos<0&&(a.length>=3||a.length===1&&borrowCity(a[0])===borrowCity(i))?'disabled':'')});
  fieldShell((R.homeTarget?'赶路小夜宵':'加班后的热饭')+(R.encounter.personal?' · 用我的配方。主味不可重复，第三站借工艺。':'。选一到三站，依次借主味、提香和工艺。'),'<div class="memoryDraft">'+items+'</div>',ownMode()+sub('重新搭配','patchJob({picks:[]})','unpick')+actionField('只留这 '+a.length+' 样','newAlbum()','blendHome',a.length>0),a.map((n,i)=>i===2?skills[n]:flavors[borrowCity(n)]).join(' × ')||'今晚的底味是上海葱油。')
 }
 function newAlbum(){
  const a=R.encounter.picks;R.mix=a.slice(0,2).map(at=>({id:borrowCity(at),at}));R.legacy=a[2]??null;
- R.inheritedFlavors=R.mix.map(q=>q.id);R.base=R.homeTarget?6:1;R.part=R.homeTarget?1:0;R.finish=a[2]!=null?R.archive[a[2]]?.spec.method??route[a[2]].fit[1]:1;
+ R.inheritedFlavors=R.mix.map(q=>q.id);R.base=R.homeTarget?6:1;R.part=R.homeTarget?1:0;R.finish=a[2]!=null?stampAt(a[2])?.spec.method??route[a[2]].fit[1]:1;
  R.hand=null;R.setPlate=true;
  fieldDone('这次只留下 '+a.length+' 样',a.map((n,i)=>i===2?skills[n]:flavors[borrowCity(n)]).join(' × ')+'，给'+(R.homeTarget?'赶路的人。':'晚归的人。'),6,{service:a.length>1?1:0,pcs:R.homeTarget?3:5,base:R.base,method:R.finish,tag:R.homeTarget?'路上吃':'加班饭'})
 }
@@ -6145,7 +6239,7 @@ const lanes={
  ]}
 };
 function backJoke(){
- const a=R.archive||[],got=j=>a[j]?.alley;
+ const got=j=>stampAt(j)?.alley;
  if(got(3))return got(3).branch?'那这回给她换个家长吧。在东京我已经当过她爸了。':'阿姨，我是她在东京认的儿子。今天来还儿童餐具。';
  if(got(6))return '阿姨，我是她在马尼拉的债权人。她欠我一只鸡翅。';
  if(got(7))return '阿姨我们已经谈过了。边边给她，中间没味的归我。';
@@ -6315,7 +6409,7 @@ function sparkData(n){
  return q?{short:q[0],cost:q[1],how:q[2],good:q[3],bad:q[4],why:q[5],ink:q[6],from:Math.floor(n/2)}:null
 }
 function availableStreets(){
- return Object.keys(lanes).map(Number).filter(i=>R.store||i===day()&&R.alley||R.archive[i]?.alley||R.spark&&Math.floor(R.spark/2)===i).sort((a,b)=>(a===day()?-1:b===day()?1:b-a))
+ return Object.keys(lanes).map(Number).filter(i=>R.store||i===day()&&R.alley||stampAt(i)?.alley||R.spark&&Math.floor(R.spark/2)===i).sort((a,b)=>(a===day()?-1:b===day()?1:b-a))
 }
 const sparkExtra=s=>sparkData(s?.spark)?.cost||0;
 
@@ -6350,7 +6444,7 @@ function streetTools(){
 function sparkBox(j){
  const a=availableStreets();if(!a.length)return;
  if(!a.includes(j))j=R.spark?Math.floor(R.spark/2):a[0];
- const card=lanes[j],pick=(R.alley&&j===day()?R.alley:R.archive[j]?.alley)?.pick;
+ const card=lanes[j],pick=(R.alley&&j===day()?R.alley:stampAt(j)?.alley)?.pick;
  const tags=a.length<2?'':'<div class="ideaMap">'+a.map(i=>btn(route[i].town,'sparkBox('+i+')',j===i?'active':'','idea'+i)).join('')+'</div>';
  const show=id=>{
   const u=sparkData(id),s=R.mix.length?dish():{root:I(),src:I(),part:0,method:1,base:6};
@@ -9407,23 +9501,23 @@ const pBtn=(txt,cmd,id='',cls='')=>btn(txt,cmd,'pBtn '+cls,id), pGo=(txt,cmd,id=
 const pIcon=(icon,label,cmd,id,cls='')=>btn(stampIcon(icon)+'<b>'+label+'</b>',cmd,'pIcon '+cls,id);
 function pMenu(home){
  const tile=(txt,cmd,id)=>btn(txt,cmd,'',id);
- if(!home&&R.store)return panel('我的餐车','<div class="tools">'+tile('生意记录','shopLog()','journal')+tile('换家店','titlePage();shopLobby()')+tile('回到封面','titlePage()','home')+pSwitch()+'</div>');
+ if(!home&&R.store)return panel('我的餐车','<div class="tools">'+tile('生意记录','shopLog()','journal')+tile('声音设置','sound()','adjustSound')+tile('换家店','titlePage();shopLobby()')+tile('回到封面','titlePage()','home')+pSwitch()+'</div>');
  const grid=home?
  pilotBtn()+tile('邀请朋友','openTripCard(true)','inviteTrip')+tile('番外篇','filmLibrary()','shortcuts')+tile('单站试玩','quickStart()','tryTokyo')+tile('结局收藏','gallery()')+tile('研发手记','journal()')+tile('更多选项','titleMenu(true)'):
- tile('看地图','mapPopup()')+tile('我的手记','journal()')+tile('这一步怎么做','pHow()','pilotHelp')+tile('更多选项','menu(true)')+tile('回到封面','titlePage()','home');
+ tile('选站','cityGate()')+tile('我的手记','journal()')+tile('声音设置','sound()','adjustSound')+tile('这一步怎么做','pHow()','pilotHelp')+tile('更多选项','menu(true)')+tile('回到封面','titlePage()','home');
  panel(home?'旅行背包':'休息一下',`<div class="tools pocketMenu">${grid}${pSwitch()}</div>`)
 }
 function pHow(){tipsNow()}
 function pMap(j){
- const k=day(),a=R.archive[j];
+ const k=day(),a=stampAt(j);
  $('atlasContent').innerHTML=`<div class="chartWrap">${journeyMarkup(k,j)}</div>
- <article class="visa pVisa"><h2>${a?a.name:headline[j]}</h2>
- <p>${a?'卖了 '+a.sold+' 份':j===k?landingSpot(k):region(j)}</p>
- ${pGo(j===k?landCTA(k):'回到'+labelAt(k),'depart()','depart')}</article>`;
+ <article class="visa pVisa"><h2>${a&&!R.rehearsal?a.name:headline[j]}</h2>
+ <p>${a&&!R.rehearsal?'卖了 '+a.sold+' 份':j===k?departureCue():region(j)}</p>
+ ${tourMapCTA(j)}</article>`;
  steer($('depart'))
 }
 function pTrim(kind){
- if(kind==='voyage')document.querySelector('.hud .location').innerHTML='<span>旅程　'+(day()+1)+' / 10</span><strong>我的炸鸡地图</strong>';
+ if(kind==='voyage')document.querySelector('.hud .location').innerHTML='<span>已盖章　'+wins()+' / 10</span><strong>我的炸鸡地图</strong>';
  if(kind==='spinScene'&&!previewing)$('spinSkip').textContent='跳过穿越 ›';
  if(kind.startsWith('strolling'))pStreet();
  if(kind==='shopShift'){
@@ -9434,7 +9528,7 @@ function pTrim(kind){
 function pStreet(){
  const j=R.room,inside=j>=0,need=day()===7&&!R.solved;
  const got=k=>need?known(k*3+1):fromShop(k),count=+got(0)+ +got(1),done=count===2;
- const title=done?'线索齐了，还能再逛':inside?(got(j)?'记好了，去另一家':need?'听听集点规则':'选一处找线索'):count===0?'点招牌，任选一家':'去另一家找线索';
+ const title=done?'线索齐了，还能再逛':inside?(got(j)?'记好了，去另一家':need?'听听集点规则':'选一处找线索'):count===0?R.firstTicket?'首单 · 任选一家探店':'点招牌，任选一家':'去另一家找线索';
  const opts=inside?each(3,k=>{
   const n=j*3+k,mark=known(n)?'done':n===(need?1+j*3:orderFor(j).n)?'target':'';
   return pIcon(symbols[k],['看菜单','听邻桌','翻小票'][k],'visitSpot('+k+')','walk'+k,mark)
@@ -9468,7 +9562,7 @@ function pGuess(){
 }
 function pStage(tag,name,inner,bg='sets2'){
  scene(bg,`<div class="pShell ${tag}">${inner}</div>`,'compactStage '+tag);
- document.querySelector('.hud .location').innerHTML='<span>'+pad(day()+1)+' / 10　'+M().town+'</span><strong>'+name+'</strong>'
+ document.querySelector('.hud .location').innerHTML='<span>'+(R.rehearsal?'试做':pad(day()+1)+' / 10')+'　'+M().town+'</span><strong>'+name+'</strong>'
 }
 function pTop(label,cmd,alt='',fn='',id=''){
  return '<div class="pHead">'+pBtn('‹ '+label,cmd)+ (alt?pBtn(alt+' ›',fn,id):'')+'</div>'
@@ -9529,7 +9623,7 @@ function pMix(){
   return btn(`${scentJar(id,({21:'泡',22:'露'})[id]||souvenirs[recollected(id)]?.[4])}<b>${flavors[id]}</b><small>${idx<0?(j<0?'上海':labelAt(j)):(idx?'✓ 提香':'✓ 主味')}</small>`,'pickBottle('+id+')','pBottle '+(idx>=0?'pOn':''),'jar'+id)
  }).join('');
  const selected=R.mix.map(q=>pBtn(flavors[q.id]+' ×','pickBottle('+q.id+')')).join('');
- const memory=R.store?pBtn('所有口味','pStoreJars()','allJars'):day()?pBtn('翻旧行囊','pBags()','openOld'):'';
+ const memory=R.store?pBtn('所有口味','pStoreJars()','allJars'):travelBag().length?pBtn('翻旧行囊','pBags()','openOld'):'';
  pStage('pBench',needed()===1?'选一味搭配':'加一两味，随你搭',(R.store?pTop('换家店','titlePage();shopLobby()','我的店','shopLog()'):pTop('看线索','openWall()',x?'换食客':'选食客','offerAgain()','pChange'))+
  `<section class="pShow"><h2>${flavors[I()]}，配什么？</h2>${dishPic}<div class="pTokens">${selected||(x?x.line:'点一瓶，试试新搭配。')}</div></section>
  <footer><div class="pRow pBottles">${items}</div><div class="pSpread">${memory}${limit>1?pBtn('换一排 '+(pFlavorPage+1)+'/'+limit,'pFlavorPage='+(pFlavorPage+1)%limit+';pMix()','pOtherJars'):''}${R.mix.length===2?pBtn('换主味','R.mix.reverse();R.hand=null;save();pMix()'):''}</div>${pGo('去选部位和做法　→',"pTab='part';pPage=0;prepTrial()",'adopt',unlocked())}</footer>`)
@@ -9538,10 +9632,10 @@ function pStoreJars(){
  panel('所有口味','<div class="tools">'+allowedTaste().map(id=>btn((R.mix.some(q=>q.id===id)?'✓ ':'')+flavors[id],"closePanel();pickBottle("+id+")")).join('')+'</div>')
 }
 function pBags(){
- panel('旅途里收集的味道',`<div class="pBags">${each(day(),i=>{const [id,n,tag,desc,c]=souvenirs[i]; return btn(scentJar(id,c)+'<b>'+n+'</b><small>'+labelAt(i)+'</small>','pBag('+i+')','pBottle','bag'+i)})}</div>`)
+ panel('旅途里收集的味道',`<div class="pBags">${bagCards(i=>{const [id,n,tag,desc,c]=souvenirs[i]; return btn(scentJar(id,c)+'<b>'+n+'</b><small>'+labelAt(i)+'</small>','pBag('+i+')','pBottle','bag'+i)})}</div>`)
 }
 function pBag(i){
- const [id,n,tag,desc,c]=souvenirs[i],a=R.archive[i];
+ const [id,n,tag,desc,c]=souvenirs[i],a=stampAt(i);
  panel(labelAt(i)+' · '+n,`<div class="pMemory">${i===5?latte(0):scentJar(id,c)}<p>${desc}</p>${a?'<small>'+a.name+' · 卖出 '+a.sold+' 份</small>':''}</div>
  ${pGo('带这味回厨房','pAdd('+i+')','takeAway')}${pBtn('再翻翻','pBags()')}`)
 }
@@ -9651,7 +9745,7 @@ function pTrySale(){
 }
 function pStamp(){
  const a=R.receipt,j=day(),n=a.days?.length||1;
- pStage('pBench pEnd',M().town+' · 收摊',`<div></div><section class="pShow"><div class="pSeal">✓　${pad(j+1)} / 10　${labelAt(j)}</div><h2>${a.name}</h2>${culinary(a.i,a.spec,'pFood')}
+ pStage('pBench pEnd',M().town+' · 收摊',`<div></div><section class="pShow"><div class="pSeal">${R.rehearsal?'试做 · 不计入主线':'✓　'+wins()+' / 10'}　${labelAt(j)}</div><h2>${a.name}</h2>${culinary(a.i,a.spec,'pFood')}
  <p>${n} 天卖出 ${a.sold} 份　·　${sign(a.net)} 币</p>${!j?'<small class="slipper">拖鞋找到了！挂在餐车的挡把上。</small>':''}</section>
  <footer>${pGo(onwardLabel(j),'leaveTown()','stamp')}<div class="pRow">${pBtn('看账本','review()','review')}${pBtn('带回店里','inStore()','inStore')}</div></footer>`)
 }
@@ -9779,12 +9873,9 @@ function drawChicken(c,t,k,age,poke){
 // The flight itself is the only required interruption. The tutorial uses
 // the real street, then hands control back to the map. Replays never save.
 const arrivalLines=[
- ['着陆成功','小岩，你穿越了！','随身行李已送达。转椅一把，拖鞋……一只。',4.2],
- ['语音识别异常','你说「研究炸鸡」？','信号不好，只听清后两个字。已为您转岗。',4.4],
- ['返程任务','集齐九枚章，回上海开店','这辆餐车归你了。沿途九座城，每城研发一款新炸鸡。',5.3],
- ['逛街取材','先逛两家店，各找一条线索','拍菜单、听邻桌、翻小票。先看哪家，你来挑。',4.9],
- ['研发新品','对照线索，想想做给谁吃','挑风味、部位、做法和包装。可以亲手炸，也能请店员。',5.5],
- ['通关条件','十人试吃，至少拿到七票','愿意再点就算一票。通过后开摊，卖出一份就盖章。',0]
+ ['定位 · 新加坡','小岩，你穿越了！','我是咯咯哒！人和转椅都到了，拖鞋只到了一只。',4.1],
+ ['返程导航','集齐九枚章，回上海开店','每城研发一款炸鸡。十人试吃，七人想再买，开摊卖出一份就盖章！',6.3],
+ ['早市来单了','「来份炸鸡当早餐！」','“我得赶早班车，另一只手还要刷卡。”',0]
 ];
 function pilotMarkup(replay){
  return `<section class="airShow ${replay?'airReplay':''}" id="airShow" aria-label="炸鸡系统播报">${fullArt(0)}
@@ -9793,8 +9884,9 @@ function pilotMarkup(replay){
  <button type="button" id="petBot" aria-label="戳一下炸鸡导航员"><canvas width="690" height="720" id="pilot"></canvas></button>
  <div id="petReply" role="status"></div></div>
  <section class="transmission">
- <div class="airStrip"><b><i></i>炸鸡导航员 · 小咯</b><span id="airLabel"></span></div>
+ <div class="airStrip"><b><i></i>炸鸡导航员 · 咯咯哒</b><span id="airLabel"></span></div>
  <div class="airLine" aria-live="polite" aria-atomic="true"><h2 id="airTitle"></h2><p id="airText"></p></div>
+ <div id="firstSlip"><b>01　先去两家店，各找一条线索。</b><span>卡住就点右上角的我。只提示，绝不代考！</span></div>
  <div class="airDots" aria-hidden="true">${each(arrivalLines.length,i=>'<i><b></b></i>')}</div>
  <div class="airActions">${btn('‹ 上句','airStep(-1)','airBack','airBack')}${btn('暂停','pauseAir()','airBack','airPause')}${btn('下一句 ›','airStep(1)','airNext','airNext')}</div>
  </section></section>`
@@ -9809,11 +9901,12 @@ function replayAir(){
  if(!sheet.open)sheet.showModal();
  sheet.scrollTop=0;animateRadio(true)
 }
-function quitAir(){
+function quitAir(take=false){
  const a=radio;if(!a||!a.node.isConnected)return;
  radio=null;
  if(a.replay){closePanel();a.node.remove();return}
- R.heardPilot=true;go('atlas')
+ if(take){R.firstTicket=true;R.client=0;R.base=defaultBox();R.finish=0;paperTap()}
+ R.heardPilot=true;R.crossed=true;go('atlas')
 }
 function pauseAir(){
  const a=radio;if(!a)return;
@@ -9822,14 +9915,16 @@ function pauseAir(){
 }
 function airStep(d){
  const a=radio;if(!a||!a.node.isConnected)return;
- const k=Math.max(0,a.k+d);if(k>=arrivalLines.length)return quitAir();
+ const k=Math.max(0,a.k+d);if(k>=arrivalLines.length)return quitAir(true);
  a.k=k;a.age=0;
  if(!a.replay){R.idx=k;save()}
  $('petReply').classList.remove('replyNow');
  const [label,title,text,dur]=arrivalLines[k];
  $('airLabel').textContent=label;$('airTitle').textContent=title;$('airText').textContent=text;
  $('airBack').disabled=k===0;$('airPause').style.visibility=dur?'visible':'hidden';
- $('airNext').textContent=dur?'下一句 ›':a.replay?'返回游戏':'打开地图 →';
+ a.node.classList.toggle('isOrder',!dur);
+ $('airNext').textContent=dur?(k===0?'怎么回家？':'看看首单 ›'):a.replay?'返回游戏':'接单，去早市 →';
+ if(!a.replay)$('airSkip').textContent=dur?'跳过介绍 ›':'先自己逛 ›';
  a.bars.forEach((b,i)=>{b.style.transform='scaleX('+(i<k||i===k&&!dur?1:0)+')'});
  const line=a.node.querySelector('.airLine');line.classList.remove('receiving');void line.offsetWidth;line.classList.add('receiving');
  audioEffect(k===1?650:690,k===1?246:1240,.123,.112);
@@ -9842,7 +9937,7 @@ function animateRadio(replay){
  let time=0,prev=0,lastFrame=-1,pat=-8,chirp=0;
  $('petBot').onclick=()=>{
   pat=time;audioEffect(520,1390,.135,.15);
-  const text=$('petReply');text.textContent=['我不在菜单上！','撤回键在上海。','我的工号？零零鸡。'][chirp++%3];text.classList.add('replyNow')
+  const text=$('petReply');text.textContent=['我不在菜单上！','撤回键在上海。','我叫咯咯哒，工号零零鸡！'][chirp++%3];text.classList.add('replyNow')
  };
  airStep(0);
  function motion(now){
@@ -9889,7 +9984,6 @@ const warmedPlates=new Map();
 // Guidance changes what is highlighted, not what can be chosen.
 function landingSpot(j){return route[j].block}
 function landCTA(j){return ['去逛早市','去逛椰香街','去巷口看看','去逛便利店','去炭火长街','去汉江边','去彩车总站','去逛夜市','去渡口','去弄堂摆摊'][j]+'　→'}
-function onwardLabel(j){return j===9?'揭晓结局':farewell().length?'收好印章　→':j===8?'回上海　→':'去'+labelAt(j+1)+'　→'}
 const steer=(el,all=false)=>{
  if(!el||el.disabled||el.classList.contains('glint'))return;
  el.classList.add('glint');if(all)el.classList.add('allChoices')
@@ -9950,7 +10044,7 @@ function pageTips(){
 }
 function tipsNow(){
  const [first,second]=pageTips();
- panel('小咯提示','<div class="roamTip"><p>'+first+'</p><p>'+second+'</p></div>'+pGo('知道了','closePanel()')+pBtn('重听系统介绍','replayAir()','hearAgain'))
+ panel('咯咯哒提示','<div class="roamTip"><p>'+first+'</p><p>'+second+'</p></div>'+pGo('知道了','closePanel()')+pBtn('重听系统介绍','replayAir()','hearAgain'))
 }
 function plateTile(key,i,pic,s){
  if(key==='base'&&[4,6,7].includes(i))return culinary(I(),{...s,base:i},'wrapTile');
@@ -9958,7 +10052,7 @@ function plateTile(key,i,pic,s){
 }
 function dayButtons(full,sold){
  const goOn=full?'':pBtn('再卖一天','tradeTomorrow()','tomorrow')+pBtn('卖到第 8 天','skipWeek()','fastWeek');
- const done=R.store?pGo('本轮结账','cashDesk()','wrapCycle'):pGo(sold?'收摊盖章':'重新试卖',sold?'claimDay()':'restartTrade()',sold?'collect':'retrySale');
+ const done=R.store?pGo('本轮结账','cashDesk()','wrapCycle'):pGo(sold?(R.rehearsal?'试做结算':'收摊盖章'):'重新试卖',sold?'claimDay()':'restartTrade()',sold?'collect':'retrySale');
  return (goOn?'<div class="pRow">'+goOn+'</div>':'')+done
 }
 function deltaHint(a){
@@ -9969,5 +10063,258 @@ function deltaHint(a){
 }
 function shortTaste(i){return ['参巴','焙茶','花生','咖椰','酸柑','青柠','九层塔','辣蜜','葱油','蒜酥','桂花','白胡椒','紫芋','茉莉','斑斓','椰乳','梅姜','椰糖','咸蛋黄','酸梅','咖啡','泡菜','鱼露'][i]||flavors[i]}
 function shortBase(i){return ['参巴','焙茶','花生','咖椰','酸柑','冬阴','椒盐','辣蜜','葱油','蒜酥'][i]||flavors[i]}
+
+// Receipts stay in play order, including on the traditional linear route.
+const receiptCity=a=>a?.j??nights.indexOf(a?.i);
+const stampAt=j=>R.archive.find(a=>receiptCity(a)===j);
+const fullPass=()=>nights.slice(0,9).every((_,j)=>!!validStamp(stampAt(j),j));
+const travelBag=()=>episodeMode||R.rehearsal||R.store?
+ Array.from({length:day()},(_,i)=>i):R.archive.map(receiptCity).filter(i=>i>=0&&i<9&&i!==day());
+const bagCards=fn=>travelBag().map(fn).join('');
+const mayStamp=()=>!R.rehearsal&&!stampAt(day())&&(day()!==9||fullPass());
+const stationKey=(j,repeat)=>repeat?'try'+j:'main'+j;
+const startedCity=s=>!['intro','portal','briefing'].includes(s.at)&&(s.crossed||s.heardPilot||s.at!=='atlas'||s.day>0);
+const homeWindow=()=>day()===9&&R.stamp&&!R.rehearsal;
+function travelInfo(j){
+ const complete=!!stampAt(j),preview=j===9&&!fullPass();
+ const replay=preview||(complete&&j!==9),key=stationKey(j,replay);
+ const here=day()===j&&!!R.rehearsal===replay&&!R.store&&!episodeMode&&startedCity(R);
+ const slot=here?R:R.stops?.[key];
+ return {complete,preview,replay,key,here,slot}
+}
+function nextStop(){
+ if(fullPass())return 9;
+ const paused=Object.entries(R.stops||{}).reverse().find(([k,x])=>k.startsWith('main')&&x.day<9&&!stampAt(x.day));
+ if(paused)return paused[1].day;
+ return nights.findIndex((_,i)=>i<9&&!stampAt(i))
+}
+function stopLabel(x){
+ if(!x)return '';
+ return ({atlas:'出发',cold:'抵达',returnHome:'归来',corner:'奇遇',extra:'剧情',street:x.room>=0?'探店':'逛街',detour:'挑战',board:'推理',split:'查店',offer:'接单',fusion:'调味',lab:'研发',hands:'下厨',taste:'试吃',plan:'备货',rush:'营业',outlet:'营业',night:'打烊',result:'收摊',after:'旅途',last:'归来',sponsor:'彩蛋',ending:'结局'})[x.at]||'继续'
+}
+function transitText(j){
+ const {here,slot,complete,preview,replay}=travelInfo(j);
+ if(here&&!homeOpen)return '正在这里';
+ if(slot&&!slot.stamp)return '继续 · '+stopLabel(slot);
+ if(j===9&&complete)return '回看 · '+(slot?stopLabel(slot):'结局');
+ if(preview)return '提前试做';
+ if(replay)return '已盖章 · 重玩';
+ return j===9?'回家开店':'出发'
+}
+function cityGate(){
+ if(R.store)return shopLobby();
+ if(episodeMode)return selectEpisode();
+ const cards=route.map((m,j)=>{
+  const {here,slot,complete,preview}=travelInfo(j);
+  const live=here&&!homeOpen;
+  const label=transitText(j);
+  return btn(`<div class="gateArt">${artwork(j)}</div><span class="gateNumber">${pad(j+1)}</span><span class="gateTown"><b>${labelAt(j)}</b><small>${label}</small></span>${complete?'<i>✓</i>':''}`,
+   'visitCity('+j+')','gateCard '+(live?'gateHere':slot?'gateSaved':''),'gate'+j,`aria-label="${region(j)} ${label}"`)
+ }).join('');
+ const note=fullPass()?'已集齐九枚章，上海等你开店。':'上海可先试做，集齐九枚章再正式开店。';
+ panel('选站',`<section class="gateSheet"><header><b>${wins()} / 10 枚章</b><span>${saved?'每站自动存进度':'存储空间不足'}</span></header><div class="gateGrid">${cards}</div><p>${note}<br>已盖章的站点可重玩，原成绩保留。</p></section>`)
+}
+function visitCity(j,advanceStory=false){
+ if(!Number.isInteger(j)||!route[j]||R.store||episodeMode)return;
+ const {replay,key,here}=travelInfo(j);
+ if(here&&!advanceStory){
+  if($('sheet').open)closePanel();
+  if(homeOpen)continueStory();
+  return
+ }
+ // Archive is shared by all cities. A parked station contains just its own work,
+ // never a nested copy of the trip or the whole collection of saved stations.
+ const wasHome=homeOpen,old=R;
+ const {archive,stops={},charm,fastServe,...progress}=old;
+ const slots={...stops};
+ if(startedCity(old)&&(!old.stamp||homeWindow())){
+  slots[stationKey(day(),old.rehearsal)]={...progress,openTab:pTab,pageInTab:pPage,jarPage:pFlavorPage}
+ }
+ const parked=slots[key];delete slots[key];
+ if($('sheet').open)closePanel();
+ clearInterval(typing);clearTimeout(autoTimer);autoAdvance=revealText=null;autoPlay=false;
+ homeOpen=false;selected=-1;trialBack=null;previewing=false;
+ if(parked){
+  R={...parked,archive,charm,fastServe};
+  R.recalled=[...new Set([...R.recalled,...(archive.at(-1)?.recalled||[])])].filter(i=>i!==j);
+ }else{
+  startDay(j,archive,charm,fastServe);
+  R.rehearsal=replay;R.crossed=true;
+  R.recalled=R.recalled.filter(i=>i!==j);
+  R.at=j===9&&!replay?'returnHome':'atlas'
+ }
+ R.crossed=true;R.stops=slots;
+ if(!R.rehearsal&&j===9)delete R.stops.try9;
+ pTab=parked?.openTab||'part';pPage=parked?.pageInTab||0;pFlavorPage=parked?.jarPage||0;
+ if(travelWriteFailed()){
+  R=old;homeOpen=wasHome;
+  panel('本次没有换站','<p>本机没有存下进度。请检查浏览器存储空间。</p>');return
+ }
+ if(!parked&&!advanceStory&&R.at==='atlas')depart();else render()
+}
+function travelWriteFailed(){
+ saved=true;save();return !saved
+}
+function onwardLabel(j){
+ if(R.rehearsal)return '去选站　→';
+ if(j===9)return '揭晓结局';
+ if(farewell().length)return '收好印章　→';
+ const k=nextStop();
+ return (k===9?'回上海':(R.stops?.['main'+k]?'继续 · ':'去')+labelAt(k))+'　→'
+}
+function tourMapCTA(j){
+ const now=day()===j;
+ const take=now?'depart()':'visitCity('+j+')';
+ const txt=now?landCTA(j):transitText(j)+' · '+labelAt(j)+' →';
+ return palm()?pGo(txt,take,'depart'):mainButton(txt,take,'depart')
+}
+function departureCue(){
+ return R.rehearsal?'试做 · 不改印章':day()===0&&R.firstTicket?'首单 · 赶早班车的客人':landingSpot(day())
+}
+
+// One lightweight portrait strip, captured from the same rig as the landing.
+// No extra renderer, animation loop, network or audio track during the journey.
+let copilotFaces;
+function portrait(k){
+ if(!copilotFaces)copilotFaces=[];
+ if(!copilotFaces[k]){
+  const frame=document.createElement('canvas');frame.width=184;frame.height=192;
+  const c=frame.getContext('2d');c.scale(184/690,192/720);
+  const args=[c,k===0?.12:.68,k,3.1,0];
+  try{
+   if(botDraw===undefined)botDraw=makeChicken();
+   if(botDraw&&studioGPU&&!studioGPU.getContext().isContextLost())botDraw(...args);
+   else drawChicken(...args)
+  }catch{drawChicken(...args)}
+  copilotFaces[k]=frame
+ }
+ return copilotFaces[k]
+}
+function fillPilot(el,mood=0){
+ if(!el)return;
+ const g=el.getContext('2d');g.clearRect(0,0,el.width,el.height);
+ g.drawImage(portrait(mood),0,0)
+}
+const gateButton=()=>btn('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 5.5l6-3 7 3 6-3v16l-6 3-7-3-6 3zm6-3v16m7-13v16"/></svg><span>选站</span>','cityGate()','gateButton','cityGate','aria-label="选站，查看旅程进度"');
+const pilotHead='<canvas width="184" height="192"></canvas>';
+function botBadge(inside=false){
+ return btn(pilotHead+'<i>?</i>',inside?'insideTip()':'askPilot()','botBadge',inside?'askHere':'buddy','title="问问咯咯哒" aria-label="问问咯咯哒，给我一点提示"')
+}
+function pilotHUD(kind){
+ if(homeOpen||previewing||R.sideFilm!=null||['briefing','portal','intro','sponsor'].includes(R.at))return;
+ const hud=document.querySelector('#play .hud'),nav=hud?.querySelector('nav');if(!nav)return;
+ nav.querySelector('#mapBtn')?.remove();
+ nav.insertAdjacentHTML('afterbegin',botBadge()+(episodeMode?'':gateButton()));
+ hud.classList.add('travelHUD');
+ const smile=R.at==='result'||R.at==='ending'||R.at==='taste'&&passed();
+ fillPilot($('buddy').firstElementChild,smile?2:R.at==='board'||R.at==='split'?1:0);
+ if(R.at==='street'&&!R.store&&!episodeMode&&!R.askedPilot&&!R.clues.length&&day()===0&&R.room<0){
+  $('buddy').insertAdjacentHTML('beforeend','<span class="haloText">迷路点我</span>')
+ }
+}
+const cityQuestion=[
+ '试着演一遍这位客人买早餐的动作。哪一步会让他停下来？',
+ '同桌的人意见不一样。他们能一起点单，吃到各自想吃的一口吗？',
+ '从出锅到开盒，过了多久？这段路上，哪处最可能让口感发生变化？',
+ '如果把新品首日的销量遮住，你还会选同一盒吗？',
+ '一个学生口袋里有多少钱？付完这一单，还打算买什么？',
+ '有人给同伴占座，有人排队等签名。几个人吃，能从点单数量看出来吗？',
+ '那抹颜色让人想试一口。要让人吃完一盒，接下来还需要什么？',
+ '你凭什么认出一家店？招牌、经营者和集点卡各能证明什么？',
+ '把最近流行的味道带上船，到靠岸时还剩下什么香气？',
+ '把旅程里最舍不得的一口留下。深夜回家的你，还想吃第二块吗？'
+];
+const tinyGames=[
+ ['先看排在最前面的人说了什么，再点包装交给他。','每包都要时间。给后两位还剩几秒？'],
+ ['点蘸碟调口味，请这一桌尝一下。','看完三个人的表情，再决定要不要多开一碟。'],
+ ['点相邻路口，给骑手画一条送餐路线。','把路程和到手的口感分开记。最短的那条一定最合适吗？'],
+ ['点 A、B 两盒下面的按钮，只让一处不同，再试卖一周。','假如两盒首日都卖给 100 个人，哪一盒能等来更多回头客？'],
+ ['按一按想买的东西，看看剩下多少硬币。','谁要一起吃？换一件看看，差的钱够买下一样吗？'],
+ ['先读这一位客人说的话，再翻对应的餐袋。','别只数有几份。哪些东西能说明有几个人一起吃？'],
+ ['点一下想试的酱，再分给试吃的人。','最受欢迎的一勺，给全家人吃会怎样？'],
+ ['翻一下集点卡，再看手里的小票。','找能互相印证的证据。'],
+ ['点通风档位，观察船开出去后的变化。','热度和脆度会一起走吗？看看它们变化最快的时段。'],
+ ['翻翻沿途的菜，挑出想带进上海的一口。','想保留的是香气、口感，还是一道工序？']
+];
+function nextHint(){
+ const a=R.at,j=day(),thought=cityQuestion[j],x=clientNow();
+ const trail=travelBag(),b=lastTry();
+ switch(a){
+ case 'atlas':return ['选一座城','点地图上的地名，再点下方按钮出发。想换城市，也可以点右上角「选站」。',R.rehearsal?'这次是试做，原来的印章和成绩都保留。':'九座城各拿一枚章，再回上海开最后一摊。'];
+ case 'street':{
+  const file=j===7&&!R.solved,done=i=>file?known(3*i+1):fromShop(i);
+  const n=+done(0)+ +done(1);
+  if(n===2)return ['两家都逛过啦',file?'打开手记，看看两边的集点规则。':'点「对照线索」，把两家店的发现摆在一起。还想查也可以继续逛。',thought];
+  const next=done(0)?1:0;
+  const tip=R.room<0?(n?'另一家是「'+shopName(next)+'」。点招牌进去逛逛。':'点一家店的招牌进去。两家各记一条线索，先去哪家都行。'):done(R.room)?'这家已经记好了，去「'+shopName(1-R.room)+'」听听另一种说法。':file?'留意集点的规定，听听邻桌怎么说。':'点菜单、邻桌或小票。选一个你想查的，把发现收进手记。';
+  return ['逛店取材　'+n+' / 2',tip,n?thought:'菜单上最显眼的那样，跟客人真正在买的是同一样吗？'];
+ }
+ case 'board':return ['像侦探一样看两眼',!readyBoard()?'再去没取到线索的店转一圈。':palm()?'每家留一条你信得过的线索，点下方按钮去试做。':'各点一张不同店的卡片作对照。拿不准也能先试做。',thought];
+ case 'offer':return ['第一份做给谁？','读一读两位客人的原话。选一位送样，或者自己摆摊。','你刚才记下的线索，跟谁说的情境更像？'];
+ case 'split':return ['这张小票算谁的？','按小票上的证据归档。还没证实的，先留个问号。',thought];
+ case 'fusion':return ['给炸鸡定个味',R.mix.length?'点选中的瓶子可以换口味，配好了就去试做。':'当地底味已经在碗里。点调料瓶，挑一种想和它搭配的味道。',trail.length?'翻翻旧行囊。以前在哪儿见过类似的吃法？当地顾客在意的又有什么不同？':thought];
+ case 'lab':return ['想象客人的第一口',palm()?'点部位、做法和包装，就能换选项。挑好后可以亲手下厨。':'分别挑部位、做法和包装。想自己炸，就点手作厨房。',x?'客人说「'+x.line+'」拿到你这份炸鸡时，哪一步最费劲？':thought];
+ case 'hands':{
+  const h=R.hand,k=h.stage;
+  const list=[
+   ['从虚线顶上的小圆点往下划。','沿一条线划到底，再松手换下一条。'],
+   ['把切好的肉一块一块拖进粉碗。','手指摁住肉，拖到碗中央再松开。'],
+   [h.placed.length<3?'把裹好粉的肉都拖进锅里。':'等指针进入金色区域，点「'+(h.flips.length?'捞起':'翻面')+'」。','不用慌，指针会再回来。'],
+   ['按画面上的目标点加料，再在碗里绕圈。','要从碗边顺着画，别从正中间来回划。'],
+   ['可以端给十位食客了。','留意第一口和第三口的表情有没有变化。']
+  ];return ['第 '+(k+1)+' 步 · '+['切肉','裹粉','掌火','调味','出餐'][k],...list[k]]
+ }
+ case 'taste':{
+  if(!b)return ['试吃中','等食客咽下这一口，再看结果。',thought];
+  if(b.vote>=7)return ['可以开摊啦','十人里有 '+b.vote+' 人愿意再买。去定价，看看他们会不会真掏钱。','口头说喜欢，和花钱再买，差在哪儿？'];
+  const diff=R.trials.at(-2);
+  return ['还差 '+(7-b.vote)+' 票','点没投票的食客听听反馈。试着只改一处，再请同一桌人尝。',diff?'上次 '+diff.vote+' 票，这次 '+b.vote+' 票。哪些人改了主意？':'看看他们是第一口就皱眉，还是吃到最后才放下？']
+ }
+ case 'plan':return ['准备开摊','用加减号调整份量和价格。看一眼要卖几盒才回本，准备好就开张。',R.field?'你刚才在街区试过一次。保留一个条件，换一个条件，再看生意。':'把自己当成客人。这一份吃得完吗？明天还想付这个价吗？'];
+ case 'outlet':case 'rush':return ['听听客人怎么说','留意出餐窗口，等这一波客人走完。可以快进，进货和定价都保留。','提前卖完和卖不动，哪种情况更需要先改备货？'];
+ case 'night':{
+  const ds=logDays(),sold=ds.some(d=>d.sold);
+  return ['第 '+ds.length+' 天打烊',R.store?'可以结账再开一轮，或看看今天的流水。':sold?(R.rehearsal?'这站试做完成，结算后就能换站。':'卖出过一份，就能收摊盖章。想看复购也可以再卖几天。'):'还没人下单。比较卖价和客人说的话，换个条件重试。',ds.length===1?'首日只能看到谁买了。多开几天，才知道谁会回来。':'今天总销量和老客回来的人数，哪一个更能回答你的问题？']
+ }
+ case 'result':return ['收摊咯',R.rehearsal?'试做不会改成绩。点选站回到之前的旅程。':'点下方按钮继续。你的配方和经营记录已经写进手记。','最想带走这道菜的哪一点？留给下一站试试。'];
+ case 'detour':return R.field&&!R.encounter?.again?['试验结束','收下刚才的发现。再逛逛街，或者直接回厨房试试。',thought]:[fieldNames[j],...tinyGames[j]];
+ case 'extra':case 'corner':case 'cold':case 'after':case 'returnHome':return ['路上见闻','点对话继续。遇到选择，就按自己的直觉试试。',thought];
+ case 'ending':case 'last':return ['到家了','翻开手记，看看你沿途做出的菜。','想再玩某一城？点选站，原有成绩会保留。'];
+ default:return ['我在这里','看看画面里的发光按钮。',thought]
+ }
+}
+function pilotPanel(d){
+ if(homeOpen||R?.sideFilm!=null||d.querySelector('.gateSheet,.pilotCoach,.airShow')||!d.querySelector('.panelHead'))return;
+ if(!d.querySelector('#dish0,#dish1,#allTickets,#listen,#chatDone,#snap,#noGuess,#predictBtn,#pred,#takeAway,#stockDone,#bag0,.pBags,#pRate,.snaps,.pTicket,.slips,.pMemory,.pGuest'))return;
+ d.querySelector('.panelHead h2').insertAdjacentHTML('afterend',botBadge(true));
+ fillPilot($('askHere').firstElementChild,1);
+}
+function insideTip(){
+ const body=$('sheet').querySelector('.modalbody'),tip=$('insideTip');
+ if(tip){tip.remove();return}
+ const t=$('pred')?'先看三周变化。你觉得趋势会继续，还是逐渐放慢？':$('stockDone')?'只动一处，再跟昨天比较。会更容易知道变化从哪儿来。':$('snap')?'点拍照把刚发现的细节收起来。':$('dish1')?'点一道菜看看细节。哪一点会改变客人吃它的方式？':$('noGuess')?'占比的分母是什么？可以先记下，预测下周是选做。':$('allTickets')?'顺着时间翻开三张小票，先看清统计的是谁的销量。':$('listen')?'点一下听客人说话。哪句话跟他买不买有关？':$('chatDone')?'留意客人抱怨的那一刻。把对话记下来吧。':'如果把这味带回厨房，你希望它出现在第一口还是最后一口？';
+ body.insertAdjacentHTML('afterbegin','<div id="insideTip" role="status">咯咯哒　'+t+'</div>');$('sheet').scrollTop=0;paperTap()
+}
+function askPilot(){
+ const [title,action,question]=nextHint();
+ if(!R.store&&!episodeMode&&!R.askedPilot){
+  R.askedPilot=true;document.querySelector('.haloText')?.remove();save()
+ }
+ panel('咯咯哒 · '+M().town,`<section class="pilotCoach"><div class="coachOrb" id="bigBuddy">${pilotHead}</div><small>${title}</small><p id="answerLine" aria-live="polite"></p>
+ <div class="coachActions">${btn('再想一步','anotherNudge()','nudge','anotherNudge')}${btn('我去试试','closePanel()','backToPan','backToPan')}</div></section>`);
+ const line=$('answerLine');
+ line.textContent=action;
+ line.dataset.tip=question;line.dataset.how=action;
+ fillPilot($('bigBuddy').firstElementChild,0);audioEffect(490,940,.116,.095);
+}
+function anotherNudge(){
+ const line=$('answerLine'),btn=$('anotherNudge');
+ const more=line.textContent===line.dataset.how;
+ line.textContent=more?line.dataset.tip:line.dataset.how;
+ btn.textContent=more?'怎么操作':'再想一步';
+ fillPilot($('bigBuddy').firstElementChild,more?1:0);
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)$('bigBuddy').animate([{rotate:'-10deg'},{rotate:'7deg'},{rotate:'0deg'}],{duration:395});
+ audioEffect(820,620,.089,.096)
+}
 
 titlePage();</script></body></html>
