@@ -2401,141 +2401,131 @@ button.pSlip:disabled{opacity:1;filter:none}
 }
 
 
-/* The ring follows the action, never an individual answer. */
-.guideAim{outline:2px solid #fff8cc!important;outline-offset:3px;box-shadow:0 0 0 7px #ffac3d6b,0 0 23px 5px #ff9a3661!important;animation:sgHalo 1.8s ease-in-out infinite}
-.guideAim:not(#next){position:relative;overflow:visible}
-.guideAim:not(#next):not(.guideGroup):after{
- content:"";position:absolute;width:34px;height:37px;right:4%;top:50%;pointer-events:none;
- background:center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 42'%3E%3Cg stroke='%236d321e' stroke-width='2.1' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M23 36L10 29c-6-3-6-8-1-8l6 1L8 10c-2-4 3-7 6-3l5 8q3-5 6-1q3-3 6 1q4-1 5 5q2 7-3 12l-8 5z' fill='%23fff9e6'/%3E%3Cpath d='M19 15l2 3m4-4 2 3m4-2 1 2M4 13l-3 1M6 6 3 4M12 3l1-2' fill='none'/%3E%3Cpath d='M20 36l14-8 3 6-13 7z' fill='%23ec6142'/%3E%3C/g%3E%3C/svg%3E");
- filter:drop-shadow(0 2px 2px #6a280c50);transform:translateY(-30%);animation:sgTap 1.8s ease-in-out infinite
-}
-#spinStart.guideAim:after,#rush0.guideAim:after{right:-8px;top:68%}
-#next.guideAim .more{background:#ffd984;color:#552126;border-radius:25px;padding:4px 12px;text-shadow:none}
-@keyframes sgHalo{0%,100%{outline-color:#ffe488}50%{outline-color:#fff;outline-offset:5px}}
-@keyframes sgTap{0%,55%,100%{transform:translate(2px,-24%) rotate(5deg)}22%{transform:translate(-3px,-41%) rotate(-5deg) scale(.91)}}
-body:has(#sheet[open]) #play .guideAim{outline:none!important;box-shadow:none!important;animation:none}
-body:has(#sheet[open]) #play .guideAim:after{display:none}
-.sgDock{gap:18px;padding:17px 20px 21px}
-.pDock.sgDock header strong{font-size:17px}
-.sgTicket{text-align:center;font-size:16px;line-height:1.6;margin-bottom:22px}
-.sgTicket small{color:#f5cf9d;font-size:13px}
-.sgBars{display:flex;gap:9px;justify-content:space-between;margin:16px auto 9px}
-.sgBars>div{display:flex;flex:1;align-items:center;flex-direction:column;justify-content:flex-end;color:#76311d;background:#fff1cc;border-radius:10px 10px 4px 4px;height:128px;border-bottom:3px dotted #e9ab66}
-.sgBars small{color:#7a462f;margin-bottom:auto;padding-top:9px;font-size:14px}
-.sgBars b{font-size:19px;padding-bottom:6px}
-.sgBars i{width:60%;height:var(--bar);background:linear-gradient(#f6a033,#de5626);border-radius:7px 7px 0 0;transform-origin:bottom;animation:sgRise .48s ease-out}
-@keyframes sgRise{from{transform:scaleY(0)}}
-.sgBench footer{gap:20px}
-.sgBench .pFood{width:min(96%,48dvh)}
-.sgOptions{border-radius:18px;gap:12px}
-.sgOptions button{font-size:17px;min-height:60px}
-.sgOptions .pPart i{height:clamp(38px,8dvh,75px)}
-.sgOptions .sgCoin{min-height:64px;font-size:20px;font-weight:800}
-.sgPickHint{min-height:52px;font-size:15px;font-weight:650;color:#ffecc4;display:grid;place-items:center;text-shadow:0 2px 4px #24101f}
-.sgVote{gap:10px;padding:4px}
-.sgVote p{margin:0 0 8px;font-size:15px}
-.sgTill,.sgTill small{text-align:center;justify-content:center}
-.sgTill b{font-size:22px}
-.lessonNext{display:block;font:650 15px/1.6 "PingFang SC","Microsoft YaHei",sans-serif;text-shadow:0 2px 4px #1c0723;color:#ffe7b4}
-.lessonNew:before{content:"新";display:inline-block;padding:1px 5px;font-size:12px;font-weight:800;background:#b13621;color:#fff4db;border-radius:5px;vertical-align:2px;margin-right:5px}
+/* System intro and replay. No third-party assets or fonts. */
+.radioScene .hud{display:none}
+#sheet:has(.airReplay){max-width:none;max-height:none;width:100%;height:100%;margin:0;border:0;padding:0;border-radius:0;overflow:hidden}
+.airShow{position:absolute;inset:0;isolation:isolate;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:max(16px,env(safe-area-inset-top)) max(4vw,env(safe-area-inset-left)) max(4dvh,env(safe-area-inset-bottom));overflow:hidden;background:#201324;--holo:#83ffe0;--gold:#ffdb83;font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+.airShow>.stillArt{position:absolute;inset:0;z-index:-3;opacity:1;filter:saturate(1.16);pointer-events:none}
+.airShow>.stillArt .lens{filter:blur(2px);animation:airTrack 26s ease-in-out both}
+.airShow:after{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,#39172100 1%,#120e271a 43%,#0f0c1c80),linear-gradient(#100b2099,#28122725 32%,#15132b7d 61%,#140e23f0 100%)}
+@keyframes airTrack{from{scale:1.1;left:48%}to{scale:1.02;left:51%}}
+.airHeader,.airStrip,.airActions{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.airHeader{z-index:2;grid-column:1/-1;font-size:14px;font-weight:650;letter-spacing:.03em}
+.airHeader span{display:flex;align-items:center;gap:9px;text-shadow:0 2px 4px #120721;color:#ffeed3}
+.airHeader span i,.airStrip b i{width:7px;height:7px;background:#8dffe1;box-shadow:0 0 11px #9fffe5;border-radius:50%}
+.airShow .airSkip,.airBack{border-radius:22px;min-height:41px;color:#ffedca;background:#1a162fc7;border:1px solid #ffe7b35c;padding:6px 15px;letter-spacing:.02em;font-size:14px;white-space:nowrap;font-weight:600}
+.airStage{display:grid;position:relative;place-items:center;container-type:size;min-height:0;align-self:stretch}
+#petBot{position:relative;display:block;isolation:isolate;aspect-ratio:690/720;width:min(96%,42dvh,430px);width:min(100cqw,91cqh,445px);transition:filter .3s;animation:airPop .78s cubic-bezier(.23,.94,.42,1.21) both;filter:drop-shadow(0 14px 15px #24152278);cursor:pointer}
+#petBot canvas{display:block;width:100%;height:100%;pointer-events:none}
+.airDisk{position:absolute;left:50%;bottom:6.5%;width:min(70%,33dvh,370px);width:min(73cqw,67cqh,332px);aspect-ratio:4.9;transform:translateX(-50%);border-radius:50%;box-shadow:0 0 24px #72ffc275,inset 0 0 22px #69ffdef0,0 0 0 9px #93ffeb1e;border:2px solid var(--holo);background:radial-gradient(ellipse,#e3fff4bb,#44dac657 27%,#64d8ab32 60%,transparent)}
+.airDisk:after,.airDisk:before{content:'';position:absolute;inset:16% 11%;border-radius:50%;border:1px dashed #d1fffc;opacity:.84;animation:airPulse 2.8s ease-in-out infinite alternate}
+.airDisk:before{inset:-16% -7%;border:1px solid #a1ffeab0;animation-delay:-1.3s}
+.airGlow{position:absolute;bottom:17%;width:80%;height:58%;pointer-events:none;background:linear-gradient(transparent,#80ffdf35);clip-path:polygon(1% 0,99% 0,75% 100%,25% 100%)}
+#petReply{position:absolute;bottom:8%;background:#fff5db;color:#572a2a;font:800 16px/1.45 "PingFang SC",sans-serif;box-shadow:0 5px 17px #22152a5c;padding:8px 19px;border-radius:18px 18px 18px 3px;opacity:0;translate:0 12px;transition:.21s;pointer-events:none}
+#petReply.replyNow{opacity:1;translate:0}
+.transmission{box-sizing:border-box;position:relative;margin:auto;align-self:end;text-align:left;width:min(100%,580px);padding:clamp(17px,2.4dvh,27px) clamp(17px,4.5vw,35px);background:linear-gradient(119deg,#221931f7,#101b2cf5 61%,#16353aed);border:1px solid #a8fae795;box-shadow:0 17px 58px #1b0d1580,inset 0 1px #fff5d915,inset 0 0 38px #6feada0c;border-radius:8px 29px 8px 29px}
+.transmission:before{content:"";position:absolute;top:-1px;left:7%;height:2px;width:72px;background:#aaffea;box-shadow:0 1px 10px #73ffeb}
+.airStrip{font:650 13px/1.4 "PingFang SC",sans-serif;color:var(--holo)}
+.airStrip b{display:flex;align-items:center;gap:8px;font-weight:650;letter-spacing:.03em}
+.airStrip span{color:#fed895;white-space:nowrap}
+.airLine{padding-top:15px;min-height:131px}
+.airLine h2{color:#fff3da;font:800 clamp(20px,5.6vw,28px)/1.36 var(--font);letter-spacing:0;text-wrap:pretty}
+.airLine p{color:#fff1d7;line-height:1.65;font-size:clamp(16px,4.4vw,19px);margin:9px 0 0;text-wrap:pretty}
+.airLine.receiving{animation:airText .26s ease-out}
+.airDots{display:flex;gap:5px;margin:12px 0 18px}
+.airDots i{flex:1;overflow:hidden;position:relative;height:3px;background:#ffffff29;border-radius:4px}
+.airDots b{position:absolute;inset:0;transform-origin:left center;background:var(--holo)}
+.airActions{gap:7px}
+.airActions .airBack{padding:5px 8px;min-width:60px;min-height:44px;font-size:14px;border:none;background:none;font-weight:600}
+.airActions .airBack:disabled{opacity:.35}
+.airNext{border-radius:34px;padding:10px 14px;min-height:46px;min-width:39%;font-size:16px;line-height:1.4;font-weight:800;color:#582714;background:linear-gradient(#fff2ba,#ffbd60);box-shadow:0 4px #b55626}
+@keyframes airPop{from{transform:translateY(12%) scale(.21) rotate(-21deg);opacity:0}62%{transform:translateY(-4%) scale(1.03) rotate(2deg);opacity:1}}
+@keyframes airPulse{0%{scale:.84;opacity:.31}100%{scale:1.1;opacity:.91}}
+@keyframes airText{from{transform:translateY(5px);opacity:.2}}
 @media(orientation:landscape){
- .sgBench.pShell footer,.sgWall.pShell footer{padding:10px 12px 13px}
- .sgBench.pShell .pShow>p{padding:5px 10px}
- .sgWall.pShell .pNotes{padding-bottom:9px}
- .sgBench .pFood{width:min(94%,54dvh)}
+ .airShow{grid-template-columns:46% 54%;grid-template-rows:auto minmax(0,1fr);padding-inline:max(5vw,env(safe-area-inset-left));padding-bottom:6dvh}
+ .transmission{align-self:center;grid-column:2;grid-row:2}
+ .airLine h2{font-size:clamp(20px,2.5vw,32px)}
+ .airLine p{font-size:clamp(15px,1.62vw,20px)}
+ .airLine{min-height:145px}
+ .airDisk{bottom:12%}
+ .airShow:after{background:linear-gradient(95deg,#27122a4d,#25172730 38%,#12101bca),linear-gradient(#180f2aa1,transparent 30%,#24172985)}
 }
-@media(max-height:560px){
- .sgDock{gap:13px;padding:10px 13px 14px}
- .sgBench footer{gap:14px}
- .sgDock header strong,.pDock.sgDock header strong{font-size:15px}
- .sgPickHint{min-height:42px}
- .sgBench .pSeal{margin:0;padding:4px 14px}
- .sgBars>div{height:110px}
- .sgBars{margin:6px 0 0}
- .sgBars small{padding-top:2px}
- .sgTicket{margin-bottom:10px}
- .sgVote{gap:5px}
+@media(max-width:359px),(max-height:504px){
+ .airHeader,.airStrip{font-size:12px}
+ .transmission{padding:14px}
+ .airLine{padding-top:9px;min-height:106px}
+ .airLine h2{font-size:19px}
+ .airLine p{font-size:15px;margin-top:6px;line-height:1.56}
+ .airActions{gap:3px}.airActions .airBack{padding:5px;font-size:12px;min-width:50px}
+ .airActions .airNext{font-size:14px;padding:8px 10px;min-height:41px}
+ .airDots{margin:6px 0 9px}
+ .airShow{padding-block:max(9px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-bottom))}
 }
-@media(max-width:359px){.sgOptions button{font-size:15px}.sgDock{padding:14px}.guideAim:not(#next):not(.guideGroup):after{right:1.5%;width:29px}}
-@media(prefers-reduced-motion:reduce){.guideAim,.guideAim:after,.sgBars i{animation:none!important}}
+@media(orientation:landscape) and (max-width:730px){.airShow{grid-template-columns:41% 59%;padding-inline:3vw}.airLine h2{font-size:18px}.airLine p{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.airShow *{animation:none!important;transition:none!important}}
 
-.sgMini{height:clamp(45px,9dvh,88px);width:auto;max-width:98%;margin:auto}
-.tripCourse .windowShow .lateDecision #rush0{min-width:170px;padding:11px 22px;font-size:16px;border-radius:22px}
-.tripCourse .lateDecision{padding-bottom:17px}
-.tripCourse .windowShow .buyer{max-width:32vw}
-.quickTrip #replayGuide{min-height:38px;padding:7px 16px;font-size:14px}
-.pDock.focusDock{padding:16px 18px 20px;gap:14px}
-.focusDock header strong{font-size:16px}
-.focusWords{display:flex;align-items:center;gap:12px;border-radius:14px;background:#fff0d5;color:#622d21;padding:10px 14px 10px 0;line-height:1.55;font-size:16px}
-.focusWords .facePort{width:21%;aspect-ratio:1;position:relative;overflow:hidden;flex:none}
-.focusData{background:#fff1d0;color:#682218;padding:12px 14px;border-radius:12px 16px;border-bottom:3px dashed #c68038;text-align:center;font-size:16px;font-weight:700}
-.focusData small{color:#82553a;font-size:12px;font-weight:500}
-.focusNumbers{display:flex;align-items:center;justify-content:space-evenly;margin:8px auto 4px}
-.focusNumbers b{font-size:23px;font-weight:850}
-.focusNumbers i{font-style:normal;color:#cd7128}
-.focusBoard footer{gap:18px;padding-bottom:6px}
-.focusBoard .pNotes{padding:10px 4px}
-.focusBoard .pSlip b{font-size:16px}
-.focusTrend{display:block;font-size:20px;font-weight:800;color:#a0321a}
-.focusBoard .focusPick{border-radius:16px;gap:8px;padding:14px 3px;font-size:16px;border:1.5px solid #ffd086;box-shadow:0 3px 0 #a45031;background:linear-gradient(150deg,#572a29f5,#301724);color:#ffebc8}
-.focusPick .sgMini{height:clamp(44px,9dvh,85px)}
-.focusPick:active{transform:translateY(2px);box-shadow:none}
-.focusPick .trayBits{width:min(30vw,136px);min-height:54px;max-height:85px;margin:0}
-.focusPick .focusPrice{font-weight:800;font-size:30px}
-.focusPick .focusPrice small{font-size:15px}
-.focusPick .focusJars{display:flex;justify-content:center;align-items:center;gap:3px}
-.focusJars .jar{font-size:clamp(9px,1.4dvh,14px);margin:0}
-.focusJars svg{width:34px;height:40px}
-.focusRetry{color:#ffd28b;font-size:15px;margin:0}
-.focusPlate .pBtn:not(.pHead *){justify-self:center}
+.glint:not(h2){outline:2px solid #ffdc85;outline-offset:3px;animation:waypoint 1.9s ease-in-out infinite}
+@keyframes waypoint{0%,100%{outline-color:#ffda7dbf;box-shadow:0 0 8px #ffc44833}50%{outline-color:#fff5b8;box-shadow:0 0 18px #ffae4590}}
+.allChoices:not(h2){border-radius:16px}
+.pRow.allChoices.glint{outline:2px solid #ffd88c;outline-offset:3px}
+.quickTrip .roamSpot{width:196px;height:155px;align-items:center;justify-content:center}
+.quickTrip .roamSpot b{display:flex;align-items:center;gap:8px;font-size:24px;line-height:1.32;border-radius:25px;padding:12px 21px;color:#ffedd1;white-space:nowrap;word-break:keep-all;background:#2a172cdf;box-shadow:0 4px 12px #260e17a8}
+.quickTrip .roamSpot svg{width:25px;height:25px}
+.quickTrip .roamSpot.hiSpot b{color:#49211d;background:#ffda86;border-color:#fff7ca}
+.quickTrip .roamSpot.hiSpot b:after{border-top-color:#ffda86}
+.quickTrip .roamSpot.signed b{background:#193d39dd;color:#c0ffe2;border-color:#8effcd}
+.quickTrip .roamSpot.signed span:after{content:' ✓'}
+.quickTrip .roamSpot.hasLane b:before{color:#ec9838}
+.quickTrip .pDock{padding:16px 18px 19px;gap:16px}
+.quickTrip .pDock header strong{font-size:17px}
+.quickTrip .pDock .pIcon{min-height:61px}
+.quickTrip .pTabs{background:#271c29d1;padding:4px}
+.quickTrip .pTabs.glint{animation-iteration-count:2;outline:1px solid #ffda7d91;outline-offset:0}
+.quickTrip .pTabs .active{background:#f69d3f38;border-radius:10px}
+.wrapTile{height:clamp(32px,6.3dvh,70px);max-width:100%;width:100%}
+.wrapTile canvas{object-fit:contain}
+.quickTrip .pShow .pTokens:empty{display:none}
+.quickTrip .pNight .pRow .pBtn{min-height:45px}
+.quickTrip .pShell .pRow.pBottles,.quickTrip .pDock .pRow,.quickTrip .pVotes{isolation:isolate}
+.quickTrip .pVotes{padding:3px}
+.quickTrip .pVotes p{text-wrap:pretty;line-height:1.5}
+.pDock .pRow:has(.done) .target{border-color:#ffdd8a}
+.roamTip+.pGold+.pBtn{width:100%;margin-top:14px}
+.roamTip{margin-bottom:20px}
+.quickTrip #replayRadio{padding:7px 14px;min-height:39px;font-size:14px}
+#app.quickTrip .pVisa h2{font-size:clamp(18px,5.4vw,25px);line-height:1.36;letter-spacing:0}
+#app.quickTrip .pVisa{padding-inline:18px;padding-bottom:20px}
+#app.quickTrip .pVisa p{font-size:14px}
+#app.quickTrip #rush0{font-size:15px;min-height:40px}
+#app.quickTrip .lateDecision{padding-bottom:15px}
+#app.quickTrip .buyer{max-width:32vw}
+@media(max-height:680px){
+ .quickTrip .pDock{padding:12px 14px 15px;gap:11px}
+ .quickTrip .pDock header strong{font-size:16px}
+ .quickTrip .pDock .pIcon{min-height:52px}
+ .quickTrip .pNight .pRow .pBtn{min-height:39px}
+}
 @media(orientation:landscape){
- .focusBoard.pShell footer{padding:12px 13px 15px}
- .focusDock.pDock{width:min(420px,58vw)}
- .focusBoard .pNotes{max-width:520px;justify-self:center;width:100%}
- .sgBench .sgTill b{font-size:19px}
- .sgBench .sgTill{padding:8px 11px}
+ .quickTrip .pShell footer{padding:8px 9px 11px}
+ .quickTrip .pShell .pTabs{padding:1px}
+ .quickTrip .pDock{width:min(410px,48vw)}
 }
-@media(max-height:550px){
- .focusWords{font-size:14px}.focusData{padding:8px}
- .pDock.focusDock{padding:10px;gap:10px}
- .focusData .focusNumbers{margin:5px auto}
- .focusDock header strong,.focusDock .pGold{font-size:15px}
- .focusBoard footer{gap:11px}
- .focusPick .trayBits{width:min(15vw,110px)}
- .focusBoard .focusPick{padding:7px 2px;font-size:14px}
- .tripCourse .windowShow .lateDecision #rush0{min-width:130px;padding:8px 14px;font-size:14px}
- .tripCourse .lateDecision{padding-bottom:11px}
- .focusBoard .pSlip b{font-size:14px}
- .focusTrend{font-size:16px}
+@media(max-height:470px){
+ .quickTrip .pDock{gap:9px;padding:10px}
+ .quickTrip .pDock header strong{font-size:14px}
+ #app.quickTrip #rush0{min-height:34px;font-size:13px}
+ #app.quickTrip .lateDecision{padding-bottom:9px}
+ .quickTrip .pDock .pIcon{font-size:13px}
 }
-@media(max-width:370px){
- .focusBoard .focusPick{font-size:14px}
- .focusDock .focusData small{font-size:11px;white-space:normal}
- .sgTill b{font-size:18px}
-}
-.focusWords .quoteGlyph{flex:none;padding:0 0 0 12px;color:#aa422c}
-.quoteGlyph svg{width:23px;height:23px}
-.focusPick.pBottle .trayBits{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:49%;justify-items:center;align-content:center;height:clamp(58px,10dvh,82px);aspect-ratio:auto;padding:4px;border:3px solid #ffdfae;margin-bottom:9px;box-shadow:0 4px #bd633a,0 6px 5px #3c1919}
-.focusPick.pBottle .trayBits i{display:block;width:100%;height:auto;max-height:121%;margin:0}
-.focusPick.pBottle .focusJars{gap:5px}
-.focusPick .focusJars .jar{font-size:clamp(8px,1.6dvh,13px)}
-.focusTill{padding:12px 14px}
-.focusTill .profitRow{display:grid;grid-template-columns:1.15fr 1fr 1fr;align-items:center;padding:6px 0;gap:3px;font-weight:650;font-size:15px;white-space:nowrap;text-align:center}
-.focusTill .profitRow:first-child{color:#905138;border-bottom:1px dashed #c78351;font-size:13px}
-.focusTill .profitRow:nth-child(2){color:#a62a19;background:#ffc26359}
-.focusTill .profitRow b{font-size:16px;margin:0}
-.focusTill small{font-size:12px;justify-content:center;margin-top:6px}
-@media(max-height:530px){
- .focusTill .profitRow{padding:3px;font-size:13px}
- .focusTill .profitRow b{font-size:14px}
- .sgBench .focusTill{padding:5px}
- .focusPick.pBottle .trayBits{height:51px;min-height:0}
-}
-@media(min-width:900px){
- .focusBoard .pNotes{gap:24px}
- .focusBoard h2{font-size:24px}
- .focusBoard .focusPick{font-size:19px;gap:14px}
-}
+@media(prefers-reduced-motion:reduce){.glint,.quickTrip .roamSpot b{animation:none!important}}
+.slipper{font-size:14px;text-shadow:0 2px 4px #1b0e1e}
+.voteChange{font-size:14px;color:#ffd183;font-weight:700;margin-left:.65em;white-space:nowrap}
+#app.voyage #wall{background-size:cover}
+.quickTrip .pShell.pEnd .pShow{gap:10px}
+.quickTrip .pShow .pFood{max-height:48dvh}
+.quickTrip .roamSpot[hidden]{display:none!important}
+@media(max-height:470px){.slipper{font-size:12px}.pEnd .pSeal{margin-bottom:0;padding:3px 10px}.quickTrip .pShell.pEnd .pShow{gap:5px}}
 
 </style></head><body><div id="app"></div><dialog id="sheet"></dialog><audio id="theme"></audio><script>'use strict';const images={"shop":"./a/23409a80e570ea5d.webp","wing0":"./a/54e5bbf586f253aa.webp","wing1":"./a/e53c1fd326564a07.webp","wing2":"./a/26ec1867dd6959fc.webp","wing3":"./a/21cf894d1b0d03cf.webp","wing4":"./a/47a1137dafe1a6db.webp","wing5":"./a/2c8531779e5c4341.webp","wing6":"./a/16647690ba88148a.webp","wing7":"./a/e20cbc979238297a.webp","wing8":"./a/c27b4e434f2680a1.webp","wing9":"./a/1e078c19fc6ef3bf.webp","wing10":"./a/d1789869c95de3e5.webp","wing11":"./a/21f4b9452250369c.webp","wing12":"./a/7d8e8ccd95fc7800.webp","wing13":"./a/315c728f50f87d80.webp","wing14":"./a/f77aafd58a55768e.webp","ga0":"./a/3ffb9ab66cf628f7.webp","ga1":"./a/9416ddd5c1d0cbaa.webp","ga2":"./a/42c5e250572c51f7.webp","ga3":"./a/f376d3fac1b4b7b1.webp","ga4":"./a/ae41ea951f39a4d5.webp","ga5":"./a/f67ab2c68c7999b0.webp","ga6":"./a/e85f581206be26a5.webp","ga7":"./a/549729fc82885828.webp","ga8":"./a/2ec5f7bc14d3b1ab.webp","ga9":"./a/e812439678833fbc.webp","ga10":"./a/b70eb5287d896d12.webp","ga11":"./a/8c641918edd8e536.webp","ga12":"./a/48e4e7464227cb37.webp","ga13":"./a/957ddabf29dea748.webp","ga14":"./a/8c1528fe683f62d3.webp","ga15":"./a/c3750dcd8ad96bf0.webp","ga16":"./a/cad641173d1e7ea4.webp","ga17":"./a/f5f45b279babc09d.webp","ga18":"./a/194432ac02d71b32.webp","ga19":"./a/3c7d4c2d78849824.webp","ga20":"./a/c6410b6438ef1e56.webp","ga21":"./a/e43de52b117f8238.webp","ga22":"./a/af3ae25a9eaf7752.webp","ga23":"./a/871ca6a1b1408c8d.webp","ga24":"./a/f9ba0e5f923098b4.webp","gb0":"./a/60b1dcff2e907a08.webp","gb1":"./a/d62485c22acc8a91.webp","gb2":"./a/27f4ac8ede87fa4a.webp","gb3":"./a/df2e317b94e9aded.webp","gb4":"./a/ac788de02a99d855.webp","gb5":"./a/3108256b0128ed80.webp","gb6":"./a/ef2a6b4b8d50aa59.webp","gb7":"./a/9feffd891eb12a7c.webp","gb8":"./a/7c590213f7a1ec44.webp","gb9":"./a/cf7caf690d2bce17.webp","gb10":"./a/bf91e7447ae16765.webp","gb11":"./a/e82b8992323341eb.webp","gb12":"./a/e043b365d63c8690.webp","gb13":"./a/d19849138e221b19.webp","gb14":"./a/444b5ab42daaaf61.webp","gb15":"./a/fed305fa56ca7ef7.webp","gb16":"./a/605d4de47acd9197.webp","gb17":"./a/fd92838c840d375a.webp","gb18":"./a/00aaf45aead9a0e1.webp","gb19":"./a/1c013a8b9e8c4f39.webp","gb20":"./a/c2bb8051d855fa7a.webp","gb21":"./a/85b02943ff1456b6.webp","gb22":"./a/3e3f0035d7816015.webp","gb23":"./a/a8a16ff140df4dfc.webp","gb24":"./a/8196993f77a3f11b.webp","base0":"./a/967e7908b1728511.webp","base1":"./a/0369893c678676b8.webp","base2":"./a/ad15e31c8d80ec91.webp","base3":"./a/393cb7a569959f7a.webp","base4":"./a/3ac2f2422447d8ea.webp","base5":"./a/2ace5ebf310be206.webp","base6":"./a/6963b91dc54aef9f.webp","base7":"./a/cee25ed93deab244.webp","base8":"./a/1c12b6f84711c01a.webp","base9":"./a/85121b1f7ef9f2aa.webp","base10":"./a/ccdaaf04a8ebf84d.webp","sets0":"./a/9d02bd152cbf4658.webp","sets1":"./a/a763890a3100e5ba.webp","sets2":"./a/0d950b99f707f7e4.webp","sets3":"./a/acdb443ebb70f8c5.webp","lu0":"./a/6fff5bac1ad90687.webp","lu1":"./a/84799fc5b52d9ee5.webp","lu2":"./a/f0a3218b9a3fbdac.webp","lu3":"./a/fcde68c86a50a059.webp","lu4":"./a/4711df838e59052c.webp","lu5":"./a/76dba447d1a5d061.webp","lu6":"./a/9b2004231ce67c5c.webp","lu7":"./a/566465a59f61c003.webp","lu8":"./a/e4e6d61718497fa4.webp","lu9":"./a/ec36aaebfdb51dcb.webp","lu10":"./a/a2c67cd5720b6660.webp","lu11":"./a/549fbfe688e502b3.webp","sherry0":"./a/4641511a9bec47de.webp","sherry1":"./a/b5accae90c048b1e.webp","sherry2":"./a/cb31756e2a7bfbf4.webp","sherry3":"./a/066a8c439c045ffe.webp","sherry4":"./a/18fc524f64ca1816.webp","sherry5":"./a/72de8b9aa9ed2915.webp","sherry6":"./a/e7c801b887c7b558.webp","sherry7":"./a/d641babd1b6ef3a7.webp","sherry8":"./a/a15eaefbd96f401b.webp","sherry9":"./a/fbb16641636f1c1d.webp","sherry10":"./a/1d812cbfde3a10ef.webp","sherry11":"./a/ded78faadf0412b2.webp","tool0":"./a/55faf52488221cd5.webp","tool1":"./a/0ea479da6cc28f20.webp","tool2":"./a/1512121b1c1d2b88.webp","tool3":"./a/1b43047c3a70c2df.webp","tool4":"./a/27cf9aab73b2d945.webp","tool5":"./a/ea00584cb6c57320.webp","tool6":"./a/036152f13d26d6d2.webp","tool7":"./a/5fabb052b6519721.webp","tool8":"./a/bd4463236756da32.webp","raw0":"./a/fc2b3d30d2a5c7c3.webp","raw1":"./a/48d86cfefb320573.webp","raw2":"./a/4ea77c8ae9c56fd0.webp","raw3":"./a/888d1d058659f210.webp","raw4":"./a/eab69e40c60b0773.webp","raw5":"./a/c989ba40f305fec3.webp","raw6":"./a/808634143abfbbd4.webp","raw7":"./a/a3f947f3bdb13234.webp","raw8":"./a/ae273ff986062c0d.webp","raw9":"./a/fe0a7b729bc1111f.webp","raw10":"./a/7e6cbcece6bf91d7.webp","raw11":"./a/2146ae8d53bcb26b.webp","raw12":"./a/eca533dc08759313.webp","raw13":"./a/f40ad3b00018ddf1.webp","raw14":"./a/b07769daa540ce98.webp","scene":"./a/569e49f638b86867.jpg","arrive":"./a/709b12184aded1e1.jpg","cityeast":"./a/6f0dfec18333adaa.jpg","citysea":"./a/830b29165860f26e.jpg","citylast":"./a/2918c27eb8e7dbb6.jpg","vShop0":"./a/7eddf78a16bc1629.jpg","vShop1":"./a/c31f5c9a62f25939.jpg","pieces":"./a/9ddf99a2b857564a.png"};
 /*The MIT License
@@ -2571,7 +2561,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 const gameScore={"city0":"./a/eb495e1fc4fc8b4a.mp3","city1":"./a/c687d3edd4c9d495.mp3","city2":"./a/7e03126425f83fec.mp3","city3":"./a/dabb0f560c4b373c.mp3","city4":"./a/3483fe596a0e7d70.mp3","city5":"./a/20f98945a1348f34.mp3","city6":"./a/f636d8f4204c4d80.mp3","city7":"./a/3dade5b94deb751d.mp3","city8":"./a/89fbf327c2c86922.mp3","city9":"./a/0d9693c008ff63f9.mp3","quick":"./a/1f9b5a62d3b1f443.mp3","orbit":"./a/5ad1ea8c69a75828.mp3","return":"./a/c405f173f1f45b65.mp3","yum":"./a/03d8d622f26948d3.mp3","gentle":"./a/dd211706d7df1cfd.mp3","eh":"./a/ad7b9d764cf4d70c.mp3","wow":"./a/3deac26ee8592615.mp3","laugh":"./a/383a4900b637e64a.mp3","yes":"./a/db05970d902cada8.mp3"};
 
 const coast="M-8.0,-8.0 603.4,-8.0 593.9,0.1 585.9,7.5 569.2,14.8 561.3,15.0 553.5,8.9 536.7,18.1 534.8,22.3 530.0,21.5 524.6,25.7 520.8,30.0 521.3,39.0 514.9,41.7 512.6,43.9 507.9,47.6 499.6,49.7 494.2,53.0 493.8,58.5 492.3,59.8 497.3,61.9 504.4,67.3 515.2,82.1 518.2,90.2 518.4,104.6 513.6,111.5 502.3,113.9 492.3,119.0 481.1,120.1 479.7,113.3 482.0,103.9 476.5,90.9 485.7,88.8 477.2,78.1 471.1,75.8 469.6,78.1 465.9,79.1 465.5,76.8 462.3,75.6 458.9,73.6 462.3,68.1 465.3,66.7 464.1,64.4 467.3,57.6 466.5,55.6 459.2,54.2 453.3,50.9 435.8,54.5 426.7,60.4 413.2,63.8 419.8,58.0 417.2,53.1 427.1,44.7 420.5,38.2 409.6,42.6 395.5,51.3 387.8,59.3 375.5,60.0 369.2,65.8 375.8,74.2 386.0,76.3 386.4,81.9 396.3,85.6 410.3,76.6 421.4,81.5 429.5,81.8 431.5,88.4 413.8,91.9 407.9,98.6 395.8,104.9 389.4,113.6 402.9,120.5 407.8,132.8 415.4,144.2 423.9,153.8 423.6,163.1 415.8,166.5 418.8,173.2 426.2,177.1 424.2,187.3 421.0,197.2 414.1,198.3 404.9,211.8 394.8,228.2 383.2,243.2 366.0,254.7 348.6,265.2 334.5,266.7 326.9,272.2 322.6,268.1 315.5,274.4 298.1,280.6 284.8,282.5 280.5,295.7 273.6,296.5 270.3,287.4 273.3,282.6 256.5,278.6 250.6,280.6 233.9,291.3 223.5,303.1 220.8,311.8 230.3,324.9 242.0,341.3 253.4,349.0 261.0,359.1 266.7,382.2 265.0,404.2 254.6,412.4 240.3,420.4 230.1,430.9 214.5,442.5 209.9,434.5 213.5,426.0 204.2,418.9 193.7,417.1 188.7,410.6 182.3,397.7 171.1,391.9 160.4,392.2 162.2,382.3 151.2,382.4 150.2,396.2 143.5,414.4 139.4,425.5 140.3,434.5 148.4,434.9 153.5,446.3 155.8,457.1 162.7,464.3 170.3,465.7 176.8,472.2 179.7,473.4 187.0,480.9 192.3,489.3 193.0,497.7 191.7,503.4 192.9,507.7 193.8,515.1 198.2,518.6 203.1,529.6 202.9,533.8 194.0,534.7 182.2,525.4 167.4,515.5 165.9,509.1 158.7,500.8 157.0,490.4 152.5,483.6 153.8,474.5 151.1,469.2 146.1,464.4 144.0,458.2 137.4,451.1 131.3,445.2 129.3,452.6 126.9,445.6 128.2,437.8 131.9,425.8 130.7,416.6 134.6,407.0 130.3,399.6 131.4,386.0 126.3,379.5 122.2,364.5 120.0,348.7 114.5,338.4 106.3,344.7 92.1,353.6 85.1,352.5 77.4,349.5 81.7,334.0 79.1,322.3 69.3,307.9 70.8,303.4 63.5,301.8 54.6,291.6 51.0,285.1 50.3,278.7 47.9,272.7 42.7,265.4 31.2,264.9 32.3,270.1 28.4,277.0 23.1,274.5 21.3,276.8 17.7,275.4 12.9,274.3 11.1,278.9 2.6,278.7 -8.0,280.5ZM662.5,582.5 684.2,591.1 707.3,598.3 715.9,604.7 722.9,610.9 724.8,618.3 745.6,626.1 748.6,632.7 737.1,634.0 739.9,642.3 751.1,650.6 759.2,663.8 766.3,663.4 765.8,668.9 775.5,671.1 771.7,673.4 785.0,678.7 783.7,682.3 775.4,683.2 772.3,679.9 761.6,678.5 748.9,676.6 739.2,668.7 732.1,661.8 725.6,650.8 709.3,645.4 698.7,648.9 691.1,653.1 692.7,662.3 682.9,666.6 675.9,664.5 662.9,664.0 651.8,653.7 639.1,651.2 636.0,654.8 620.2,655.1 625.5,645.0 633.3,641.5 630.1,627.9 624.1,617.4 599.9,606.8 589.6,605.8 570.8,594.2 567.1,600.3 562.3,601.4 559.5,596.8 559.4,591.4 549.9,585.3 563.3,580.8 572.2,581.0 571.2,577.7 552.9,577.7 547.9,570.2 536.8,567.9 531.5,561.7 548.3,558.7 554.7,554.6 574.8,559.7 576.8,564.4 580.3,584.6 593.2,592.1 603.6,578.8 618.0,571.3 629.1,571.3 639.8,575.6 649.1,580.1 662.5,582.5ZM808.0,595.8 808.0,595.8 808.0,602.2 808.0,602.2 805.1,597.4 799.4,593.3 792.3,587.9 783.3,584.3 786.8,581.2 793.5,584.8 797.7,587.5 803.0,590.5 808.0,595.8ZM791.3,623.0 784.4,626.1 778.0,629.0 771.4,629.0 761.1,625.3 754.0,621.8 755.0,618.0 766.2,619.8 773.1,618.8 775.0,612.8 776.8,612.5 778.0,619.2 785.1,618.2 788.6,613.9 795.6,609.5 794.2,602.1 801.7,601.9 804.2,603.9 804.0,610.8 799.8,618.5 793.2,619.5 791.3,623.0ZM463.6,667.4 455.5,676.7 444.8,679.5 443.3,678.0 444.4,673.7 449.7,666.1 462.1,661.2 463.6,658.2 474.3,655.4 483.0,655.0 487.0,653.4 491.7,655.0 487.1,658.4 474.1,663.8 463.6,667.4ZM577.6,636.2 576.4,626.8 578.6,622.3 581.2,618.1 584.1,621.7 584.1,627.7 577.6,636.2ZM343.1,481.9 352.8,473.2 359.1,463.4 364.1,463.4 370.5,469.7 371.1,475.2 379.4,478.7 389.8,482.4 388.9,487.3 380.5,487.9 382.7,494.0 373.5,498.3 366.4,509.6 375.6,521.4 373.4,527.2 387.5,538.7 372.7,540.2 368.5,548.7 369.0,560.0 357.0,568.6 356.7,581.1 351.9,600.2 350.0,595.7 335.8,601.3 330.9,593.7 321.9,593.0 315.7,589.0 300.8,593.5 296.3,587.4 288.1,588.1 277.8,586.7 275.9,569.9 269.7,566.4 263.6,555.7 261.9,544.8 263.4,533.2 270.8,524.9 280.0,529.2 289.6,526.9 292.1,516.3 297.5,513.9 312.5,511.2 321.4,501.3 327.6,493.4 332.5,488.7 343.1,481.9ZM517.2,585.0 530.9,588.7 535.4,598.2 524.9,593.1 514.5,592.0 507.4,592.9 498.8,592.4 501.7,585.5 517.2,585.0ZM485.9,597.4 477.3,595.1 474.9,589.7 487.5,589.1 490.6,593.2 485.9,597.4ZM499.2,522.8 500.1,529.6 507.4,530.7 508.6,535.8 507.9,546.8 501.5,545.5 499.6,553.1 504.7,559.7 501.2,561.2 496.2,553.3 492.5,537.4 495.0,527.4 499.2,522.8ZM436.6,539.1 451.0,538.5 463.3,529.4 465.5,532.2 455.5,544.7 446.1,547.1 434.0,544.6 413.2,545.2 402.3,547.0 400.5,556.5 411.7,567.6 418.4,561.9 441.7,557.7 440.7,563.4 435.3,561.6 429.9,569.0 418.8,573.8 430.7,589.8 428.4,594.1 439.6,608.6 439.5,616.8 432.9,620.4 428.0,616.0 434.0,605.8 421.7,610.6 418.6,607.2 420.2,602.4 411.2,595.0 412.2,582.8 403.8,586.6 404.9,601.2 405.4,619.1 397.5,620.9 392.1,617.3 395.7,605.7 393.7,593.7 388.5,593.6 384.6,585.0 389.8,576.8 391.6,566.9 397.8,548.1 400.4,542.9 411.1,533.6 420.9,537.3 436.6,539.1ZM403.7,678.2 387.1,669.5 398.8,667.0 405.3,670.8 409.7,674.6 408.9,678.0 403.7,678.2ZM416.8,656.7 425.1,655.8 436.3,651.2 434.4,658.1 415.7,661.7 399.0,660.1 399.0,655.6 408.9,653.0 416.8,656.7ZM378.2,654.5 386.0,653.5 389.1,658.8 374.6,661.3 366.0,663.0 359.3,662.9 363.5,655.7 370.4,655.6 373.7,651.2 378.2,654.5ZM256.1,630.3 257.8,634.7 281.8,636.0 284.5,630.8 307.7,636.8 312.2,644.9 331.0,647.2 346.3,654.6 332.1,659.4 318.3,654.4 307.0,654.7 294.0,653.8 282.3,651.5 267.9,646.8 258.7,645.5 253.5,647.1 230.7,641.9 228.5,636.6 217.1,635.6 225.6,623.7 240.8,624.4 250.9,629.3 256.1,630.3ZM204.6,563.6 206.7,572.3 211.1,579.3 220.3,580.4 226.4,588.3 223.2,603.8 222.7,623.2 208.9,623.4 198.3,613.0 182.3,602.8 177.0,595.2 167.5,585.0 161.3,575.6 151.8,558.1 140.8,547.7 137.1,537.0 132.5,527.2 121.2,519.3 114.7,508.6 105.3,501.6 92.3,487.9 91.2,481.5 99.2,482.0 118.5,484.4 129.6,496.6 139.3,505.1 146.2,510.3 158.0,523.8 170.7,523.9 181.2,532.5 188.5,543.0 198.0,548.7 193.0,558.9 200.1,563.2 204.6,563.6ZM531.7,708.0 532.7,706.7 540.3,702.3 546.7,703.8 557.2,701.4 557.0,695.0 547.8,690.9 554.5,689.1 562.7,692.2 569.4,697.3 579.9,700.5 583.5,699.3 591.2,703.1 598.5,699.5 603.2,700.6 606.2,698.2 611.9,704.4 610.1,708.0 672.5,708.0 671.1,705.1 674.1,698.5 676.5,691.6 676.8,688.0 681.5,683.3 685.0,689.5 685.8,697.3 689.0,698.8 689.5,704.1 692.3,708.0ZM268.4,322.5 258.2,318.7 257.8,307.9 264.0,302.2 277.7,298.7 284.8,299.0 287.6,303.8 282.1,309.3 279.2,316.5 268.4,322.5ZM422.2,245.1 414.7,265.1 409.3,275.4 402.8,264.8 401.3,255.6 408.7,243.3 418.7,233.8 424.4,237.5 422.2,245.1ZM410.4,391.2 404.0,381.7 414.7,382.1 419.1,386.6 415.8,397.4 410.4,391.2ZM432.3,425.2 435.5,421.7 436.8,414.0 443.7,413.2 441.7,421.7 451.0,409.6 449.8,421.5 445.3,425.6 441.4,433.5 437.5,437.2 429.8,428.6 432.3,425.2ZM479.7,444.8 481.0,453.1 481.7,460.1 477.5,471.6 472.9,458.8 467.0,465.2 471.0,474.4 467.5,480.2 452.8,473.0 449.3,463.9 453.0,458.0 445.1,452.1 441.2,457.3 435.3,456.8 426.1,463.8 424.0,460.1 428.9,449.6 436.8,446.0 443.6,441.3 448.0,447.0 457.5,443.6 459.6,438.0 468.4,437.7 467.7,428.0 477.8,433.9 478.8,440.2 479.7,444.8ZM381.3,433.5 364.7,445.4 370.8,436.7 379.8,429.0 387.3,420.3 393.9,407.9 396.1,418.1 387.9,425.0 381.3,433.5ZM429.2,322.2 427.2,327.4 431.4,336.3 428.1,346.7 420.8,350.9 418.8,360.9 421.6,370.9 428.2,372.3 433.8,370.8 449.4,377.7 448.2,384.5 452.3,387.5 451.0,393.3 441.2,387.1 436.6,380.6 433.4,385.2 425.4,377.7 414.1,379.5 407.9,376.8 408.5,371.6 412.4,368.4 408.7,365.5 407.0,370.1 400.9,362.9 399.0,357.4 398.5,345.4 403.6,349.6 404.9,330.0 408.9,318.7 416.5,318.7 424.2,322.3 428.1,319.0 429.2,322.2ZM425.5,407.3 423.6,401.3 431.0,405.2 439.0,405.2 438.8,410.4 433.0,415.7 425.0,419.5 424.6,413.7 425.5,407.3ZM468.8,398.0 472.3,411.9 462.7,408.6 462.9,412.8 465.9,420.5 460.0,423.3 459.5,414.5 455.7,413.9 453.8,406.3 461.1,407.3 461.0,402.6 453.3,393.0 465.3,393.3 468.8,398.0ZM673.5,60.2 662.0,72.8 662.2,85.7 657.5,95.7 659.7,102.0 653.2,110.8 637.2,116.7 615.2,117.4 597.4,131.7 589.0,126.9 588.5,117.5 566.7,120.3 551.9,126.2 537.3,126.4 550.0,135.6 541.6,156.9 533.6,162.1 527.5,157.3 530.6,146.0 522.7,142.4 517.6,133.8 529.4,129.9 536.0,122.1 548.6,115.6 557.7,107.1 582.6,103.3 596.0,105.9 609.0,83.7 617.4,89.7 635.7,77.2 642.8,72.3 650.7,57.0 648.6,43.0 653.8,35.1 667.1,32.8 673.9,50.1 673.5,60.2ZM707.6,0.5 716.5,-4.8 719.3,9.2 700.8,12.6 689.8,25.1 670.2,16.5 663.3,30.2 649.5,30.4 647.7,18.0 653.9,8.3 667.2,7.6 670.5,-8.0 687.5,-8.0 689.3,-6.4 698.9,-2.2 707.6,0.5ZM554.6,131.7 561.6,124.3 568.7,125.7 573.8,120.4 583.0,123.1 584.6,127.4 577.5,135.0 572.4,131.0 566.0,133.9 562.7,141.2 554.6,137.6 554.6,131.7Z";
-const route=[{"region":"新加坡","town":"新加坡","block":"丹戎巴葛 · 早市","en":"SINGAPORE","episode":"消失的早餐","hero":"咖椰白胡椒脆鸡饭团","taste":"海盐咖椰","puzzle":"拎着公文包，怎么腾手吃鸡翅？","love":"香脆又顶饱！赶车前给我同事也带一份。","shops":[["南岸咖啡室","KOPI • ROTI","姜葱鸡饭团|16|3|1|1","蜂蜜大鸡翅|22|4|2|0","吐司抹的咖椰放凉会黏手，隔壁把它烘成了脆屑。","她们排这么长的队，都来买新品？","今天买早餐送咖啡。拿完就跑，车要来了！","饭团外带",[14,21,29,34]],["晨光巴士亭","BUS STOP 27","胡椒脆鸡卷|17|6|1|1","双酱鸡排饭|21|0|0|2","纸套侧面有一条单手就能撕开的线。","我要刷卡上车，帮我把肉切小条。","咬下去先是甜的，最后胡椒才冒头。呀，袖口上都是酱。","免餐具早餐",[26,32,42,49]]],"fit":[1,1,3,[11,10],[1,0],[1],[3,6,2]],"shock":"赶车的客人比平时多","channel":"上班族预订","elastic":2,"j":0,"ideal":[11],"style":3},{"region":"马来西亚","town":"吉隆坡","block":"甘榜峇鲁 · 椰香街","en":"KUALA LUMPUR","episode":"昨天的爆款失灵了","hero":"桂花咖椰双蘸椰浆鸡","taste":"椰香参巴","puzzle":"一桌人，三种辣度。有人把酱整个倒掉了。","love":"她拿花香那杯，我吃辣的。别收！还有一块我想两边各蘸一下。","shops":[["椰林饭堂","NASI LEMAK","椰浆饭腿排|18|0|0|2","辣酱饭团|15|3|1|0","香蕉叶底下压着两只空酱杯。","姐姐能加一勺吗？要辣一点。","妈妈，我那份不要辣。帮我分开装吧。","加购第二种酱",[12,18,27,33]],["双匙香料铺","SAMBAL • DUA","花生鸡串|16|2|0|2","甜辣双翅|20|4|2|0","对街把参巴鸡夹进汉堡。这里一份椰浆饭，退回来的两碟酱，只有一格刮得干干净净。","那家写着爆辣，排队的人好多。","今天辣酱试吃免费，我买回家的还是两小碟。","辣酱直接拌入",[38,30,23,18]]],"fit":[0,2,0,[3,10,11,13],[0,1,2],[2],[0,4,2]],"shock":"家庭客来吃午饭","channel":"亲子餐牌","elastic":3,"j":1,"ideal":[3,10],"style":4},{"region":"泰国","town":"曼谷","block":"耀华力路 · 雨夜","en":"BANGKOK","episode":"盒子里的雨","hero":"冬阴咖椰玻璃翅","taste":"冬阴青柠","puzzle":"堂食脆得掉渣，骑手送到却全软了。","love":"我骑了二十分钟，开盖居然还能听见咔嚓声。","shops":[["雨巷鸡翅","ไก่ทอด","鱼露中翅|19|5|2|2","甜辣湿拌翅|18|4|2|0","同一锅的鸡翅，只有骑手拿的盒盖会起雾。","店里吃很脆呀，怎么评分这么低？","你看外卖的照片，盖子里面都在下雨。","需配送二十分钟的单",[18,30,46,54]],["嘟嘟外带站","TUK TUK • LIME","青柠蘸鸡|20|5|0|2","糖醋饭团|17|3|1|0","薯条纸袋上印着冬阴功，袋底只有一撮酸辣粉。骑手站在摊边，拿筷子戳了个洞。","我才不让他们淋上去呢。","路上堵了二十分钟，薯条还在咔嚓响，鸡翅却都粘在一起。","要求酱另放",[28,39,48,57]]],"fit":[2,2,5,[0,3,14],[2,0,1],[2,1],[5,9,4]],"shock":"突降暴雨，外带窗口挤满人","channel":"骑手拼单","elastic":2,"j":2,"ideal":[0,3],"style":5},{"region":"日本","town":"东京","block":"下北泽 · 商店街","en":"TOKYO","episode":"第二次还会买什么","hero":"青柠焙茶雪唐扬","taste":"焙茶盐","puzzle":"便利店上周的新品冠军，怎么被撤柜了？","love":"刚打开饭盒就闻到茶，咬到皮才有一点酸。明天再来一份。","shops":[["麦田便当","お弁当","小粒唐扬|18|1|0|1","芝士炸大排|22|0|0|0","新品柜本周是芝士，上周是焦糖。","首发那天我冲着贴纸买的。","吃完一整块太腻了，平时还是买小盒。","浓酱新品二次购买",[33,20,13,10]],["青柚商店","ゆず商店","海苔鸡米花|16|8|3|1","双杯奶油鸡|19|4|2|2","茶铺的焙茶黄油年糕，纸袋还没拆开就能闻见烤茶味。","我买了四天都没发现，里面加了柚子！","一口一个，烤茶闻着像坚果，酸香把油味带走。","清香小份回头客",[22,28,36,40]]],"fit":[0,1,1,[5,3,13,15],[0,1,3],[1,2],[1,8,5]],"shock":"列车晚点，客流向后推迟","channel":"便当预订","elastic":3,"j":3,"ideal":[5,3],"style":1},{"region":"印度尼西亚","town":"雅加达","block":"老城 · 炭火长街","en":"JAKARTA","episode":"一张零钱买几样","hero":"焙茶花生鸡汤脆串","taste":"炭烤花生","puzzle":"排队很长，大家手里的零钱却买了好几家。","love":"闻起来像外婆煮的汤，咬开却是花生碎！再烫两串带走。","shops":[["三轮沙爹车","SATE • BAKAR","沙爹鸡腿串|12|2|0|2","整腿大饭|24|0|0|0","炭炉旁的短签用完了。熟悉的 Soto 鸡汤香，竟然从一罐干燥的 Koya 酥粉里飘出来。","再买两串，我们一人一串。","等一下，我想留点钱买隔壁的冰饮。","三串以内小单",[36,44,55,63]],["老城冰室","ES KELAPA","青柠软骨串|11|2|3|1","椰香脆皮桶|22|4|4|0","桌上有三家摊位的短竹签和两杯冰椰水。","刚刚看他们收了好大一笔钱！","六个人凑的呀。我那串闻起来像碗热汤，路上吃完却没沾到一滴汁。","跨摊搭配购买",[17,24,38,46]]],"fit":[0,2,2,[1,5,0,16],[0,1,3],[2,1],[2,8,6]],"shock":"学生放学结伴逛摊","channel":"饮品联卖","elastic":4,"j":4,"ideal":[1,5],"style":5},{"region":"韩国","town":"首尔","block":"望远洞 · 汉江边","en":"SEOUL","episode":"江边的两支队伍","hero":"焙茶花生辣蜜半半鸡","taste":"发酵辣蜜","puzzle":"桌上这么多盒子，究竟几个人？","love":"这半边辣，那半边香，一个人也能都尝到。","shops":[["紫云研究所","우베 • CREAM","Ube 紫云拿铁|16|8|0|1","普通奶盖茶|14|1|0|1","杯贴写着 UBE · PHILIPPINES。先是紫色奶盖，喝到底却没有紫色。","又排 Ube？你昨天不是嫌太甜了吗？","只要最上面那薄薄一层，绵密，像烤坚果！剩下的茶我想喝原味。","紫山药饮品",[14,31,49,62]],["汉江半半鸡","반반치킨","辣蜜小双拼|18|7|0|2","甜酱分享桶|31|4|2|0","两格鸡块，两种调味。收银台给每盒配两双筷子，退回来一整把。","一个人，为什么点两个味？","先是蜜香，过一会辣才来。我还想尝旁边那个脆的，剩一整桶又带不走。","单人双拼",[27,40,61,65]]],"fit":[0,2,7,[1,2,5,16,17],[0,1,2],[2,0],[7,8,5]],"shock":"江边电影散场","channel":"野餐垫套餐","elastic":2,"j":5,"ideal":[1,2],"style":3},{"region":"菲律宾","town":"马尼拉","block":"老城 · 彩车总站","en":"MANILA","episode":"晚饭桌上的甜品碟","hero":"Ube 酸柑熔岩脆翅","taste":"菲律宾酸柑","puzzle":"同一碟酱，午后和晚餐为什么剩下的不一样？","love":"再来一桶，家里人都要！","shops":[["巷尾甜点屋","MERIENDA","椰酥鸡小碟|16|8|0|1","甜霜鸡卷|21|6|1|0","今天甜点卖了四十杯。隔壁把同款糖霜淋在鸡卷上，收盘时却留下一圈白边。","你说像小时候吃的，指的是甜度？","不是糖。外婆把它蒸熟，再慢慢压到没有一颗小疙瘩。先脆后糯，最后才尝到绵绵的馅。","甜霜加量",[56,40,24,19]],["吉普尼炸鸡","PAMILYA","酸柑鸡翅桶|31|4|2|2","酸汤摇摇鸡|16|6|1|1","隔壁影院的爆米花和这家鸡块都写着菲式酸汤。四人桌上只有一只桶，边上挤了四只小碟。","爷爷也喜欢我们点的这个？","他把自己碟里那层拨掉了，倒是一直在挤那颗小酸柑。","多要一只蘸碟",[19,30,45,57]]],"fit":[2,2,4,[12,7,2,5,15,14],[2,0],[2],[4,5]],"shock":"周末家庭聚餐增加","channel":"家庭拼桌","elastic":2,"j":6,"ideal":[12,7],"style":2},{"region":"中国台湾地区","town":"台北","block":"饶河街 · 夜市","en":"TAIPEI","episode":"第一佳的秘方","hero":"紫雪九层塔摇摇鸡","taste":"九层塔椒盐","puzzle":"搜「第一佳」，全台地图都是点。学会这家连锁的甜酱，应该就稳了吧？","love":"趁热摇一摇，九层塔特别香！我要边走边吃。","shops":[["第一佳","河畔 • 鹽酥雞","九层塔鸡丁|16|6|0|1","酱香鸡柳|17|8|1|0","大字都写第一佳，纸袋小字却是河畔。鸡丁先撒椒盐，再炸九层塔。","我拿戏院口的集点卡来，能盖一个吗？","老板娘说她家独立开摊，只和河畔小车通用。","加甜酱",[40,35,30,25]],["第一佳","戲院口 • 香雞排","刷酱鸡排|21|1|0|0","剪块鸡袋|17|6|1|1","戏院口先刷麦芽酱，客人叫停就剪块。店员在袋里补了胡椒。","河畔那家，也是你们分店吗？","老板笑了。「我们各自开店，不加盟。我的酱自己熬，河畔那家卖椒盐。」","加甜酱",[90,85,80,75]]],"fit":[0,1,6,[12,4,3,1,18,16],[0,1,3,4],[1],[6,8,2]],"shock":"邻街夜市开灯，散客涌进来","channel":"茶摊联卖","elastic":3,"j":7,"ideal":[12,4],"style":5},{"region":"越南","town":"会安","block":"秋盆河 · 灯笼渡口","en":"HỘI AN","episode":"河对岸的第一口","hero":"焙茶河粉香渡船鸡","taste":"河粉香料蒜酥","puzzle":"刚出锅的试吃全是好评，河对岸却没人回购。","love":"开盖像是有碗热河粉，咬下去居然有烤茶的香气。","shops":[["黄墙香草铺","GÀ SẢ","香茅腿肉盒|20|9|0|1","湿酱鸡皮|14|8|4|0","河粉汤锅旁，烤姜和洋葱被铲进了汉堡夹层。码头的小孩一闻就喊着要吃河粉。","刚出锅闻着一样香，为什么买这家？","上次带回家，打开盒子还是香的。","加烘蒜的外带",[18,29,39,48]],["渡船食堂","BẾN ĐÒ","分蘸纸盒鸡|18|5|1|2","甜酱鸡卷|17|6|1|0","船票压着小票，付款和靠岸差了三十分钟。","她说好吃，为什么再没来？","隔壁的香料纸包到岸才打开。她在船上闻了半小时的热气，下船才闻见香。","带上渡船的订单",[29,42,56,65]]],"fit":[0,2,9,[1,6,5,3,19,17],[0,1,2],[2,1],[9,5,6]],"shock":"末班船提早离港","channel":"渡口预取","elastic":2,"j":8,"ideal":[1,6],"style":1},{"region":"中国","town":"上海","block":"梧桐里 · 深夜食堂","en":"SHANGHAI","episode":"今晚谁还没吃饭","hero":"九站归来·紫云葱油鸡","taste":"沪式葱油","puzzle":"回到熟悉的弄堂，你想把九站的经历卖给谁？","love":"葱香后面还有一层清爽，带上楼也香。再给楼上的同事来一份！","shops":[["梧桐里小馆","夜宵 • 弄堂口","葱油脆鸡饭|21|1|0|1","甜酱大鸡桶|31|4|2|0","夜里十一点，整桌的碗都收了，小饭盒还在补。","我刚从家里下来，报告还有两页。","单吃鸡不顶饿，给我留一份热饭。","夜间加购主食",[23,36,48,59]],["灯下夜宵窗","营业至 01:00","双味宵夜盒|19|5|0|2","浓酱炸鸡翅|16|4|2|0","桌上葱油饭都光了，凉拌小碟里只有青橘皮。浓甜酱包还剩一篮。","我还得回去改图，吃太重会腻。","一半葱香一半清爽，分开带上楼吃吧。","另要清爽配料",[19,28,44,56]]],"fit":[0,2,1,[12,4,5,1,9,6,20,19],[0,1],[2,1],[1,5,9,3]],"shock":"附近写字楼一起下班","channel":"小区预订","elastic":3,"j":9,"ideal":[12,4],"style":4}];
+const route=[{"region":"新加坡","town":"新加坡","block":"丹戎巴葛 · 早市","en":"SINGAPORE","episode":"早市第一单","hero":"咖椰白胡椒脆鸡饭团","taste":"海盐咖椰","puzzle":"拎着公文包，怎么腾手吃鸡翅？","love":"香脆又顶饱！赶车前给我同事也带一份。","shops":[["南岸咖啡室","KOPI • ROTI","姜葱鸡饭团|16|3|1|1","蜂蜜大鸡翅|22|4|2|0","吐司抹的咖椰放凉会黏手，隔壁把它烘成了脆屑。","她们排这么长的队，都来买新品？","今天买早餐送咖啡。拿完就跑，车要来了！","饭团外带",[14,21,29,34]],["晨光巴士亭","BUS STOP 27","胡椒脆鸡卷|17|6|1|1","双酱鸡排饭|21|0|0|2","纸套侧面有一条单手就能撕开的线。","我要刷卡上车，帮我把肉切小条。","咬下去先是甜的，最后胡椒才冒头。呀，袖口上都是酱。","免餐具早餐",[26,32,42,49]]],"fit":[1,1,3,[11,10],[1,0],[1],[3,6,2]],"shock":"赶车的客人比平时多","channel":"上班族预订","elastic":2,"j":0,"ideal":[11],"style":3},{"region":"马来西亚","town":"吉隆坡","block":"甘榜峇鲁 · 椰香街","en":"KUALA LUMPUR","episode":"一家人，一碟酱","hero":"桂花咖椰双蘸椰浆鸡","taste":"椰香参巴","puzzle":"一桌人，三种辣度。有人把酱整个倒掉了。","love":"她拿花香那杯，我吃辣的。别收！还有一块我想两边各蘸一下。","shops":[["椰林饭堂","NASI LEMAK","椰浆饭腿排|18|0|0|2","辣酱饭团|15|3|1|0","香蕉叶底下压着两只空酱杯。","姐姐能加一勺吗？要辣一点。","妈妈，我那份不要辣。帮我分开装吧。","加购第二种酱",[12,18,27,33]],["双匙香料铺","SAMBAL • DUA","花生鸡串|16|2|0|2","甜辣双翅|20|4|2|0","对街把参巴鸡夹进汉堡。这里一份椰浆饭，退回来的两碟酱，只有一格刮得干干净净。","那家写着爆辣，排队的人好多。","今天辣酱试吃免费，我买回家的还是两小碟。","辣酱直接拌入",[38,30,23,18]]],"fit":[0,2,0,[3,10,11,13],[0,1,2],[2],[0,4,2]],"shock":"家庭客来吃午饭","channel":"亲子餐牌","elastic":3,"j":1,"ideal":[3,10],"style":4},{"region":"泰国","town":"曼谷","block":"耀华力路 · 雨夜","en":"BANGKOK","episode":"盒子里的雨","hero":"冬阴咖椰玻璃翅","taste":"冬阴青柠","puzzle":"堂食脆得掉渣，骑手送到却全软了。","love":"我骑了二十分钟，开盖居然还能听见咔嚓声。","shops":[["雨巷鸡翅","ไก่ทอด","鱼露中翅|19|5|2|2","甜辣湿拌翅|18|4|2|0","同一锅的鸡翅，只有骑手拿的盒盖会起雾。","店里吃很脆呀，怎么评分这么低？","你看外卖的照片，盖子里面都在下雨。","需配送二十分钟的单",[18,30,46,54]],["嘟嘟外带站","TUK TUK • LIME","青柠蘸鸡|20|5|0|2","糖醋饭团|17|3|1|0","薯条纸袋上印着冬阴功，袋底只有一撮酸辣粉。骑手站在摊边，拿筷子戳了个洞。","我才不让他们淋上去呢。","路上堵了二十分钟，薯条还在咔嚓响，鸡翅却都粘在一起。","要求酱另放",[28,39,48,57]]],"fit":[2,2,5,[0,3,14],[2,0,1],[2,1],[5,9,4]],"shock":"突降暴雨，外带窗口挤满人","channel":"骑手拼单","elastic":2,"j":2,"ideal":[0,3],"style":5},{"region":"日本","town":"东京","block":"下北泽 · 商店街","en":"TOKYO","episode":"第二次还会买什么","hero":"青柠焙茶雪唐扬","taste":"焙茶盐","puzzle":"便利店上周的新品冠军，怎么被撤柜了？","love":"刚打开饭盒就闻到茶，咬到皮才有一点酸。明天再来一份。","shops":[["麦田便当","お弁当","小粒唐扬|18|1|0|1","芝士炸大排|22|0|0|0","新品柜本周是芝士，上周是焦糖。","首发那天我冲着贴纸买的。","吃完一整块太腻了，平时还是买小盒。","浓酱新品二次购买",[33,20,13,10]],["青柚商店","ゆず商店","海苔鸡米花|16|8|3|1","双杯奶油鸡|19|4|2|2","茶铺的焙茶黄油年糕，纸袋还没拆开就能闻见烤茶味。","我买了四天都没发现，里面加了柚子！","一口一个，烤茶闻着像坚果，酸香把油味带走。","清香小份回头客",[22,28,36,40]]],"fit":[0,1,1,[5,3,13,15],[0,1,3],[1,2],[1,8,5]],"shock":"列车晚点，客流向后推迟","channel":"便当预订","elastic":3,"j":3,"ideal":[5,3],"style":1},{"region":"印度尼西亚","town":"雅加达","block":"老城 · 炭火长街","en":"JAKARTA","episode":"一张零钱买几样","hero":"焙茶花生鸡汤脆串","taste":"炭烤花生","puzzle":"排队很长，大家手里的零钱却买了好几家。","love":"闻起来像外婆煮的汤，咬开却是花生碎！再烫两串带走。","shops":[["三轮沙爹车","SATE • BAKAR","沙爹鸡腿串|12|2|0|2","整腿大饭|24|0|0|0","炭炉旁的短签用完了。熟悉的 Soto 鸡汤香，竟然从一罐干燥的 Koya 酥粉里飘出来。","再买两串，我们一人一串。","等一下，我想留点钱买隔壁的冰饮。","三串以内小单",[36,44,55,63]],["老城冰室","ES KELAPA","青柠软骨串|11|2|3|1","椰香脆皮桶|22|4|4|0","桌上有三家摊位的短竹签和两杯冰椰水。","刚刚看他们收了好大一笔钱！","六个人凑的呀。我那串闻起来像碗热汤，路上吃完却没沾到一滴汁。","跨摊搭配购买",[17,24,38,46]]],"fit":[0,2,2,[1,5,0,16],[0,1,3],[2,1],[2,8,6]],"shock":"学生放学结伴逛摊","channel":"饮品联卖","elastic":4,"j":4,"ideal":[1,5],"style":5},{"region":"韩国","town":"首尔","block":"望远洞 · 汉江边","en":"SEOUL","episode":"江边的两支队伍","hero":"焙茶花生辣蜜半半鸡","taste":"发酵辣蜜","puzzle":"桌上这么多盒子，究竟几个人？","love":"这半边辣，那半边香，一个人也能都尝到。","shops":[["紫云研究所","우베 • CREAM","Ube 紫云拿铁|16|8|0|1","普通奶盖茶|14|1|0|1","杯贴写着 UBE · PHILIPPINES。先是紫色奶盖，喝到底却没有紫色。","又排 Ube？你昨天不是嫌太甜了吗？","只要最上面那薄薄一层，绵密，像烤坚果！剩下的茶我想喝原味。","紫山药饮品",[14,31,49,62]],["汉江半半鸡","반반치킨","辣蜜小双拼|18|7|0|2","甜酱分享桶|31|4|2|0","两格鸡块，两种调味。收银台给每盒配两双筷子，退回来一整把。","一个人，为什么点两个味？","先是蜜香，过一会辣才来。我还想尝旁边那个脆的，剩一整桶又带不走。","单人双拼",[27,40,61,65]]],"fit":[0,2,7,[1,2,5,16,17],[0,1,2],[2,0],[7,8,5]],"shock":"江边电影散场","channel":"野餐垫套餐","elastic":2,"j":5,"ideal":[1,2],"style":3},{"region":"菲律宾","town":"马尼拉","block":"老城 · 彩车总站","en":"MANILA","episode":"晚饭桌上的甜品碟","hero":"Ube 酸柑熔岩脆翅","taste":"菲律宾酸柑","puzzle":"同一碟酱，午后和晚餐为什么剩下的不一样？","love":"再来一桶，家里人都要！","shops":[["巷尾甜点屋","MERIENDA","椰酥鸡小碟|16|8|0|1","甜霜鸡卷|21|6|1|0","今天甜点卖了四十杯。隔壁把同款糖霜淋在鸡卷上，收盘时却留下一圈白边。","你说像小时候吃的，指的是甜度？","不是糖。外婆把它蒸熟，再慢慢压到没有一颗小疙瘩。先脆后糯，最后才尝到绵绵的馅。","甜霜加量",[56,40,24,19]],["吉普尼炸鸡","PAMILYA","酸柑鸡翅桶|31|4|2|2","酸汤摇摇鸡|16|6|1|1","隔壁影院的爆米花和这家鸡块都写着菲式酸汤。四人桌上只有一只桶，边上挤了四只小碟。","爷爷也喜欢我们点的这个？","他把自己碟里那层拨掉了，倒是一直在挤那颗小酸柑。","多要一只蘸碟",[19,30,45,57]]],"fit":[2,2,4,[12,7,2,5,15,14],[2,0],[2],[4,5]],"shock":"周末家庭聚餐增加","channel":"家庭拼桌","elastic":2,"j":6,"ideal":[12,7],"style":2},{"region":"中国台湾地区","town":"台北","block":"饶河街 · 夜市","en":"TAIPEI","episode":"两块同名招牌","hero":"紫雪九层塔摇摇鸡","taste":"九层塔椒盐","puzzle":"搜「第一佳」，全台地图都是点。学会这家连锁的甜酱，应该就稳了吧？","love":"趁热摇一摇，九层塔特别香！我要边走边吃。","shops":[["第一佳","河畔 • 鹽酥雞","九层塔鸡丁|16|6|0|1","酱香鸡柳|17|8|1|0","大字都写第一佳，纸袋小字却是河畔。鸡丁先撒椒盐，再炸九层塔。","我拿戏院口的集点卡来，能盖一个吗？","老板娘说她家独立开摊，只和河畔小车通用。","加甜酱",[40,35,30,25]],["第一佳","戲院口 • 香雞排","刷酱鸡排|21|1|0|0","剪块鸡袋|17|6|1|1","戏院口先刷麦芽酱，客人叫停就剪块。店员在袋里补了胡椒。","河畔那家，也是你们分店吗？","老板笑了。「我们各自开店，不加盟。我的酱自己熬，河畔那家卖椒盐。」","加甜酱",[90,85,80,75]]],"fit":[0,1,6,[12,4,3,1,18,16],[0,1,3,4],[1],[6,8,2]],"shock":"邻街夜市开灯，散客涌进来","channel":"茶摊联卖","elastic":3,"j":7,"ideal":[12,4],"style":5},{"region":"越南","town":"会安","block":"秋盆河 · 灯笼渡口","en":"HỘI AN","episode":"河对岸的第一口","hero":"焙茶河粉香渡船鸡","taste":"河粉香料蒜酥","puzzle":"刚出锅的试吃全是好评，河对岸却没人回购。","love":"开盖像是有碗热河粉，咬下去居然有烤茶的香气。","shops":[["黄墙香草铺","GÀ SẢ","香茅腿肉盒|20|9|0|1","湿酱鸡皮|14|8|4|0","河粉汤锅旁，烤姜和洋葱被铲进了汉堡夹层。码头的小孩一闻就喊着要吃河粉。","刚出锅闻着一样香，为什么买这家？","上次带回家，打开盒子还是香的。","加烘蒜的外带",[18,29,39,48]],["渡船食堂","BẾN ĐÒ","分蘸纸盒鸡|18|5|1|2","甜酱鸡卷|17|6|1|0","船票压着小票，付款和靠岸差了三十分钟。","她说好吃，为什么再没来？","隔壁的香料纸包到岸才打开。她在船上闻了半小时的热气，下船才闻见香。","带上渡船的订单",[29,42,56,65]]],"fit":[0,2,9,[1,6,5,3,19,17],[0,1,2],[2,1],[9,5,6]],"shock":"末班船提早离港","channel":"渡口预取","elastic":2,"j":8,"ideal":[1,6],"style":1},{"region":"中国","town":"上海","block":"梧桐里 · 深夜食堂","en":"SHANGHAI","episode":"今晚谁还没吃饭","hero":"九站归来·紫云葱油鸡","taste":"沪式葱油","puzzle":"回到熟悉的弄堂，你想把九站的经历卖给谁？","love":"葱香后面还有一层清爽，带上楼也香。再给楼上的同事来一份！","shops":[["梧桐里小馆","夜宵 • 弄堂口","葱油脆鸡饭|21|1|0|1","甜酱大鸡桶|31|4|2|0","夜里十一点，整桌的碗都收了，小饭盒还在补。","我刚从家里下来，报告还有两页。","单吃鸡不顶饿，给我留一份热饭。","夜间加购主食",[23,36,48,59]],["灯下夜宵窗","营业至 01:00","双味宵夜盒|19|5|0|2","浓酱炸鸡翅|16|4|2|0","桌上葱油饭都光了，凉拌小碟里只有青橘皮。浓甜酱包还剩一篮。","我还得回去改图，吃太重会腻。","一半葱香一半清爽，分开带上楼吃吧。","另要清爽配料",[19,28,44,56]]],"fit":[0,2,1,[12,4,5,1,9,6,20,19],[0,1],[2,1],[1,5,9,3]],"shock":"附近写字楼一起下班","channel":"小区预订","elastic":3,"j":9,"ideal":[12,4],"style":4}];
 const nights=[3,0,5,1,2,7,4,6,9,8];
 const flavors=["椰香参巴","焙茶盐","炭烤花生","海盐咖椰","菲律宾酸柑","冬阴青柠","九层塔椒盐","发酵辣蜜","沪式葱油","河粉香料蒜酥","桂花酒酿","白胡椒","Ube 紫山药"];
 const serves=["椰浆饭","米饭碗","短竹串","三角饭团","分享桶","透气盒","手拿袋","半半小盒","纸碟","香草饭盒"];
@@ -2788,7 +2778,7 @@ function scene(image,body,kind='',extra=''){
  }
  $('app').className=kind+((homeOpen?palmHome():palm())?' quickTrip':'');
  $('play').innerHTML=(kind==='taste'||kind==='shopShift'?'<div class="tasteStreet">'+artwork(day())+'</div>':'')+extra+head+body;
- if(palm()&&!homeOpen)pTrim(kind);lessonScene(kind);paintMeals($('play'));scoreScene();
+ if(palm()&&!homeOpen)pTrim(kind);paintMeals($('play'));scoreScene();warmWorld();roamScene(kind);
 }
 function panel(title,body){
  const d=$('sheet');clearTimeout(autoTimer);
@@ -2796,7 +2786,7 @@ function panel(title,body){
  if(!d.open)d.showModal();$('sheet').scrollTop=0;paintMeals(d)
 }
 function closePanel(){$('sheet').close()}
-$('sheet').onclose=()=>{if(autoPlay&&autoAdvance&&!revealText)autoTimer=setTimeout(step,2200)};
+$('sheet').onclose=()=>{if(radio?.replay&&!$('sheet').open)radio=null;if(autoPlay&&autoAdvance&&!revealText)autoTimer=setTimeout(step,2200)};
 function restartAsk(){panel('从头开始？',`<p>新的进度会替换当前存档，已经解锁的结局仍会保留。</p>${nav('重新开局',"newStory()")}`)}
 function tripImage(k){const v=images[k];return v.startsWith('./a/')?v:'data:image/'+(v.startsWith('/9j/')?'jpeg':k==='pieces'?'png':'webp')+';base64,'+v}
 const chickenSheet=images.pieces.startsWith('./a/')?images.pieces:URL.createObjectURL(new Blob([Uint8Array.from(atob(images.pieces),n=>n.charCodeAt(0))],{type:"image/png"}));
@@ -2844,7 +2834,7 @@ function titlePage(){
  ${btn('<i></i>'+label+'<i></i>',exists?'continueStory()':'newStory()','playGold','start')}
  <div class="moreModes">${btn('自由经营','shopLobby()','freeMode','freeMode')+btn('番外篇','filmLibrary()','freeMode alt','bonusFilm')}</div>
  ${exists?'<small>'+ (R.at==='ending'?'上海 · 通关纪念册':!R.crossed?'上海 · 序章':allStamps()?'上海 · 归程':(R.at==='atlas'?labelAt(wins()):M().town)+' · '+wins()+'/10')+'</small>':''}</div>
- <nav class="coverNav">${exists&&palmHome()?btn('新手关','practiceGuide()','screenTest','replayGuide'):''}${exists?btn("回看穿越","watchIntro()","screenTest","replaySpin"):""}${palmHome()?'':btn("快速试玩","quickStart()","screenTest","tryTokyo")}${dot(muted?'mute':'vol','声音设置','sound()','audioCover')}${dot('menu','游戏菜单','titleMenu()','titleMenu')}</nav>`,'coverpage launchScreen');
+ <nav class="coverNav">${exists&&palmHome()?btn("系统介绍","replayAir()","screenTest","replayRadio"):""}${exists?btn("回看穿越","watchIntro()","screenTest","replaySpin"):""}${palmHome()?'':btn("快速试玩","quickStart()","screenTest","tryTokyo")}${dot(muted?'mute':'vol','声音设置','sound()','audioCover')}${dot('menu','游戏菜单','titleMenu()','titleMenu')}</nav>`,'coverpage launchScreen');
 
 }
 
@@ -2962,7 +2952,7 @@ function getRig(){
  if(studioRig!==undefined)return studioRig;
  try{
  const T=THREE, w=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true,powerPreference:'low-power'});
- w.setSize(690,720);w.outputColorSpace=T.SRGBColorSpace;
+ w.setSize(690,720);studioGPU=w;w.outputColorSpace=T.SRGBColorSpace;
  const stage=new T.Scene(),cam=new T.PerspectiveCamera(35,690/720,.04,90);
  const group=(p,x=0,y=0,z=0)=>{let v=new T.Group();p.add(v);v.position.set(x,y,z);return v};
  const axle=group(stage),seat=group(axle,0,-.42,0),body=group(seat,0,.15,0),doll=group(body,0,1.21,.06),base=group(axle,0,-1.22,0);
@@ -3071,7 +3061,7 @@ function workbench(){
  }
  const name=cuts[R.part][0],target=ideal(),labels=[R.part===2?'鸡翅划刀':R.part===3?'切小块':'切肉','裹粉','油炸',t];
  let targetText=recipeIds().map((x,n)=>flavors[x]+' '+target[n]+' 勺').join(' ＋ ');
- const hints=['顺着两条虚线向下划开'+name+(R.part===2?'表皮，保留整翅。':'。'),'把三块肉逐一拖到粉碗中央，滚一滚再松手。','把肉拖进锅。全部下锅后，在金色区翻面和捞起。','按配方加料，再按住碗里的勺子搅一圈。'];
+ const hints=['沿两条虚线往下划','把肉拖进粉碗，滚一滚','把肉拖进油锅','加好调料，在碗里画圈'];
  const footer=s===3?`<div class="mixBtns">${recipeIds().map((n,i)=>btn(`<i style="background:${colors[n][1]}"></i>${flavors[n]} ＋1`,`kitchenInput.add(${i})`,'pour','pour'+i)).join('')}${btn('重调','kitchenInput.reset()','minor','emptyBowl')}</div>`:
  s===2?`<div class="heatTrack" id="temp" hidden><div class="zone"></div><i id="pin"></i></div>${btn('翻面','kitchenInput.flip()','cta','lift','hidden')}`:'';
  scene('sets2',`<div class="worktop">
@@ -3098,20 +3088,20 @@ async function setupTable(s,h){
  const spoons=()=>h.ratio.reduce((a,b)=>a+b,0),hasRatio=()=>h.ratio.every(n=>n>0);
  const message=(str,n=800)=>{a.textContent=str;flashEnd=time+n;a.classList.add('up')};
  function update(){
- if(s===0)msg.textContent='落刀 '+h.cut.length+' / 2　·　按住光点，沿箭头划到底';
- else if(s===1)msg.textContent='已裹粉 '+h.coated.length+' / 3　·　'+(h.coated.length===3?'准备下锅':'拖进右边的碗');
+ if(s===0)msg.textContent='已切 '+h.cut.length+' / 2　·　从亮点下刀';
+ else if(s===1)msg.textContent='已裹粉 '+h.coated.length+' / 3　·　'+(h.coated.length===3?'准备下锅':'裹匀后松手');
  else if(s===2){
  let hot=h.placed.length===3&&h.flips.length<2;
- text.textContent=hot?(h.flips.length?'翻过来了！再到金色区就捞起。':'等指针进入金色区，翻面！'):'把裹好粉的肉，逐块拖入油锅。';
+ text.textContent=hot?(h.flips.length?'再进金色区就捞起':'指针进金色区就翻面'):'把肉逐块拖进油锅';
  if(h.flips.length===2)text.textContent='出锅，沥油！';
- msg.textContent=hot?'':h.placed.length===3?'油香刚好冒出来':'已下锅 '+h.placed.length+' / 3　·　全部入锅后开始计时';
+ msg.textContent=hot?'':h.placed.length===3?'油香刚好冒出来':'已下锅 '+h.placed.length+' / 3　·　放完再计时';
  $('temp').hidden=$('lift').hidden=!hot;
  if(hot){
  $('lift').textContent=h.flips.length?'捞起！':'翻面！';
  let d=(R.side===0?21:16)+(R.charm===1?10:0),z=$('temp').querySelector('.zone');z.style.left=(59-d)+'%';z.style.width=d*2+'%';
  }
  }else{
- msg.textContent=`已加 ${h.ratio.join(' ＋ ')} 勺　·　${hasRatio()?'在碗里画圈搅匀　'+Math.floor(Math.min(100,h.turns/tau*100))+'%':'每种调料都要加，点下方按钮'}`;
+ msg.textContent=`已加 ${h.ratio.join(' ＋ ')} 勺　·　${hasRatio()?'在碗里画圈搅匀　'+Math.floor(Math.min(100,h.turns/tau*100))+'%':'点调料加一勺'}`;
  }
  }
  const reset=()=>{h.ratio=ideal().map(()=>0);h.spin=angle=h.turns=swirl=wait=0;update();save()};
@@ -3460,19 +3450,28 @@ const shelf=()=>readSave(logName,[]),storeEnd=j=>write(logName,[...new Set([...s
 function startDay(j=0,archive=[],charm=0,auto=false){
  R={day:j,archive,charm,log:[],at:'atlas',crossed:!!j,side:j>=2?0:1,fastServe:auto,idx:0,room:-1,streetX:540,inX:480,clues:[],photos:[],bite:0,expect:null,interviews:[],recalled:archive.at(-1)?.recalled?.slice()||[],weeks:[0,0],pred:[null,null],links:[],theory:'',trials:[],mix:[],part:2,finish:0,base:4,qty:[10,12,13,9,11,12,13,11,10,14][j],price:18,channel:0,alias:'',gear:[],stamp:false};
 }
-function newStory(){episodeMode=homeOpen=false;startDay();R.course=true;go('intro')}
-function continueStory(){homeOpen=false;episodeMode=false;if(palmHome()&&R.course==null&&day()>0&&['atlas','returnHome','cold','extra','street'].includes(R.at)&&!R.clues.length&&!R.field&&!R.mix.length&&!R.trials.length&&R.client==null){R.course=true;save()}if(R.course==null&&day()===0&&['intro','atlas','portal','cold','street'].includes(R.at)&&!R.clues.length&&!R.field&&!R.trials.length&&!R.mix.length&&!R.stamp&&R.client==null){R.course=true;save()}R.links=R.links.filter(([a,b])=>canJoin(a,b));render()}
+function newStory(){episodeMode=homeOpen=false;startDay();go('intro')}
+function continueStory(){homeOpen=false;episodeMode=false;R.links=R.links.filter(([a,b])=>canJoin(a,b));render()}
 function practice(j){episodeMode=true;homeOpen=false;startDay(j);R.crossed=true;go('cold')}
 function selectEpisode(){
  panel('单站练习',`<p>练习时提供前站的风味样品，不覆盖主线存档。</p><div class="tools">${route.map((c,j)=>btn(pad(j+1)+'　'+c.town,'practice('+j+')','','ep'+j)).join('')}</div>`)
 }
 function titleMenu(full=false){
  if(!full&&palmHome())return pMenu(true);
-panel('旅行背包',`<div class="tools">${lessonReplay()}${pSwitch()}${btn('邀请朋友开店','openTripCard(true)','','inviteTrip')+btn('番外篇','filmLibrary()','','shortcuts')+btn('自由经营','shopLobby()')+btn('单站练习','selectEpisode()','','episodes')+btn('研发图鉴','journal()')+btn('结局收藏','gallery()')+btn('玩法说明','help()')+(readSave(disk)?btn('重新开始','restartAsk()','','restart'):'')}</div>${sub('回到封面','closePanel()')}`)}
+panel('旅行背包',`<div class="tools">${pSwitch()}${pilotBtn()}${btn('邀请朋友开店','openTripCard(true)','','inviteTrip')+btn('番外篇','filmLibrary()','','shortcuts')+btn('自由经营','shopLobby()')+btn('单站练习','selectEpisode()','','episodes')+btn('研发图鉴','journal()')+btn('结局收藏','gallery()')+btn('玩法说明','help()')+(readSave(disk)?btn('重新开始','restartAsk()','','restart'):'')}</div>${sub('回到封面','closePanel()')}`)}
 function menu(full=false){
  if(!full&&palm())return pMenu(false);
-if(R.sideFilm!=null)return panel('番外篇','<div class="tools">'+btn('继续看','closePanel()')+btn('重看这篇','playMatinee(R.sideFilm)')+btn('选其他番外','returnToFilms()')+btn('返回封面','titlePage()')+'</div>');if(R.store)return panel('自由经营 · '+M().town,`<p>${saved?'独立存档':'存档失败，请检查本地空间'}　·　第 ${R.store.cycles+1} 轮</p><div class="tools">${pSwitch()+btn('餐车与菜单','shopLog()','','journal')+btn('玩法说明','help()')+btn(R.fastServe?'亲手出餐':'自动出餐','R.fastServe=!R.fastServe;save();menu()')+btn('回封面','titlePage()','','home')}</div>${nav('继续游戏','closePanel()','resume')}`);panel('休息一下',`${pSwitch()}<p>${episodeMode?'单站练习 · 不影响故事进度':saved?'已自动保存　·　'+wins()+' 枚印章':'浏览器未允许存档，请换支持本机存储的浏览器'}</p><div class="tools">${btn('研发图鉴','journal()','','journal')+btn('玩法说明','help()')+btn('巡游地图','mapPopup()')+btn('另存随身游戏','portableSave()','','backup',episodeMode?'disabled':'')+btn(R.fastServe?'切为亲手出餐':'切为自动出餐','R.fastServe=!R.fastServe;save();menu()')+btn('返回封面','titlePage()','','home')}</div>${nav('继续游戏','closePanel()','resume')}`)}
-function help(){panel('开摊小抄',`<p>故事模式集齐十枚章。每站有两张委托，先去打听，也能直接送一家。想走轻松路线就选自己摆摊。</p><p>听邻桌选口味，调查委托线索能借部位和做法。推理墙连两店的 ✦ 或连上旧手记并用那份食材，开摊时核对预订单。定价、份量、卖法都影响下单。</p><p>打烊时拆开餐盒，试着只改一样。确认重开才替换这一站的流水。自由经营按城市单独存档，每轮最多 8 天。轮末能续卖或研发新品，点右上角轮次可改店名、翻旧菜单。<br>金色 ✦ 标出有趣的店。在店里收下一条线索，就可能撞见乌龙。可跳过，在「找线索」重看。调味台和装盘页能试做街边灵感，试吃时点「单项盲测」换个做法。<br>点「找线索」可以直接去调查。发亮的招牌是建议路线。也可以点街道、店门或下方招牌走动。方向键或 WASD 移动，靠近后按 E。进店能拍菜单、听邻桌、看出餐和小票。点另一家店名可直接换店。</p><p>两家店各记 1 条就能试做。连线选填。手调时点调料瓶加量，满三格再点归零。试吃可点每位头像看第一口到第三口。点左右两张卡对照，或把旧手记钉到墙上。点右上角喇叭可以分别调节音乐、人声和操作音。台北要核对同名门店。其他九站都有街区小游戏，做完可去送样。装盘时点「试用」可带入打样做法。</p><p>拖动瓶子、配菜和鸡肉，或直接点选。想找沿途收过的东西，可以自己翻旧手记。设计第一口，押几票试试看。手工烹饪有奖励，赶时间可以交给店员。试吃不足七票时，可以回街上进店回访，或在盲测台只换一样东西，看谁愿意改票。</p><p>开店前可以定块数、卖价、包装和备货。打烊后可以自己调下一天，或按今天的计划快进到第 8 天。第 1 天买过的人，接下来 7 天又付过钱才算首批回购。每站可在卖出后提早收摊。</p><p>菜单里的「另存随身游戏」会下载一份带有当前进度的离线游戏，换电脑打开它即可接着玩。</p><p>每站以 18 币试吃，十人里至少七人愿按原价再买，且营业卖出一份才盖章。集九枚回上海，汇合九站经验做最后一道招牌。经营数据、店铺与对话均为模拟。</p>${nav('收好','closePanel()')}`)}
+if(R.sideFilm!=null)return panel('番外篇','<div class="tools">'+btn('继续看','closePanel()')+btn('重看这篇','playMatinee(R.sideFilm)')+btn('选其他番外','returnToFilms()')+btn('返回封面','titlePage()')+'</div>');if(R.store)return panel('自由经营 · '+M().town,`<p>${saved?'独立存档':'存档失败，请检查本地空间'}　·　第 ${R.store.cycles+1} 轮</p><div class="tools">${pSwitch()+btn('餐车与菜单','shopLog()','','journal')+btn('玩法说明','help()')+btn(R.fastServe?'亲手出餐':'自动出餐','R.fastServe=!R.fastServe;save();menu()')+btn('回封面','titlePage()','','home')}</div>${nav('继续游戏','closePanel()','resume')}`);panel('休息一下',`${pSwitch()}<p>${episodeMode?'单站练习 · 不影响故事进度':saved?'已自动保存　·　'+wins()+' 枚印章':'浏览器未允许存档，请换支持本机存储的浏览器'}</p><div class="tools">${pilotBtn()+btn('研发图鉴','journal()','','journal')+btn('玩法说明','help()')+btn('巡游地图','mapPopup()')+btn('另存随身游戏','portableSave()','','backup',episodeMode?'disabled':'')+btn(R.fastServe?'切为亲手出餐':'切为自动出餐','R.fastServe=!R.fastServe;save();menu()')+btn('返回封面','titlePage()','','home')}</div>${nav('继续游戏','closePanel()','resume')}`)}
+function help(){
+ const notes=[
+  ['怎么逛店？','点招牌，任选一家。拍菜单、听邻桌、翻小票，两家店各记一条就能试做。发光的地方只是建议。电脑也可以用方向键走，按 E 互动。'],
+  ['线索怎么用？','对照两家店的发现，想想客人为什么这样买。可以自己摆摊，也可以接委托。连线选填。想试跨城口味，就翻翻旧手记。'],
+  ['试吃没过怎么办？','点食客看反馈，回街上再问问，或只换一样做盲测。手动调味时，调料加满三格再点会归零。亲手炸有奖励，也能请店员。'],
+  ['什么时候收摊？','十人里至少七人愿再买，就能开摊。卖出一份即可盖章。想看复购？试试调份量和价格，看看首日的客人在随后七天里有多少又来买了。'],
+  ['自由经营和存档','自由经营按城市单独保存，每轮最多八天，轮末可续卖或研发。想换电脑接着玩，可在完整菜单里另存随身游戏。']
+ ];
+ panel('开摊小抄',`<p>沿途九座城，各做一款炸鸡。集齐九枚章，回上海做最后一道招牌。</p>${notes.map(([q,a])=>`<details class="entry"><summary>${q}</summary><p>${a}</p></details>`).join('')}<p><small>店铺、对话与经营数据均为模拟。</small></p>${nav('收好','closePanel()')}`)
+}
 const endNames=['深夜的第一盏灯','十城联名菜单','两个人的第十一单','金牌研发搭档','街角的人气王','全程独家赞助商','利润高手','跨国融合料理大师'];
 function gallery(){panel('八张结局照片',endNames.map((x,j)=>`<div class="record"><b>${shelf().includes(j)?'✓ '+x:'◇ 未解锁'}</b>　${['今晚自己收摊','把手记做成菜单','和陆砚一起吃','和陆砚吃饭，至少三站亲手做完全套','余额非负，联名菜单累计售出 105 份','上海收摊欠账，揭晓神秘赞助商','盈利达到 500 币，选扩店','至少三站融合两种外来风味，选写食谱'][j]}</div>`).join('')+sub('返回','closePanel()'))}
 function place(){
@@ -3481,7 +3480,7 @@ function place(){
  if(['intro','portal'].includes(a))return ['上海　·　23:47','家中'];
  if(a==='atlas')return ['GAOYAN　／　旅行手记','亚洲炸鸡巡游图'];
  if(a==='sponsor')return ['上海　·　特别鸣谢','神秘来宾'];if(a==='ending'||a==='last')return ['上海　·　收摊之后','第十一单'];
- return [(R.store?'自由经营':R.sideFilm!=null?'番外篇':episodeMode?'练习':pad(day()+1)+' / 10')+'　'+c.town,(a==='street'&&R.room>=0?c.shops[R.room][0]+'　'+(day()===caseDay?'取材改编':''):({offer:'样品送哪家',corner:laneHere()?.title,extra:day()===5?'当红炸子鸡':'九味初稿',street:c.block,board:'推理墙',fusion:'调味台',lab:'新品试作',hands:'手作厨房',taste:'试吃现场',plan:'开摊计划',outlet:'出餐窗口',rush:'营业中',night:'打烊手账',result:'收摊账本',split:'第一佳 · 核对门店',detour:'街区奇遇'})[a]||c.episode)]
+ return [(R.store?'自由经营':R.sideFilm!=null?'番外篇':episodeMode?'练习':pad(day()+1)+' / 10')+'　'+c.town,(a==='cold'?c.block:a==='street'&&R.room>=0?c.shops[R.room][0]+'　'+(day()===caseDay?'取材改编':''):({offer:'样品送哪家',corner:laneHere()?.title,extra:day()===5?'当红炸子鸡':'九味初稿',street:c.block,board:'推理墙',fusion:'调味台',lab:'新品试作',hands:'手作厨房',taste:'试吃现场',plan:'开摊计划',outlet:'出餐窗口',rush:'营业中',night:'打烊手账',result:'收摊账本',split:'第一佳 · 核对门店',detour:'街区奇遇'})[a]||c.episode)]
 }
 function go(a){
  if(a==='cold'&&[5,9].includes(day())&&!R.store){a='extra';R.filmIdx=0}
@@ -3492,61 +3491,66 @@ function go(a){
  if($('sheet').open)closePanel();if(a!==R.at)R.idx=0;R.at=a;save();render()
 }
 function render(){
- if(focusResume())return;
  paintId++;if(exitCook){exitCook();exitCook=null}if(typeof cityWalk!=='undefined')cityWalk=null;
- const f={offer:offerPage,sponsor:sponsorScene,corner:cornerPlay,extra:premiere,intro:chairIntro,portal:chairIntro,detour:fieldScene,atlas:routeMap,cold:story,street,board:boardPage,split:splitCase,fusion,lab,hands:workbench,taste:tasting,plan,outlet,rush,night,result,last,ending,after:story,returnHome:story};
+ const f={briefing:arrivalShow,offer:offerPage,sponsor:sponsorScene,corner:cornerPlay,extra:premiere,intro:chairIntro,portal:chairIntro,detour:fieldScene,atlas:routeMap,cold:story,street,board:boardPage,split:splitCase,fusion,lab,hands:workbench,taste:tasting,plan,outlet,rush,night,result,last,ending,after:story,returnHome:story};
  f[R.at]()
 }
 function refreshDesk(){const rack=document.querySelector('.journeyJars')?.scrollTop||0;const h=document.querySelector('.benchScroll,.sheetWrap')?.scrollTop||0;render();const el=document.querySelector('.benchScroll,.sheetWrap');if(el)el.scrollTop=h;const rackEl=document.querySelector('.journeyJars');if(rackEl)rackEl.scrollTop=rack}
 const openings=[
- [['我','椅子刹住了。我的右脚拖鞋呢？……在那位大叔的早餐车底下！'],['手记','小岩，红餐车的钥匙归你了。每站研发一道新鸡，十位食客中七位愿按原价再点，开摊卖出后盖章。集九枚就能回上海。'],['我','好，先弄清楚。为什么蜜翅海报这么大，大家却捧着纸包跑？']],
- [['我','把新加坡那份端来，试吃居然只有四票。等等，餐车钥匙也拧不动了！'],['我','这桌三个人为什么抢一只碟子？我得看看他们怎么分酱。']],
- [['我','同一锅鸡翅，店里说脆，外送却被退回来了。'],['？','先别盖。你想让它在盒子里再蒸一次吗？'],['陆砚','陆砚，做过研发主厨。上次留温度计的人也是我。一起等二十分钟，再咬一口？']],
- [['陆砚','第五家便利店了。你真的打算把每一款都吃一遍？'],['我','这叫市场调研。帮我拿一下上周的畅销榜，它的第一名怎么不见了？']],
- [['我','同一群学生来回排了三次队。找我借一下笔，我想算算一张零钱能买几样。']],
- [['陆砚','单子越来越少，掌柜怎么还笑得那么开心？'],['我','借过一下，我得看看那张小票到底有多长。']],
- [['我','一搜「第一佳炸鸡」，从北到南全是点。好大一家连锁！这趟我要学会他们的招牌做法。'],['我','我把同名结果合并了。甜酱从五成一路涨到七成，先买一大罐？'],['陆砚','先别结账。你说的第一佳……是哪一家？']],
- [['我','半半订单涨了！难道也要做马尼拉那样的家庭桶？'],['陆砚','你往旁边那桌看看。数数有几双筷子。']],
- [['陆砚','我以前在这个渡口开过摊。每个人都夸好吃，没有一个人回来。'],['我','那你坐过这班船吗？走。今天我们跟着一份鸡，去看看它真正被吃掉的地方。']],
- [['我','梧桐树、路灯、楼下的小店……到家了。那扇窗里还有个加班的人，和昨晚的我一模一样。'],['陆砚','还有最后一枚空章。拿前九站的经验，给弄堂里没吃上晚饭的人做一份？']]
+ [['我','早市到了。找两家店，看看大家在买什么。']],
+ [['我','这桌一家三口，怎么都在抢那只蘸碟？']],
+ [['我','店里吃明明很脆，外卖怎么会被退？'],['？','先别盖。陪我等二十分钟，再尝一块？'],['陆砚','我叫陆砚，做过厨师。昨天那支温度计，是我留的。']],
+ [['我','那位上班族天天来，怎么今天又换了个小盒？']],
+ [['我','那个学生每到一个摊前，都要把零钱再数一遍。']],
+ [['我','汉江边排了好长的队。陆砚，去看看？']],
+ [['我','甜点店刚坐满，隔壁也端出了甜酱。有人却一口没动。'],['陆砚','小岩，你观察的那碟是我的。先让我吃一口。']],
+ [['我','地图上这么多家「第一佳炸鸡」！我得学学这家连锁的手艺。'],['陆砚','先去两家看看？你手里这张集点卡，正好能用上。']],
+ [['我','渡口排队的人都在聊泡菜。这里是会安吧？']],
+ [['我','回家了。今晚这盒，做给谁吃？']]
 ];
 const closing=[
- ['我','第一枚章！脚下那辆小转椅，真的变成了餐车驾驶座。'],
- ['纸条','鸡肉很好吃。油温再高五度会更好。　——纸条下面，压着一支厨房温度计。'],
- ['陆砚','搭我一程？我管炸锅，你管……给每一块炸鸡做 Excel。'],
- ['我','陆砚把两份试作并排放在电车站的长椅上。这一份给顾客，另一份留给了我。'],
- ['陆砚','留了两串和一杯冰椰水。明天再做报表，今晚先逛夜市。'],
- ['我','以前只数小票，今天第一次数了筷子。六个人的笑声，原来只占一行。'],
- ['我','陆砚，帮我把那罐大甜酱退掉。咱们学河畔的香草，借戏院口的剪法。店分开看，做法倒是能搭。'],
- ['陆砚','做了一晚上单人餐，为什么每次都要买两双筷子？'],
- ['陆砚','原来顾客吃到的，是半小时以后的那一口。第九枚章亮了……那扇门，通往你家。'],
- ['我','第十枚章，上海。收好了今天的账本，还剩一份没卖的炸鸡。']
+ ['我','我那只拖鞋，居然挂在餐车的挡把上。'],
+ ['纸条','「下次试试再高五度。」纸条下面压着一支厨房温度计。'],
+ ['陆砚','下一站捎上我？我管炸锅，你管……给每一块鸡做报表。'],
+ ['我','收摊了。明天，还会有人来买这一盒吗？'],
+ ['陆砚','收摊。给你留了杯冰椰水。'],
+ ['陆砚','一盒鸡，两双筷子。今天也算一个人？'],
+ ['我','隔壁桌又来点了一份。'],
+ ['我','招牌一样，手记得分开写。'],
+ ['陆砚','第九枚章亮了，回上海吧。'],
+ ['我','这份，留给自己。']
 ];
+function farewell(){
+ if(day()===5&&R.autograph)return [['我','我发誓我没追星。'],['陆砚','那张签名你怎么还塑封了？'],['我','能核实用餐人数的小票，必须妥善保管。']];
+ const food=R.receipt?.spec,scene=afterLane();
+ if(day()===ubeDay&&food&&[food.root,food.src].includes(12))return [...scene,['我','首尔那杯紫色奶盖，杯贴上写着菲律宾。'],['陆砚','紫山药绕了半个亚洲，搭你的炸鸡回家了。']];
+ if(day()===1||day()===2)scene.push(closing[day()]);
+ return scene
+}
+function leaveTown(){
+ if(episodeMode)return titlePage();
+ if(farewell().length)return go('after');
+ advance()
+}
 function lines(){
- if(R.at==='returnHome')return [['我','上海，23:48。只过了一分钟？手记是真的，温度计也在……门铃响了。'],['陆砚','楼下超市鸡腿打折。还有，你不是说今晚没吃上饭吗？'],['我','手记背面多了一行字。「第十站，上海。请把一路学到的，做成你们自己的招牌。」']];
- if(R.at==='after'){
- const food=R.receipt?.spec;
- if(day()===5&&R.autograph)return [['我','我发誓，今天真的没有追星。'],['陆砚','那你为什么把他的签名塑封了？'],['我','……这是我们唯一一张能核实用餐人数的小票。']];
- if(day()===ubeDay&&food&&[food.root,food.src].includes(12))return [...afterLane(),['我','我把首尔那张杯贴贴在了今天的小票旁边。上面那行小字，和我们现在站的地方一模一样。'],['陆砚','它从菲律宾去了首尔，绕了一圈，又跟你一起回了家。']];
- return [...afterLane(),closing[day()]];
- }
- if(day()===1&&R.archive[0])return [['我','昨天的「'+R.archive[0].name+'」卖出 '+R.archive[0].sold+' 份，搬来这里试吃却只有四票。餐车钥匙都拧不动了。'],openings[1][1]];
+ if(R.at==='returnHome')return [['我','上海，23:48。跑了九座城，才过去一分钟？'],['陆砚','楼下夜宵窗还亮着。小岩，最后一摊了。']];
+ if(R.at==='after'){const ep=farewell();return ep.length?ep:[closing[day()]]}
  return openings[day()]
 }
 function fullArt(d,room=-1,home=false){return `<div class="stillArt ${home?'house':''}">${artwork(d,room,home)}</div>`}
 function story(){
- const a=lines(),[person,fullWords]=a[R.idx],words=palm()?pStoryLine(fullWords):fullWords,house=['intro','returnHome'].includes(R.at),key=person==='我'?'sherry':person==='陆砚'||person==='？'?'lu':'';
+ const a=lines();R.idx=Math.min(R.idx,a.length-1);const [person,words]=a[R.idx],house=['intro','returnHome'].includes(R.at),key=person==='我'?'sherry':person==='陆砚'||person==='？'?'lu':'';
  const last=R.idx===a.length-1;
  scene('sets1',fullArt(house?9:day(),-1,house)+
  (key?actorSlot(key,'speakCel'):'<div class="noteIcon">✉</div>')+
- `<button class="say" id="next" onclick="nextLine()">${bubble(person==='我'?'小岩':person,words)}<span class="more">${last?({intro:'看看电脑',cold:hasField()&&!palm()?fieldNames[day()]:'去逛街',after:'收起手记',returnHome:'打开地图'})[R.at]:'继续'}　◆</span></button>`+(a.length>1&&!last?btn('▶▶ 跳过对话','nextLine(true)','skipLine','skip'):'')+(day()===caseDay&&!house?'<small class="fiction">游戏改编 · 店主、关系及订单均为虚构</small>':''),'cinema');
+ `<button class="say" id="next" onclick="nextLine()">${bubble(person==='我'?'小岩':person,words)}<span class="more">${last?({intro:'看看电脑',cold:'去逛街',after:day()===8?'回上海':'去下一站',returnHome:'打开地图'})[R.at]:'继续'}　◆</span></button>`+(a.length>1&&!last?btn('▶▶ 跳过对话','nextLine(true)','skipLine','skip'):'')+(day()===caseDay&&!house?'<small class="fiction">游戏改编 · 店主、关系及订单均为虚构</small>':''),'cinema');
  if(key)actCharacter(document.querySelector('.speakCel'),R.idx?'scene':'turn',words)
 }
 function nextLine(skip=false){
  if(!skip&&R.idx<lines().length-1){R.idx++;save();return render()}
- if(R.at==='cold')go(!palm()&&hasField()?'detour':'street');else if(R.at==='after')advance();else go('atlas')
+ if(R.at==='cold')go('street');else if(R.at==='after')advance();else go('atlas')
 }
-function glance(j){const a=R.archive[j];return a?a.name+'　·　'+a.vote+'/10，再卖出 '+a.sold+' 份':route[j].episode}
+function glance(j){const a=R.archive[j];return a?a.name+'　·　试吃 '+a.vote+' 票，售出 '+a.sold+' 份':route[j].block}
 function peekCity(j){$('probeText').textContent=region(j)+'　'+glance(j)}
 function mapPopup(){panel('九站回家，上海开摊',`<div class="pocketMap">${journeyMarkup(Math.min(9,day()),day(),true)}</div><p id="probeText">${region(day())}　${glance(day())}</p>${sub('收好','closePanel()')}`)}
 function pointCity(j){mapBody(j)}
@@ -3557,36 +3561,25 @@ function mapBody(j){
  const a=R.archive[j],c=route[j],k=day();
  $('atlasContent').innerHTML=`<div class="chartWrap">${journeyMarkup(k,j)}</div><article class="visa"><div class="passportTitle"><b>${region(j)}</b> ${pad(j+1)} / 10</div>
  <h2>${a?a.name:headline[j]}</h2>${a?culinary(a.i,a.spec,'postMeal'):'<div class="thumb">'+artwork(j)+'</div>'}
- <p>${a?glance(j):j===9?'把九站的风味、做法和包装带回弄堂，开一家深夜炸鸡摊。':j===k?(hasField()?fieldTitles[j]+'。试吃拿到 7 票，开摊卖出。':'研发新炸鸡，让 10 人里至少 7 人愿按原价再点，再开摊卖出。'):'这一站还没抵达，先听听街上的声音。'}</p>
+ <p>${a?glance(j):j===k?landingSpot(j):region(j)}</p>
  <div class="stampRow">${each(10,i=>`<i class="${i<wins()?'stamped':i===k?'nowHere':''}">${i<wins()?'✓':i+1}</i>`)}</div>
- ${k===0?'<small>集九枚章回上海，第十枚在家门口。</small>':''}
- ${mainButton((k===9?'上海开摊':'去'+labelAt(k))+'　→',"depart()",'depart')}</article>`;
+ 
+ ${mainButton((landCTA(k))+'　→',"depart()",'depart')}</article>`;
  paintMeals($('atlasContent'))
 }
-function depart(){R.crossed=true;go('cold')}
+function depart(){R.crossed=true;go(day()===0?'street':'cold')}
 function advance(){
  if(episodeMode)return titlePage();if(!validStamp(R.archive[day()],day()))return;
  if(day()===9)return go(balance()<0?'sponsor':'last');
- const k=day()+1,course=R.course??palmHome();startDay(k,R.archive,R.charm,R.fastServe);R.course=course;go(k===9?'returnHome':'atlas')
+ const k=day()+1;startDay(k,R.archive,R.charm,R.fastServe);go(k===9?'returnHome':'atlas')
 }
 document.addEventListener('keydown',e=>{
  if($('sheet').open||e.repeat||e.target.closest?.('input,textarea,button,select'))return;
- if(!homeOpen&&['intro','portal'].includes(R.at)&&['Space','Enter'].includes(e.code)){e.preventDefault();$('spinStart')?.click();return}if(e.key==='Escape'){homeOpen?titleMenu():menu();return}
- if(['Space','Enter'].includes(e.code)){e.preventDefault();if(homeOpen)$('start')?.click();else if(R.at==='hands')kitchenInput?.flip();else $('next')?.click()}
+ if(!homeOpen&&['intro','portal'].includes(R.at)&&['Space','Enter'].includes(e.code)){e.preventDefault();$('spinStart')?.click();return}if(e.key==='Escape'){if(!homeOpen&&R.at==='briefing')quitAir();else homeOpen?titleMenu():menu();return}
+ if(['Space','Enter'].includes(e.code)){e.preventDefault();if(homeOpen)$('start')?.click();else if(R.at==='briefing')airStep(1);else if(R.at==='hands')kitchenInput?.flip();else $('next')?.click()}
 });
 
 
-openings.splice(5,3,
- [['我','汉江边又堵了。是新开的炸鸡店？'],['陆砚','两条队排在一起了。你去前面看看，我帮你占张野餐垫。']],
- [['我','彩车刚停，旁边那家甜点屋已经翻了三次台。奇怪，怎么只有晚饭桌上剩了半碟？'],['陆砚','你拿走的那只碟子……是我的。先让我把晚饭吃完行吗？']],
- [['我','一搜「第一佳炸鸡」，从北到南都是点。好大一家连锁！这趟我要学会他们的招牌做法。'],['我','我把同名结果合并了。甜酱从五成一路涨到七成，先买一大罐？'],['陆砚','先别结账。你说的第一佳……是哪一家？']]);
-closing.splice(5,3,['陆砚','你只给我买了一盒。那为什么偷偷往我口袋里塞了两双筷子？'],['我','小朋友把最后一块留给了爸爸。我看看收银台，原来他们家已经又排了一次队。'],['我','我把手记上的一条长线擦掉，给两块相似的招牌各留了一页。']);
-closing[0]=['我','拖鞋找到了！椅子竟然变成了餐车驾驶座。'];
-
-openings[3]=[['店长','两格货架，借你一周。首日我能帮你卖光。第七天，你得自己把人留住。'],['我','陆砚，先把那张「销量第一」的贴纸给我撕下来。']];
-openings[4]=[['我','有个学生在每个摊前都数了一遍硬币。今天这条街我也只带十枚。']];
-openings[5]=[['陆砚','江边两条队挤成一团，袋子都拿错了。帮我盯住那几份单！']];
-openings[8]=[['陆砚','渡口的鸡刚出锅，刚才那桌说是满分。'],['我','先别高兴。借两张船票，我要把这份鸡带到河对岸再试。']];
 
 let cityWalk=null,selected=-1,spotX=[],labels=[];
 const streetWidth=2110,names=['菜单照','邻桌','小票'],symbols=['menu','chat','receipt'];
@@ -3598,6 +3591,10 @@ function townie(x,y,z,face,ii=0){
  return `<div class="local" style="left:${x}px;top:${y}px;transform:scale(${face*z},${z});--delay:${-.4*ii}s"><svg viewBox="0 0 145 218"><g fill="#492332" stroke="#422237" stroke-width="4"><path d="M44 160V209H65L69 175 76 209H99V159Z"/><path d="M40 196Q14 210 34 213H65V196ZM77 196L67 214H102V196Z" fill="${cloth}"/><path d="M43 118L16 161L36 172L48 153L42 186H110L96 151L108 173L127 163L101 117Z" fill="${cloth}"/><path d="M59 123L76 140L89 122M48 167H100" stroke="#fff1c3" fill="none"/><g class="nod"><ellipse cx="75" cy="77" rx="59" ry="57" fill="${skin}"/><path d="M18 85Q1 25 58 15Q137 4 137 80L119 95L97 52L74 64L77 49L26 70Z" fill="${['#332338','#833e34','#523033','#5d4451'][ii%4]}"/>${cap===0?'<path d="M21 51Q46 -13 109 24L133 49Q65 31 5 60Z" fill="'+cloth+'"/>':cap===1?'<circle cx="116" cy="32" r="19" fill="#613735"/>':''}<g class="tinyBlink" fill="#392332" stroke="none"><ellipse cx="42" cy="85" rx="7" ry="11"/><ellipse cx="86" cy="85" rx="7" ry="11"/><circle cx="40" cy="81" r="3" fill="white"/><circle cx="84" cy="81" r="3" fill="white"/></g><path d="M53 101Q62 110 71 101" fill="none"/><path d="M29 99H37M90 99H99" stroke="#ea8773" stroke-width="7"/></g><g class="sip"><path d="M51 147L22 133" stroke="${skin}" stroke-width="15"/><path d="M26 140L5 101" stroke="#623521"/><ellipse cx="11" cy="110" rx="13" ry="10" fill="#e99428" stroke="#994219"/></g></g></svg></div>`
 }
 function street(){
+ if(palm()){
+  if(R.room<0&&R.streetX===540)R.streetX=301;
+  if(R.room>=0&&R.inX===453)R.inX=[252,867,1510][day()===caseDay&&!R.solved?1:orderFor(R.room).n%3];
+ }
  const inside=R.room>=0,j=R.room,c=M(),f={x:inside?R.inX:R.streetX,y:619};
  spotX=inside?[252,867,1510,1955]:[301,1110,1810];
  labels=inside?['拍菜单','听邻桌','看出餐','出门']:[shopName(0),shopName(1),'回餐车'];
@@ -3612,6 +3609,7 @@ function street(){
  Object.defineProperty(f,'x',{get:()=>R[inside?'inX':'streetX'],set:n=>R[inside?'inX':'streetX']=n});
  stepGuide();laneMark(j);
  const stage=$('streetView'),world=$('neighborhood'),me=$('walker'),aim=$('walkMark'),keys=new Set();
+ const mapPins=palm()?Array.from(stage.querySelectorAll('.roamSpot')):[];
  let cam=0,scale=1,baseY=0,tx=f.x,ty=f.y,heading=1,meet=-1,moving=false,wasKey=false,wide=0,high=0;
  function locate(){
   wide=stage.clientWidth;high=stage.clientHeight;
@@ -3622,7 +3620,13 @@ function street(){
  }
  function update(a){
  const edge=Math.max(0,scale*streetWidth-wide),target=Math.min(edge,Math.max(0,f.x*scale-wide*.5));
- cam+=(target-cam)*a;world.style.transform=`translate3d(${-cam}px,${baseY}px,0) scale(${scale})`;
+ cam+=(target-cam)*a;
+ for(const pin of mapPins){
+  const x=spotX[Number(pin.id.slice(3))]*scale-cam;
+  const hide=x<120*scale||x>wide-120*scale;
+  if(pin.hidden!==hide)pin.hidden=hide
+ }
+ world.style.transform=`translate3d(${-cam}px,${baseY}px,0) scale(${scale})`;
  me.style.transform=`translate3d(${f.x-80}px,${f.y-234}px,0) scaleX(${heading})`;
  $('wall').style.backgroundPosition=(edge?28+44*cam/edge:50)+'% center';
  }
@@ -3650,7 +3654,7 @@ function street(){
  const dx=active('KeyD','ArrowRight')-active('KeyA','ArrowLeft'),dy=active('KeyS','ArrowDown')-active('KeyW','ArrowUp');
  if(dx||dy){point(f.x+dx*60,f.y+dy*32);wasKey=true;aim.style.opacity=0}
  else if(wasKey){wasKey=false;tx=f.x;ty=f.y}
- const d=Math.hypot(tx-f.x,ty-f.y),v=Math.min(d,dt*(meet>=0?1.25:.58));
+ const d=Math.hypot(tx-f.x,ty-f.y),v=Math.min(d,dt*(meet>=0?1.82:.68));
  if(d>.45){if(Math.abs(tx-f.x)>2)heading=Math.sign(tx-f.x);f.x+=(tx-f.x)*v/d;f.y+=(ty-f.y)*v/d;
  if(!moving){moving=true;me.classList.add('walking')}
  }else if(moving||meet>=0){arrive();if(!stage.isConnected)return false}
@@ -3668,7 +3672,6 @@ document.addEventListener('keyup',e=>{if(cityWalk?.stage.isConnected)cityWalk.ke
 
 function enter(n){R.room=n;R.inX=n>=0?453:1920;go('street')}
 function openBooth(n){
- if(sgGuide()&&n!==sgStop()||focusTrip()&&n!==focusStop())return;
  if(R.room<0)return n===2?readyBoard()?go('fusion'):openWall():enter(n);
  if(n===3)return enter(-1);
  [readMenu,eavesdrop,counter][n]()
@@ -3799,7 +3802,7 @@ function fusion(){
  </div></div></section></div>`,'craftScene');dragLink('sauceBowl')
 }
 function hero(s,j=day()){const c=route[j],f=c.fit;return s.part===f[0]&&s.method===f[1]&&s.base===f[2]&&c.ideal.every(i=>[s.root,s.src].includes(i))}
-function labelDish(s){return sparkName(s)||(focusTrip()&&R.chosen!=null?focusName(s):null)||day()===8&&wharfTitle(s)||tuneName(s)}
+function labelDish(s){return sparkName(s)||day()===8&&wharfTitle(s)||tuneName(s)}
 function classicName(s){
 
  return (s.root===12||s.src===12?'紫云':flavors[s.root].slice(0,2))+flavors[I()].slice(-2)+['腿排','鸡柳','中翅','软骨','鸡皮'][s.part]+['饭','碗','串','饭团','桶','盒','袋','双拼','小碟','饭盒'][s.base]
@@ -3868,7 +3871,7 @@ function result(){
  ${a.days?'<p>'+cohortLine(a.days)+'</p>':''}<p>营收 ${a.revenue} ＋ 小费与奖励 ${a.bonus} − 支出 ${a.cost} ＝ ${a.net} 币</p>
  <p>剩 ${a.remaining} 份　·　没买到 ${a.missed} 人　·　余额 ${a.balance} 币</p>
  <div class="weekly">${a.field? a.field+"<br>":""}${R.pred.map((v,i)=>v==null?'':shopName(i)+' · '+ticketLabel(i)+'　预测 '+v+'% · 第四周 '+M().shops[i][8][3]+'%<br>').join('')}${day()<9?'带走　'+skills[day()]:'上海限定　'+blendingLabel(a)}</div>
- <div class="actions">${sub('带回店里','inStore()','inStore')+sub(a.days?'逐日流水':'对比经营','review()','review')+(a.days?sub('熟客簿','guestList()','guestList'):'')+mainButton(episodeMode?'回到封面':day()===8?'打开回家门':day()===9?'留一份给自己':'收好印章',episodeMode?'titlePage()':"go('after')",'stamp')}</div></article></section>`,'workspace')
+ <div class="actions">${sub('带回店里','inStore()','inStore')+sub(a.days?'逐日流水':'对比经营','review()','review')+(a.days?sub('熟客簿','guestList()','guestList'):'')+mainButton(episodeMode?'回到封面':day()===8?'打开回家门':day()===9?'留一份给自己':'收好印章','leaveTown()','stamp')}</div></article></section>`,'workspace')
 }
 function journal(){
  const list=R.archive;panel('小岩的炸鸡研发手记',`<div class="actions">${list.length?mainButton('导出图文手记','exportBook()','bookOut'):''}${sub('关闭','closePanel()')}</div>${list.map((a,i)=>`<details class="record" ${i===list.length-1?'open':''}><summary>${pad(i+1)}　${labelAt(i)}　${a.name}</summary>${culinary(a.i,a.spec,'previewDish')}<p>${blendingLabel(a)}　·　${cuts[a.spec.part][0]}　·　${methods[a.spec.method][0]}</p><small>${a.theory}</small>${experimentalNote(a)}${briefPrint(a)}<p>${a.vote} 票　售 ${a.sold} 份　余额变化 ${sign(a.net)} 币</p>${a.days?ledgerHtml(a.days,a.j):''}</details>`).join('')||'<p>开摊卖出第一道新品，它就会出现在这里。</p>'}`)
@@ -4209,10 +4212,10 @@ function secondDip(g,bowl,rnd){
 let previewing=false,spinControl=null;
 const tau=Math.PI*2,clamp01=x=>Math.max(0,Math.min(1,x)),ease01=x=>(x=clamp01(x),x*x*(3-2*x));
 function watchIntro(){homeOpen=false;previewing=true;episodeMode=true;startDay();R.at='intro';render()}
-function finishRide(){if(!spinControl)return;spinControl=null;if(previewing){titlePage();return}go('atlas')}
+function finishRide(){if(!spinControl)return;spinControl=null;if(previewing){titlePage();return}go('briefing')}
 function chairIntro(){
- scene('sets1',`<canvas id="ride" aria-label="坐在转椅上，向左或向右拖动开始穿越"></canvas><button id="spinSkip" class="screenTest" onclick="finishRide()">${previewing?'回到封面':'▶▶ 跳过穿越 · 看地图'} ›</button>
- <div class="spinPrompt"><p id="whisper">小岩　「看了一晚上炸鸡，真想钻进去尝一口。」</p>${mainButton('转一下椅子　↻','spinControl?.start(1)','spinStart')}<small>也可以直接左右拖动</small></div>`,'spinScene');
+ scene('sets1',`<canvas id="ride" aria-label="坐在转椅上，向左或向右拖动开始穿越"></canvas><button id="spinSkip" class="screenTest" onclick="finishRide()">${previewing?'回到封面':'跳过穿越'} ›</button>
+ <div class="spinPrompt"><p id="whisper">小岩　「又在家加班研究炸鸡……我都饿了。」</p>${mainButton('转一下椅子　↻','spinControl?.start(1)','spinStart')}<small>也可以直接左右拖动</small></div>`,'spinScene');
  const cn=$('ride'),prompt=document.querySelector('.spinPrompt'),word=$('whisper');
  const paint=spinPainter(cn);let now=0,began=null,reacted=false,dir=1,offset=0,grab=null;
  const start=d=>{if(began!=null)return;dir=d;began=now;sounds.spin=true;beginMusic();scoreScene();grab=null;prompt.classList.add('moving');cn.style.cursor='auto'};
@@ -4225,7 +4228,7 @@ function chairIntro(){
   if(s>7.15){finishRide();return false}
   paint(t/1000,s,offset,dir);
   if(s>.81&&s<2.32&&!reacted){reacted=true;voiceCue('eh',.62,.93)}
-  if(s>=0){let txt=s<.78?'':s<2.32?'……诶？我脚已经离地了！':s<4.88?'等一下，这把椅子没刹车啊！':s<5.78?'': '新加坡？我刚才还在上海啊！';
+  if(s>=0){let txt=s<.78?'':s<2.32?'……诶？我脚已经离地了！':s<4.88?'等一下，这把椅子没刹车啊！':s<5.78?'': '我的拖鞋！';
   word.textContent=txt;word.style.opacity=txt?1:0}
  })
 }
@@ -4448,13 +4451,13 @@ const studied=()=>fromShop(0)&&fromShop(1);
 const researchOK=()=>!!R.store||!!R.field||studied()||cross();
 const fieldBonus=()=>R.field?.bonus||0;
 const wallCases=[
- '为什么看蜜翅的人多，买走的却是纸包？',
+ '赶车的人想吃什么早餐？',
  '同一份饭，桌上的人想吃得一样辣吗？',
  '外卖差评说不脆。问题出在炸锅，还是路上？',
- '顾客会回来买第二次吗？看看谁只尝鲜，谁又来了。',
+ '哪款更让人想再买？',
  '排一次长队，顾客愿意花掉多少零钱？',
  '买两种口味的那桌，究竟坐着几个人？',
- '下午吃光的那碟东西，晚餐为什么剩下了？',
+ '甜点里的那一口，能放进炸鸡吗？',
  '两块相似的招牌，能放进同一份统计吗？',
  '离开摊位半小时后，第一口变了吗？',
  '楼上那盏还亮着的灯，等的是宵夜还是晚饭？'
@@ -5333,7 +5336,7 @@ document.addEventListener('visibilitychange',()=>{if(!audioCtx)return;if(documen
 
 
 // Two playable scenes. Keep choices in the same save as the active visit.
-const headline=['早餐拿不走，再香也没用？','辣酱只剩一勺，为什么没人动？','刚出锅满分，送到了呢？','销量第一，为什么被撤下货架？','学生手里的十枚硬币','当红炸子鸡，到底有多红？','甜品街的冠军，搬上晚餐桌呢？','每家都跌，合起来怎么涨了？','你卖的是出锅那口，还是下船那口？','九站的味道，一张嘴'];
+const headline=route.map((c,j)=>'第'+'一二三四五六七八九十'[j]+'章：'+(j===9?'回到上海':'欢迎来到'+c.town));
 const liveNames=['小岩','陆砚','直播里的女孩','应援站站长','小满','场务','手记','楼下邻居'];
 function cameoMovie(){
  const a=R.prop??0,h=R.question??0;
@@ -5378,14 +5381,14 @@ function cameoMovie(){
  ]
 }
 const homeFilm=[
- [0,'九枚章，九个拿手绝活。今晚这盒，一口环游亚洲。','full'],
+ [0,'九枚章，九个拿手绝活。今晚先试一锅，一口环游亚洲。','full'],
  [1,'我问个事。刚刚那一勺……是第几勺？','full'],
- [0,'第九。别说话，隔壁十个人已经咬了。','full'],
- [7,'第一口我在东京，第二口到了曼谷。第三口……我想回家。','three'],
+ [0,'第九勺。嘘，隔壁刚试了一口。','full'],
+ [7,'第一口在东京，第二口到曼谷。第三口……我想下飞机。','three'],
  [1,'你做这只鸡，是想让客人喜欢，还是想让他们知道你去过九个地方？','three'],
  [0,'……我想起出发那晚，自己最想吃到的那一口了。','home'],
  [7,'老板，还开着吗？我刚下班。','home',['想给你一顿热晚饭','想做一份路上吃的小夜宵']],
- [1,'那就先想想谁来吃。九站的本事留着，这一盒只带一样回来也行。','home']
+ [1,'那就先想想谁来吃。挑一两样带回来的味道就够了。','home']
 ];
 const stageObjects=['🌡','⋔','▦'];
 function miniPoster(kind){
@@ -5402,8 +5405,8 @@ function miniPoster(kind){
 function previewEpisode(){practice(5);R.previewComedy=true;R.filmIdx=0;go('extra')}
 function leaveEpisode(){
  if(R.previewComedy)return returnToFilms();
- if(day()===5){R.metStar=true;R.autograph=R.filmIdx>=33;R.filmIdx=0;go(palm()?'street':'detour')}
- else{R.homeTarget??=0;R.filmIdx=0;go(palm()?'street':'detour')}
+ if(day()===5){R.metStar=true;R.autograph=R.filmIdx>=33;R.filmIdx=0;go('street')}
+ else{R.homeTarget??=0;R.filmIdx=0;go('street')}
 }
 function filmTurn(choose){
  const home=day()===9,f=home?homeFilm:cameoMovie(),k=R.filmIdx||0;
@@ -5532,7 +5535,7 @@ function tuneName(s){
   if(s.part===1&&s.method===1)return '酸柑紫雪鸡柳'
  }
  const word=v[5]?'流心':v[2]>1?'炽辣':v[1]>1?'鲜酸':v[0]>1?'蜜香':v[4]===3?'厚脆':'';
- return word+(u?'紫云':flavors[s.root].slice(0,2))+flavors[I()].slice(-2)+['腿排','鸡柳','中翅','软骨','鸡皮'][s.part]+['饭','碗','串','饭团','桶','盒','袋','双拼','小碟','饭盒'][s.base]
+ return word+(u?'紫云':shortTaste(s.root))+shortBase(I())+['腿排','鸡柳','中翅','软骨','鸡皮'][s.part]+['饭','碗','串','饭团','桶','盒','袋','双拼','小碟','饭盒'][s.base]
 }
 
 function tasting(){
@@ -5698,7 +5701,7 @@ function flashDish(a,done,heroShot=false){
  let hit=false,played=false;
  window.finishFlash=()=>{if(root.isConnected){root.remove();done()}};
  frameLoop(root,ms=>{
- let v=ms/(palm()?1700:2700);gr.clearRect(0,0,1100,520);
+ let v=ms/(heroShot?2100:R.trials.length>1?980:palm()?1550:1950);gr.clearRect(0,0,1100,520);
  if(v>=1){finishFlash();return false}
  const z=clamp01((v-.16)*3.8),gap=ease01(z),sway=Math.sin(z*Math.PI),subside=ease01((v-.62)/.17);
  gr.globalAlpha=1-subside;
@@ -5949,9 +5952,9 @@ wharf.shops[1]=['渡船食堂','BẾN ĐÒ','首尔甜辣翅|18|5|2|0','鱼露�
 counters[16]=['加点韩式泡菜','炸鸡订单','加点泡菜','黄墙店里额外点了韩式泡菜的炸鸡单。自带的配菜不算。'];
 counters[17]=['韩式甜辣翅','鸡翅订单','点了甜辣翅','渡船食堂选了韩式甜辣的鸡翅订单。有加鱼露也算。'];
 receiptTitles[16]='点炸鸡有多少单加泡菜？';receiptTitles[17]='鸡翅里有多少单选了韩式甜辣？';
-headline[8]=wallCases[8]='韩味在码头排队，过了河还好吃吗？';
+wallCases[8]='韩味在码头排队，过了河还好吃吗？';
 fieldTitles[8]='会安 · 三十分钟后的韩味';saleStyles[8]=['出锅就拌','到岸再拌'];
-openings[8]=[['我','在会安买鸡，听见前面三个客人都要泡菜。陆砚，我是不是又坐回首尔了？'],['陆砚','小岩，看水边那桌。甜辣翅旁边那瓶，是鱼露。'],['我','我借两张船票。同一锅鸡，一盒现在拌，一盒靠岸再拌。']];
+openings[8]=[['我','会安的炸鸡摊也有泡菜？我又坐回首尔了？'],['陆砚','看，客人要带上船。靠岸时还脆吗？']];
 closing[8]=['陆砚','到岸才尝到的那一口，得在出锅前就想好。快看，第九枚章亮了……是你家那盏灯。'];
 const riverFlavours=['河粉香料蒜酥','韩式泡菜','首尔甜辣酱'];
 function boatMenu(q){
@@ -6173,7 +6176,7 @@ function endScene(pick=-1){
    R.passedLane=null;paperTap()
   }
  }
- R.corner=null;if(backToOffers())return;go('street');if(focusTrip())return;
+ R.corner=null;if(backToOffers())return;go('street');
  const t=pick<0?'已收好线索 · 去「找线索」可重看':c.replay?'回到'+shopName(R.room):pick>0?'试作已选 · '+sparkData(pick).short:'已放进街边手记 · 可在调味台试';
  clueFlash(t)
 }
@@ -6212,7 +6215,7 @@ function cornerPlay(){
  const who=finish?'小岩的手记':name;
  const pair=actors.map((k,i)=>'<div class="laneCast '+(i?'onR':'onL')+(i===speaker?' talking':'')+'">'+actorSlot(k,'laneActor')+'</div>').join('');
  const picking=beat==='ask'||beat==='catch'||finish&&!c.replay;
- const keys=finish&&cinema?sideFilmActions():finish&&palm()&&!c.replay?mainButton('收进手记','endScene(0)','takeNote')+(focusTrip()?'':sub('试试新做法','pIdea()','pIdea')):beat==='ask'?t.choices.map((w,i)=>btn(w,'advanceCorner('+i+')','cta','reply'+i)).join(''):beat==='catch'?btn('咬一口！','advanceCorner(2)','cta','snapBite'):finish&&!c.replay?
+ const keys=finish&&cinema?sideFilmActions():finish&&palm()&&!c.replay?mainButton('收进手记','endScene(0)','takeNote')+sub('试试新做法','pIdea()','pIdea'):beat==='ask'?t.choices.map((w,i)=>btn(w,'advanceCorner('+i+')','cta','reply'+i)).join(''):beat==='catch'?btn('咬一口！','advanceCorner(2)','cta','snapBite'):finish&&!c.replay?
  [d*2,d*2+1].map((id,i)=>btn('试试'+sparkData(id).short,'endScene('+id+')','cta','planSpark'+i)).join('')+sub('只记下，先逛逛','endScene(0)','takeNote'):'';
  const s=finish&&cinema?'看完啦':finish&&palm()?'':finish?c.replay?'继续逛街':'想先试哪种？随时能改':beat==='ask'?'轮到你了':beat==='catch'?'盯住虾片':'继续　◆';
  const sticker=finish?t.token:cinema&&c.k===0?'':c.k===0?'✓ '+names[c.n%3]+'已收好':stampWord(d,c.k,prop);
@@ -6610,7 +6613,7 @@ function focusGroup(s,people){
  return people.map((t,k)=>{
   if(![0,2,4,6].includes(k))return t;
   if(ok&&!flavorFits(s,x)&&[0,4].includes(k))return {...t,yes:false,why:'flavor',line:flavorLine(x.i),middle:'小声问同伴，有没有别的口味'};
-  if(!ok)return {...t,yes:false,why:'brief',line:sgGuide()?'光吃鸡柳，十点就饿啦。':x.no,middle:['把盒子推给同桌','低头看了一眼纸袋','把餐盒又合上了','皱了皱眉'][k/2]};
+  if(!ok)return {...t,yes:false,why:'brief',line:x.no,middle:['把盒子推给同桌','低头看了一眼纸袋','把餐盒又合上了','皱了皱眉'][k/2]};
   return {...t,line:t.yes&&k===0?x.yes:t.line}
  })
 }
@@ -9388,9 +9391,8 @@ function visitAfterFilm(){
 const compactKey=disk+'.compact', phoneSize=()=>Math.min(innerWidth,innerHeight)<=620||navigator.maxTouchPoints>0&&innerWidth<=1024;
 let compactView=readSave(compactKey,phoneSize()),pTab='part',pPage=0,pFlavorPage=0;
 function palmHome(){return compactView&&phoneSize()}
-function palm(){return guidedTrip()||palmHome()&&!episodeMode&&R?.sideFilm==null}
+function palm(){return palmHome()&&!episodeMode&&R?.sideFilm==null}
 function pSwitch(){
- if(guidedTrip())return lessonExit();
  if(!phoneSize()||(!homeOpen&&episodeMode))return '';
  return sub(palmHome()?'切到完整版':'切到轻松版','pToggle()','pToggle')
 }
@@ -9404,33 +9406,25 @@ function pToggle(){
 const pBtn=(txt,cmd,id='',cls='')=>btn(txt,cmd,'pBtn '+cls,id), pGo=(txt,cmd,id='',on=true)=>btn(txt,cmd,'pGold',id,on?'':'disabled');
 const pIcon=(icon,label,cmd,id,cls='')=>btn(stampIcon(icon)+'<b>'+label+'</b>',cmd,'pIcon '+cls,id);
 function pMenu(home){
- if(!home&&sgGuide())return sgMenu();
- if(!home&&guidedTrip())return focusMenu();
  const tile=(txt,cmd,id)=>btn(txt,cmd,'',id);
  if(!home&&R.store)return panel('我的餐车','<div class="tools">'+tile('生意记录','shopLog()','journal')+tile('换家店','titlePage();shopLobby()')+tile('回到封面','titlePage()','home')+pSwitch()+'</div>');
  const grid=home?
- lessonReplay()+tile('邀请朋友','openTripCard(true)','inviteTrip')+tile('番外篇','filmLibrary()','shortcuts')+tile('单站试玩','quickStart()','tryTokyo')+tile('结局收藏','gallery()')+tile('研发手记','journal()')+tile('更多选项','titleMenu(true)'):
- tile('看地图','mapPopup()')+tile('我的手记','journal()')+tile('怎么玩','pHow()')+tile('更多选项','menu(true)')+tile('回到封面','titlePage()','home');
+ pilotBtn()+tile('邀请朋友','openTripCard(true)','inviteTrip')+tile('番外篇','filmLibrary()','shortcuts')+tile('单站试玩','quickStart()','tryTokyo')+tile('结局收藏','gallery()')+tile('研发手记','journal()')+tile('更多选项','titleMenu(true)'):
+ tile('看地图','mapPopup()')+tile('我的手记','journal()')+tile('这一步怎么做','pHow()','pilotHelp')+tile('更多选项','menu(true)')+tile('回到封面','titlePage()','home');
  panel(home?'旅行背包':'休息一下',`<div class="tools pocketMenu">${grid}${pSwitch()}</div>`)
 }
-function pHow(){
- panel('怎么回上海？','<div class="pHow"><b>逛两家店</b>各找一条线索，想想顾客为什么这么买。<b>做一款新炸鸡</b>选口味、部位和包装。10 人里有 7 位想再吃，就能开店。<b>卖出第一盒</b>收摊盖章，也可以再卖几天，看看谁会回来。</div>'+pGo('继续冒险','closePanel()'))
-}
-function pStoryLine(w){
- if(day()===0&&R.at==='cold')return ['我的拖鞋呢？怎么飞到早餐摊底下了！','每站卖出一款新炸鸡。集齐九枚章，就能回上海。','大家都在看蜜翅，手里拿的怎么是纸包？'][R.idx]||w;
- return w
-}
+function pHow(){tipsNow()}
 function pMap(j){
  const k=day(),a=R.archive[j];
  $('atlasContent').innerHTML=`<div class="chartWrap">${journeyMarkup(k,j)}</div>
  <article class="visa pVisa"><h2>${a?a.name:headline[j]}</h2>
- <p>${a?'卖了 '+a.sold+' 份':j!==k?region(j):k===0?'集九枚炸鸡印章，回上海开店。':k===9?'把旅途里的味道，做成上海的最后一款。':'让 7 位食客想再吃，再开摊。'}</p>
- ${pGo(k===9?'上海开摊':'出发去'+labelAt(k)+'　→','depart()','depart')}</article>`;
- if(sgGuide())guideAim('depart');else if(guidedTrip()&&j===k)document.querySelector('.pVisa p').textContent=lessonNames[k];
+ <p>${a?'卖了 '+a.sold+' 份':j===k?landingSpot(k):region(j)}</p>
+ ${pGo(j===k?landCTA(k):'回到'+labelAt(k),'depart()','depart')}</article>`;
+ steer($('depart'))
 }
 function pTrim(kind){
  if(kind==='voyage')document.querySelector('.hud .location').innerHTML='<span>旅程　'+(day()+1)+' / 10</span><strong>我的炸鸡地图</strong>';
- if(kind==='spinScene')$('spinSkip').textContent='跳过 ›';
+ if(kind==='spinScene'&&!previewing)$('spinSkip').textContent='跳过穿越 ›';
  if(kind.startsWith('strolling'))pStreet();
  if(kind==='shopShift'){
   $('skipQueue').textContent='快进 ›';
@@ -9438,11 +9432,9 @@ function pTrim(kind){
  }
 }
 function pStreet(){
- if(focusTrip())return focusStreet();
- if(sgGuide())return sgStreet();
  const j=R.room,inside=j>=0,need=day()===7&&!R.solved;
  const got=k=>need?known(k*3+1):fromShop(k),count=+got(0)+ +got(1),done=count===2;
- const title=inside?(got(j)?'线索到手！':need?'听听这家怎么集点':'想从哪儿找线索？'):count===0?'挑一家店进去看看':done?'两家的线索齐了':'再逛一家，就能做新品';
+ const title=done?'线索齐了，还能再逛':inside?(got(j)?'记好了，去另一家':need?'听听集点规则':'选一处找线索'):count===0?'点招牌，任选一家':'去另一家找线索';
  const opts=inside?each(3,k=>{
   const n=j*3+k,mark=known(n)?'done':n===(need?1+j*3:orderFor(j).n)?'target':'';
   return pIcon(symbols[k],['看菜单','听邻桌','翻小票'][k],'visitSpot('+k+')','walk'+k,mark)
@@ -9452,27 +9444,23 @@ function pStreet(){
  document.querySelector('.stepsHint')?.remove();document.querySelector('.walkDock')?.remove();
  const top=document.querySelector('.walkTop');
  top.innerHTML=side+(inside&&lastTry()?pBtn('回访','inquiry()','askAgain'):'')+(count&&!done?pBtn('手记','openWall()','fieldNotes'):'');
- $('play').insertAdjacentHTML('beforeend',`<section class="pDock"><header><strong>${title}</strong><small>${count} / 2 家</small></header><div class="pRow">${opts}</div>${onward}</section>`);
+ $('play').insertAdjacentHTML('beforeend',`<section class="pDock"><header><strong>${title}</strong><small>线索　${count}/2</small></header><div class="pRow">${opts}</div>${onward}</section>`);
  for(let i=0;i<4;i++)if($('hot'+i))$('hot'+i).hidden=true;
 }
 function pRead(k){
  const j=R.room,shop=M().shops[j];
  panel(shopName(j)+' · 菜单',`<div class="snaps">${each(2,n=>{const m=menuDish(j,n);return btn(serving(j,n)+'<b>'+m.name+'</b><small>'+m.price+' 币</small>','readMenu('+n+')','photo '+(k===n?'pickPic':''),'dish'+n)})}</div>
- ${k<0?'<p>点一道菜，看看细节。</p>':'<p>'+shop[4]+'</p>'+pGo('拍下来','snapMenu('+k+')','snap')}`)
+ ${k<0?'<p>点一道菜，看看细节。</p>':'<p>'+shop[4]+'</p>'+pGo('拍下当线索','snapMenu('+k+')','snap')}`)
 }
 function pTalk(k){
- if(focusTrip())return focusClue(1);
- if(sgGuide())return sgTalk(k);
  const j=R.room,shop=M().shops[j];
  panel(shopName(j)+' · 邻桌',`<div class="voices"><div class="words"><div class="avatar">${actor((I()+k+j)%10,k?3:0)}</div><span>${shop[k+5]}</span></div></div>
- ${k?pGo('记下这句','capture(1)','chatDone'):pGo('再听一句','eavesdrop(1)','listen')}`)
+ ${k?pGo('记为线索','capture(1)','chatDone'):pGo('再听一句','eavesdrop(1)','listen')}`)
 }
 function pCounter(){
- if(focusTrip())return focusClue(2);
- if(sgGuide())return sgTicket();
  const j=R.room,[label,base]=shopMeasure(j),v=M().shops[j][8],n=R.weeks[j]||0;
  panel(shopName(j)+' · 小票',`<div class="pTicket"><h3>${ticketLabel(j)}</h3><small>${base}　·　三周模拟数据</small><div class="pRow">${each(3,i=>btn('<small>第 '+(i+1)+' 周</small><b>'+(n>i?v[i]+'%':'揭开')+'</b>','unroll('+i+')','pStub '+(i<n?'open':''),'week'+i,i===n?'':'disabled'))}</div><p>${n?countNote(j,n-1):'点亮起的小票，看占比怎么变。'}</p></div>
- ${n===3?pGo('收进手记','capture(2)','noGuess')+(stageOpen(3)?pBtn('猜下周的占比','pGuess()','predictBtn'):''):pGo('全部揭开','unrollAll()','allTickets')}`)
+ ${n===3?pGo('收进手记','capture(2)','noGuess')+pBtn('猜下周的占比','pGuess()','predictBtn'):pGo('全部揭开','unrollAll()','allTickets')}`)
 }
 function pGuess(){
  const j=R.room,k=M().shops[j][8][2];
@@ -9500,17 +9488,14 @@ function pNote(j){
  return btn(`<small>${stampIcon(symbols[k])} ${shopName(j)} · ${names[k]}<em>${link}</em></small><b>${body}</b>`,'pNextNote('+j+')','pSlip','pNote'+j,link?'':'disabled')
 }
 function pWall(){
- if(focusTrip())return focusBoard();
- if(sgGuide())return sgWall();
  const ok=studied(),tai=day()===7&&!R.solved,need=tai&&(!known(1)||!known(4));
- pStage('pBoard','发现了什么？',pTop('回街上','enter(-1)','写猜想','jot()','pJot')+
- `<section class="pNotes"><h2>${wallCases[day()]}</h2>${pNote(0)}<div class="pThread"></div>${pNote(1)}</section><footer>${pGo(need?'听听集点规则':ok?'把这两条放一起　→':R.field?'按挑战结果试做':'继续找线索',need?'toClue('+(known(1)?4:1)+')':ok?'pPair()':R.field?"go('fusion')":'enter('+(fromShop(0)?1:0)+')','toLab')}</footer>`)
+ pStage('pBoard','对照两家店',pTop('回街上','enter(-1)','写猜想','jot()','pJot')+
+ `<section class="pNotes"><h2>${wallCases[day()]}</h2>${pNote(0)}<div class="pThread"></div>${pNote(1)}</section><footer>${pGo(need?'听听集点规则':ok?'配对，去研发　→':R.field?'按挑战结果试做':'继续找线索',need?'toClue('+(known(1)?4:1)+')':ok?'pPair()':R.field?"go('fusion')":'enter('+(fromShop(0)?1:0)+')','toLab')}</footer>`)
 }
 function pPair(){
  const a=pChooseNote(0)[1],b=pChooseNote(1)[1];if(!known(a)||!known(b))return;
  R.links=R.links.filter(([x,y])=>x!==a||y!==b);R.links.push([a,b]);paperTap();save();
  if(day()===7&&!R.solved)return go('split');
- if(sgGuide())return pClient(0);
  go(R.client!=null?'fusion':'offer')
 }
 function pOffer(){
@@ -9536,7 +9521,6 @@ function pIdea(){panel('想试哪种？',`<div class="tools">${[day()*2,day()*2+
 
 
 function pMix(){
- if(sgGuide())return sgMix();
  const jars=R.store?[...new Set([...nights.slice(0,day()).reverse(),10,11,...allowedTaste()])].filter(i=>i!==I()):allowedTaste(),limit=Math.ceil(jars.length/3);pFlavorPage=Math.min(pFlavorPage,limit-1);
  const x=clientNow(),first=R.mix[0]?.id??I(),second=R.mix.at(-1)?.id??first;
  const dishPic=culinary(I(),{part:R.setPlate?R.part:1,method:R.setPlate?R.finish:1,base:R.setPlate?R.base:prototype()?.base??defaultBox(),root:first,src:second},'pFood');
@@ -9546,9 +9530,9 @@ function pMix(){
  }).join('');
  const selected=R.mix.map(q=>pBtn(flavors[q.id]+' ×','pickBottle('+q.id+')')).join('');
  const memory=R.store?pBtn('所有口味','pStoreJars()','allJars'):day()?pBtn('翻旧行囊','pBags()','openOld'):'';
- pStage('pBench','加一味',(R.store?pTop('换家店','titlePage();shopLobby()','我的店','shopLog()'):pTop('看线索','openWall()',x?'换食客':'选食客','offerAgain()','pChange'))+
+ pStage('pBench',needed()===1?'选一味搭配':'加一两味，随你搭',(R.store?pTop('换家店','titlePage();shopLobby()','我的店','shopLog()'):pTop('看线索','openWall()',x?'换食客':'选食客','offerAgain()','pChange'))+
  `<section class="pShow"><h2>${flavors[I()]}，配什么？</h2>${dishPic}<div class="pTokens">${selected||(x?x.line:'点一瓶，试试新搭配。')}</div></section>
- <footer><div class="pRow pBottles">${items}</div><div class="pSpread">${memory}${limit>1?pBtn('换一排 '+(pFlavorPage+1)+'/'+limit,'pFlavorPage='+(pFlavorPage+1)%limit+';pMix()','pOtherJars'):''}${R.mix.length===2?pBtn('换主味','R.mix.reverse();R.hand=null;save();pMix()'):''}</div>${pGo('选部位和做法　→',"pTab='part';pPage=0;prepTrial()",'adopt',unlocked())}</footer>`)
+ <footer><div class="pRow pBottles">${items}</div><div class="pSpread">${memory}${limit>1?pBtn('换一排 '+(pFlavorPage+1)+'/'+limit,'pFlavorPage='+(pFlavorPage+1)%limit+';pMix()','pOtherJars'):''}${R.mix.length===2?pBtn('换主味','R.mix.reverse();R.hand=null;save();pMix()'):''}</div>${pGo('去选部位和做法　→',"pTab='part';pPage=0;prepTrial()",'adopt',unlocked())}</footer>`)
 }
 function pStoreJars(){
  panel('所有口味','<div class="tools">'+allowedTaste().map(id=>btn((R.mix.some(q=>q.id===id)?'✓ ':'')+flavors[id],"closePanel();pickBottle("+id+")")).join('')+'</div>')
@@ -9573,21 +9557,19 @@ function pAdd(i){
 }
 const pCuts=['腿排','鸡柳','中翅','软骨','鸡皮'],pWays=['热拌','干裹','另蘸'];
 function pLab(){
- if(focusTrip())return focusPlate();
- if(sgGuide())return sgPack();
  const s=dish(),a=lastTry(),x=clientNow(),k=pTab;
  const items=k==='part'?pCuts:k==='base'?serves:pWays;
  const row=items.map((name,i)=>{
   if(k==='base'&&Math.floor(i/5)!==pPage)return '';
   const pic=k==='finish'?'wing'+(R.part+i*5):k==='part'?'raw'+i:'base'+i;
-  return btn(`<i style="background-image:${bg(pic)}"></i><b>${name}</b>`,"editPlate('"+k+"',"+i+")",'pPart '+(R[k]===i?'pOn':''),k+i,'aria-pressed="'+(R[k]===i)+'"')
+  return btn(`${plateTile(k,i,pic,s)}<b>${name}</b>`,"editPlate('"+k+"',"+i+")",'pPart '+(R[k]===i?'pOn':''),k+i,'aria-pressed="'+(R[k]===i)+'"')
  }).join('');
  const tabs=[['part','部位',pCuts[R.part]],['finish','做法',pWays[R.finish]],['base','包装',serves[R.base]]].map(([key,l,value])=>btn('<small>'+l+'</small><b>'+value+'</b>',"pTab='"+key+"';pPage=+(R.base>=5);pLab()",'pTab '+(k===key?'active':''),'tab'+key)).join('');
  const tip=a&&a.vote<7?oneThing(a):x?x.line:recipeText(s,I());
- pStage('pBench','做一款新炸鸡',pTop('换口味',"go('fusion')",'更多调味','pSpices()','pSeason')+
+ pStage('pBench','点下方三栏改配方',pTop('换口味',"go('fusion')",'更多调味','pSpices()','pSeason')+
  `<section class="pShow"><h2>${s.label}</h2>${culinary(I(),s,'pFood')}<p>${tip}</p></section>
  <footer><div class="pRow pTabs">${tabs}</div><div class="pRow pParts">${row}</div>
- <div class="pSpread">${k==='base'?pBtn('换一排 ↻','pPage=1-pPage;pLab()','flip'):''}${x&&researched(x)?pBtn('借店里的样品','borrowPlate()','loan'):''}${prototype()?pBtn('用挑战款','useOffer()','useOffer'):''}</div>
+ <div class="pSpread">${k==='base'?pBtn('包装 '+(pPage+1)+'/2 · 换一排','pPage=1-pPage;pLab()','flip'):''}${x&&researched(x)?pBtn('借店里的样品','borrowPlate()','loan'):''}${prototype()?pBtn('用挑战款','useOffer()','useOffer'):''}</div>
  <div class="pRow">${pBtn('请店员做','sample()','sample')}${pGo('亲手下厨　→','startCooking()','handCook')}</div></footer>`)
 }
 function pSpices(){
@@ -9597,15 +9579,13 @@ function pSpices(){
 function pBite(){panel('第一口',`<div class="tools">${bites.map(([n],k)=>btn((R.bite===k?'✓ ':'')+n,'setBite('+k+',null)')).join('')}</div>`)}
 function pLegacy(){panel('借一道工艺','<div class="tools">'+each(9,i=>btn((R.legacy===i?'✓ ':'')+labelAt(i)+' · '+skills[i],'closePanel();legacy('+i+')','','inherit'+i,R.mix.some(q=>q.at===i)?'disabled':''))+'</div>')}
 function pVote(a){
- if(focusTrip())return focusVote(a);
- if(sgGuide())return sgVote(a);
  const pass=a.vote>=7,t=$('judged');
- t.innerHTML=`<section class="pVotes"><div class="pScore"><b>${a.vote} / 10</b> 人想再吃</div>
+ t.innerHTML=`<section class="pVotes"><div class="pScore"><b>${a.vote} / 10</b> 人想再吃${deltaHint(a)}</div>
  <div class="pStars">${a.people.map((q,i)=>btn(q.yes?'♥':'♡','meetTaster('+i+')',q.yes?'yes':'','tester'+i,'aria-label="听'+guestName(i)+'的评价"')).join('')}</div>
  ${pass?'':'<p>还差 '+(7-a.vote)+' 票。'+oneThing(a)+'</p>'}
  <div class="pRow">${pass?pBtn('改配方',"go('lab')",'remix')+pGo('定价开摊　→',"go('plan')",'sell'):(R.store?pBtn('换口味',"go('fusion')",'revisit'):pBtn('再逛逛','enter(-1)','revisit'))+pGo('改一改',"pRemix()",'remix')}</div>
- ${stageOpen(3)?pBtn('看看其他反馈','pFeedback()','pMore'):''}</section>`;
- pDiner(a.lead,true)
+ ${pBtn('看看其他反馈','pFeedback()','pMore')}</section>`;
+ pDiner(a.lead,true);steer($(pass?'sell':'remix'))
 }
 function pDiner(i,live=false){
  const a=lastTry(),q=a.people[i],z=$('taster'),f=faceOf(i);
@@ -9626,8 +9606,6 @@ function pFeedback(){
  panel('试吃桌',`<div class="tools">${btn('听十位食客','viewPanel()')}${btn('单项盲测','blind()')}${btn('换口味',"go('fusion')")}${R.store?'':btn('回街调查','enter(-1)')}</div>`)
 }
 function pPlan(){
- if(focusTrip())return focusPlan();
- if(sgGuide())return sgPrice();
  const b=todaysPlan(),s=lastTry().spec,n=logDays().length,o=orderFit(b),cost=b.cost*b.qty+overhead()+(b.extra||0),min=Math.ceil(cost/b.price);
  const details=min>b.qty?'卖完也亏 '+(cost-b.price*b.qty)+' 币':'卖 '+min+' 盒回本';
  pStage('pBench pSelling','第 '+(n+1)+' 天 · 开店',pTop(n?'看账本':'回厨房',n?"go('night')":"go('lab')",'备货和卖法','pStock()','pStock')+
@@ -9653,17 +9631,15 @@ function pStock(){
  const input=$('alias');input.oninput=()=>{R.alias=input.value;save();pPlan()};
 }
 function pReport(){
- if(focusTrip())return focusReport();
- if(sgGuide())return sgReport();
  const a=logDays(),d=a.at(-1),x=totals(a),n=a.length,full=n===8,sold=x.sold>0;
- const msg=n===1?'明天，谁会再来？':x.first?'首日 '+x.first+' 位客人，'+x.firstBack+' 位又来了。':'今天有 '+d.back.length+' 位回头客。';
+ const msg=n===1?(sold?'可以盖章了，也能再卖几天。':'调低售价，再试一天。'):x.first?'首日 '+x.first+' 位客人，'+x.firstBack+' 位又来了。':'今天有 '+d.back.length+' 位回头客。';
  const items=[['今天卖出',d.sold+' 盒'],['回头客',d.back.length+' 人'],['今天盈亏',sign(d.profit)]];
  const lead=d.back[0]??d.ids[0];
  const hero=lead==null?'':`<div class="pPortrait">${actor(custFace(lead),d.back.length?3:0)}</div>`;
  const speak=d.back.length?tagFor(lead)+' 又来买了！':d.remaining?'还剩 '+d.remaining+' 盒。':d.missed?'还有 '+d.missed+' 人没买到。':'正好卖完！';
  pStage('pBrief pNight','第 '+n+' 天 · 打烊',pTop('详细账本','showLedger()','换个方案','pTradeTools()','pReplay')+
  `<section class="pNotes">${hero}<div class="pSlip"><h2>${speak}</h2><div class="pStats">${items.map(([l,v])=>'<span><small>'+l+'</small><b>'+v+'</b></span>').join('')}</div><div class="pSummary">${msg}</div></div></section>
- <footer>${full?'':pGo('调整明天的生意','tradeTomorrow()','tomorrow')}<div class="pRow">${!full?pBtn('快进到第 8 天','skipWeek()','fastWeek'):''}${R.store?(full?pGo:pBtn)('这轮结账','cashDesk()','wrapCycle'):(full?pGo:pBtn)(sold?'收摊盖章':'重新试卖',sold?'claimDay()':'restartTrade()',sold?'collect':'retrySale')}</div></footer>`,'sets1')
+ <footer>${dayButtons(full,sold)}</footer>`,'sets1')
 }
 function pTradeTools(){
  const d=logDays().at(-1),o=recoverOptions(d.plan);
@@ -9674,312 +9650,324 @@ function pTrySale(){
  panel('保持客流不变',`<div class="tools">${btn(b.p>2?'少装一块':'多装一块',"shadowTest('p',"+(b.p>2?b.p-1:b.p+1)+")")}${btn(b.price>9?'降价 2 币':'涨价 2 币',"shadowTest('price',"+(b.price>9?b.price-2:b.price+2)+")")}</div>`)
 }
 function pStamp(){
- if(focusTrip())return focusStamp();
- if(sgGuide())return sgStamp();
  const a=R.receipt,j=day(),n=a.days?.length||1;
  pStage('pBench pEnd',M().town+' · 收摊',`<div></div><section class="pShow"><div class="pSeal">✓　${pad(j+1)} / 10　${labelAt(j)}</div><h2>${a.name}</h2>${culinary(a.i,a.spec,'pFood')}
- <p>${n} 天卖出 ${a.sold} 份　·　${sign(a.net)} 币</p>${guidedTrip()&&lessonNames[j+1]?lessonNext(j):''}</section>
- <footer>${pGo(j===9?'揭晓结局':j===8?'回上海　→':'出发去'+labelAt(j+1)+'　→',"go('after')",'stamp')}<div class="pRow">${pBtn('看账本','review()','review')}${pBtn('带回店里','inStore()','inStore')}</div></footer>`)
+ <p>${n} 天卖出 ${a.sold} 份　·　${sign(a.net)} 币</p>${!j?'<small class="slipper">拖鞋找到了！挂在餐车的挡把上。</small>':''}</section>
+ <footer>${pGo(onwardLabel(j),'leaveTown()','stamp')}<div class="pRow">${pBtn('看账本','review()','review')}${pBtn('带回店里','inStore()','inStore')}</div></footer>`)
 }
 
 
-// Use the story's saved clues, not an independent tutorial cursor.
-const lessonNames=['开第一家店','一家三口怎么分酱？','送到公司还要脆','谁会回来买第二盒？','学生的零钱够不够？','一个人想尝两种味道','还记得首尔的紫色奶盖吗？','同一个招牌，就是同一家？','下船时，炸鸡还香吗？','用旅途的味道做份夜宵'];
-function guidedTrip(){return !homeOpen&&!!R?.course&&!R.store&&R.sideFilm==null&&(!episodeMode||!!R.replayClass)&&!R.freeHere}
-function sgGuide(){return guidedTrip()&&day()===0}
-function stageOpen(k){return !guidedTrip()||day()>=k}
-function lessonNext(j){return '<small class="lessonNext">下一站 · '+labelAt(j+1)+'　'+lessonNames[j+1]+'</small>'}
-function lessonReplay(){return btn(readSave(disk)?'重玩新手关':'新手练习','practiceGuide()','','tryGuide')}
-function practiceGuide(){
- closePanel();homeOpen=false;episodeMode=true;startDay(0);R.course=true;R.replayClass=true;R.crossed=true;
- pFlavorPage=pPage=0;pTab='part';go('cold')
-}
-function lessonExit(){
- if(R.replayClass)return sub('退出练习','titlePage()','endGuide');
- return sub(sgGuide()?'跳过引导，解锁玩法':'切到自由探索','leaveCourse()','endGuide')
-}
-function leaveCourse(here=false){
- if(!guidedTrip()||episodeMode)return;
- if(here)R.freeHere=true;else R.course=false;closePanel();save();render()
-}
-function sgMenu(){
- panel(R.replayClass?'练习中 · 不改存档':'新加坡 · 新手引导','<div class="tools pocketMenu">'+btn('继续玩','closePanel()','','resume')+lessonExit()+(R.replayClass?'':btn('回到封面','titlePage()','','home'))+'</div>')
-}
-function guideAim(id,group=false){
- const node=$(id);if(!node||node.disabled||!guidedTrip())return;
- const root=node.closest('dialog')||$('play');
- root.querySelectorAll('.guideAim').forEach(e=>e.classList.remove('guideAim','guideGroup'));
- node.classList.add('guideAim');if(group)node.classList.add('guideGroup')
-}
-function lessonScene(kind){
- if(!guidedTrip())return;
- const j=day(),box=$('play');
- $('app').classList.add('tripCourse','stepCity'+j);
- if(j===0){
-  if(kind==='spinScene')guideAim('spinStart');
-  if(kind==='cinema')guideAim('next');
-  if(kind==='shopShift')guideAim('rush0')
- }
- if(kind==='shopShift'){
-  $('rush1').remove();$('rush2').remove();
-  $('rush0').textContent=day()===3?'看今天的销量':'打烊数钱';
-  box.querySelector('.lateDecision p').textContent='今天卖得怎么样？'
- }
- if(kind.startsWith('strolling'))box.querySelector('.location span').textContent=pad(j+1)+' / 10　'+M().town;
- if(j>0&&kind==='cinema'&&R.at==='last')simplerEnd();
- if(j>0&&R.at==='ending')hideBookTools()
-}
-function sgStop(){return known(2)&&known(4)?-1:R.room<0?(known(2)?1:0):R.room===0&&!known(2)?2:R.room===1&&known(2)?1:-1}
-function sgStreet(){
- const j=R.room,k=sgStop(),done=known(2)&&known(4),n=+known(2)+ +known(4);
- const [title,caption,action,id]=done?['两条线索都齐了','放在一起看看','openWall()','deduce']:
- j<0?['跟着亮光逛早市','进'+shopName(k),'visitSpot('+k+')','walk'+k]:
- k<0?['小票到手了！','去'+shopName(known(2)?1:0),'enter('+(known(2)?1:0)+')','otherDoor']:
- j===0?['早上什么卖得好？','翻翻小票','visitSpot(2)','walk2']:
- ['他们在聊什么？','听听邻桌','visitSpot(1)','walk1'];
- document.querySelectorAll('.stepsHint,.walkDock,.walkTop').forEach(el=>el.remove());
- document.querySelectorAll('.localSpot').forEach(el=>el.hidden=true);
- $('play').insertAdjacentHTML('beforeend',`<section class="pDock sgDock"><header><strong>${title}</strong><small>线索　${n}/2</small></header>${pGo(caption,action,id)}</section>`);
- guideAim(id)
-}
-function sgTicket(){
- const data=M().shops[0][8].slice(0,3),seen=R.weeks[0]===3;
- const bars=data.map((x,i)=>`<div><small>第 ${i+1} 周</small><b>${seen?x+' 单':'？'}</b><i style="--bar:${seen?x*1.7:0}px"></i></div>`).join('');
- panel('南岸咖啡室 · 小票',`<section class="sgTicket"><b>每 100 单早餐，有几单外带饭团？</b><div class="sgBars">${bars}</div><small>每周抽样 100 单 · 游戏模拟</small></section>`+(seen?pGo('记下饭团占比','capture(2)','noGuess'):pGo('揭开三周小票','unrollAll()','allTickets')));
- guideAim(seen?'noGuess':'allTickets')
-}
-function sgTalk(k){
- const who=M().shops[1];
- panel('晨光巴士亭 · 邻桌',`<div class="voices"><div class="words"><div class="avatar">${actor((I()+1)%10,0)}</div><span>${k?'光吃鸡柳，十点就饿了。还能加点主食吗？':who[5]}</span></div></div>`+
- (k?pGo('记下她的要求','capture(1)','chatDone'):pGo('再听一句','eavesdrop(1)','listen')));
- guideAim(k?'chatDone':'listen')
-}
-function sgWall(){
- pStage('pBoard sgWall','新手开店 · 找线索',`<div></div><section class="pNotes"><h2>赶车的人想吃什么？</h2>${pNote(0)}<div class="pThread"></div><div class="pSlip"><small>${stampIcon('chat')} 晨光巴士亭 · 邻桌</small><b>一只手要刷卡，还得吃饱。</b></div></section><footer>${pGo('给她做份炸鸡早餐','pPair()','toLab')}</footer>`);
- guideAim('toLab')
-}
-function sgChoices(row,cmd,caption,id,ready){
- return `<footer><div class="pRow sgOptions" id="pickOne" role="group" aria-label="${caption}">${row}</div>${ready?pGo(caption,cmd,id):'<span class="sgPickHint">点选一项</span>'}</footer>`
-}
-function sgMix(){
- const cur=R.mix[0]?.id,ok=unlocked();
- const jars=[10,11].map(id=>btn(scentJar(id)+'<b>'+flavors[id]+'</b>','pickBottle('+id+')','pBottle '+(id===cur?'pOn':''),'jar'+id,'aria-pressed="'+(cur===id)+'"')).join('');
- const photo=culinary(I(),{part:1,method:1,base:6,root:cur??I(),src:cur??I()},'pFood');
- pStage('pBench sgBench','新手开店 · 选味道',`<div></div><section class="pShow"><h2>海盐咖椰，配哪一味？</h2>${photo}<p>${!ok?'挑一瓶，给鸡柳调味。':cur===10?'桂花香，尾味带点甜。':'先尝到椰香，再来一点辛。'}</p></section>`+
- sgChoices(jars,'prepTrial()','选个吃法　→','adopt',ok));
- guideAim(ok?'adopt':'pickOne',!ok)
-}
-function sgSetPack(n){
- if(!sgGuide()||R.at!=='lab'||![3,6].includes(n))return;
- R.base=n;R.lessonPack=true;R.hand=null;R.service=1;R.pieces=4;paperTap();save();pLab()
-}
-function sgPack(){
- const ok=!!R.lessonPack,s=dish(),prev=lastTry();
- const row=[6,3].map(i=>btn(`${culinary(I(),{...s,base:i},'sgMini')}<b>${i===6?'纸袋鸡柳':'鸡柳饭团'}</b>`,'sgSetPack('+i+')','pPart '+(ok&&R.base===i?'pOn':''),'base'+i,'aria-pressed="'+(ok&&R.base===i)+'"')).join('');
- pStage('pBench sgBench','新手开店 · 选吃法',pTop('换口味',"go('fusion')")+
- `<section class="pShow"><h2>${ok?s.label:'赶巴士，怎么带着吃？'}</h2>${culinary(I(),s,'pFood')}<p>${!ok&&prev?'上次 '+prev.vote+' 票。她还想加点主食。':'一手刷卡，还想吃饱。'}</p></section>`+
- sgChoices(row,'sample()','炸好，端去试吃','sample',ok));
- guideAim(ok?'sample':'pickOne',!ok)
-}
-function sgRetry(){R.lessonPack=false;save();go('lab')}
-function sgVote(a){
- const yes=a.vote>=7,prev=R.trials.at(-2),delta=prev?a.vote-prev.vote:0;
- const compare=prev&&prev.spec.base!==a.spec.base&&prev.spec.root===a.spec.root&&prev.spec.src===a.spec.src&&delta>0?'换了吃法，多拿 '+delta+' 票！':'';
- const quote=yes?compare||'够 7 票，可以开摊了！':'还差 '+(7-a.vote)+' 票。她说只吃鸡柳不够饱。';
- $('judged').innerHTML=`<section class="pVotes sgVote"><div class="pScore"><b>${a.vote} / 10</b> 人想再吃</div><div class="pStars">${a.people.map((q,i)=>btn(q.yes?'♥':'♡','meetTaster('+i+')',q.yes?'yes':'','tester'+i,'aria-label="听'+guestName(i)+'的评价"')).join('')}</div><p>${quote}</p>${yes?pGo('去定价',"go('plan')",'sell'):pGo('保留口味，换个吃法','sgRetry()','remix')}</section>`;
- pDiner(a.lead,true);guideAim(yes?'sell':'remix')
-}
-function sgSetPrice(n){
- if(!sgGuide()||R.at!=='plan'||![16,22].includes(n))return;
- R.price=n;R.lessonPrice=true;paperTap();save();pPlan()
-}
-function sgPrice(){
- const ok=!!R.lessonPrice,s=lastTry().spec,b=todaysPlan(),min=Math.ceil((b.qty*b.cost+overhead()+(b.extra||0))/b.price);
- const row=[16,22].map(n=>btn(n+' 币','sgSetPrice('+n+')','pPart sgCoin '+(ok&&R.price===n?'pOn':''),'price'+n,'aria-pressed="'+(ok&&R.price===n)+'"')).join('');
- pStage('pBench sgBench','新手开店 · 定价',`<div></div><section class="pShow"><h2>一盒卖多少？</h2>${culinary(I(),s,'pFood')}<p>${ok?'备了 '+b.qty+' 盒，卖出 '+min+' 盒回本。':'试吃价 18 币，开张卖多少？'}</p></section>`+sgChoices(row,'openCounter()','开张！','open',ok));
- guideAim(ok?'open':'pickOne',!ok)
-}
-function sgReport(){
- const d=logDays().at(-1),s=lastTry().spec,b=d.plan;
- const msg=d.remaining?'还有 '+d.remaining+' 盒没卖掉。':d.missed?'还有 '+d.missed+' 人没买到。':'刚好卖完了！';
- pStage('pBench sgBench','新手开店 · 打烊',`<div></div><section class="pShow"><h2>${msg}</h2>${culinary(I(),s,'pFood')}<div class="pSlip sgTill"><small>${b.price} 币一盒　·　备了 ${b.qty} 盒</small><b>卖出 ${d.sold} 盒　${d.profit>=0?'赚了 ':'亏了 '}${Math.abs(d.profit)} 币</b></div></section><footer>${d.sold?pGo('盖上第一枚章','claimDay()','collect'):pGo('重新定价','restartTrade()','retrySale')}</footer>`,'sets1');
- guideAim(d.sold?'collect':'retrySale')
-}
-function sgStamp(){
- const a=R.receipt,practice=R.replayClass;
- pStage('pBench pEnd sgBench','新加坡 · 第一枚章',`<div></div><section class="pShow"><div class="pSeal">✓　新加坡</div><h2>${a.name}</h2>${culinary(a.i,a.spec,'pFood')}<p>${practice?'练习完成，原来的进度还在。':'赶车的早餐，一手拿得住，也要吃得饱。'}</p></section><footer>${practice?'':lessonNext(0)}${pGo(practice?'回到封面':'收好印章　→',practice?'titlePage()':"go('after')",'stamp')}</footer>`);
- guideAim('stamp')
-}
-
-// One live decision per visit. The menu can hand the same state to the full kitchen.
-// An option edits actual tasting / store inputs. Approval always comes from the jury.
-const focusCases=[null,
- {ask:'一家三口，辣酱怎么上？',stops:[1,2],client:0,recap:['孩子怕辣，姐姐想加辣','要求直接拌辣酱的订单在减少'],opts:['分两碟蘸','整份拌辣'],kind:'method',versions:[{method:2},{method:0}],again:'小朋友把沾了辣酱的饭拨走了。'},
- {ask:'送到办公室，怎么保脆？',stops:[2,1],client:0,recap:['长途外卖快占一半了','鸡翅在路上粘成一团'],opts:['趁热拌酱','撒粉留气孔'],kind:'method',versions:[{method:0},{method:1}],again:'盒底湿了，裹了一路酱的脆皮也软了。'},
- {ask:'下午茶，一盒装几块？',stops:[2,2],client:1,recap:['浓酱款复购在降','清香小份的回头客变多了'],opts:['装 3 块','装 6 块'],kind:'pieces',versions:[{p:3},{p:6}],price:16},
- {ask:'一盒鸡串，卖多少？',stops:[1,2],client:0,recap:['学生还想买冰饮','跨摊买小吃的人越来越多'],opts:['卖 20 币','卖 14 币'],kind:'price',versions:[{price:20},{price:14}],p:3},
- {ask:'双拼鸡，怎么装？',stops:[2,2],client:1,recap:['首尔在喝 Ube 紫山药','六成双拼只有一个人吃'],opts:['两人分享桶','单人半半盒'],kind:'base',versions:[{base:4},{base:7}],again:'一个人想吃两种味道，带不走一整桶。'},
- {ask:'给酸柑鸡翅加点什么？',stops:[1,2],client:0,recap:['想吃藏在里面的绵密馅','要蘸碟的家庭多了'],opts:['紫山药夹心','桂花甜酱'],kind:'flavor',versions:[{mix:[12,7],bite:2,method:2},{mix:[10,7],bite:1,method:0}],again:'甜味全在外面，没咬到绵绵的馅。'},
- {ask:'两家第一佳，能合并小票吗？',stops:[1,1],client:0,recap:['河畔的集点卡只通用两摊','戏院口自家熬酱，独立开店'],opts:['同名就合并','分两家看'],kind:'case',versions:[{},{}],again:'河畔的集点卡，在戏院口用不了。'},
- {ask:'坐半小时船，什么时候加酱？',stops:[2,1],client:1,recap:['烘蒜外带越卖越多','香料纸包到岸才打开'],opts:['到岸再蘸','趁热拌上'],kind:'method',mix:[21,5],versions:[{method:2},{method:0}],again:'刚出锅很香，下船时酱却把皮泡软了。'},
- {ask:'回上海，把哪两站端上桌？',stops:[1,2],client:0,recap:['晚归的人还没吃饭','要清爽配料的人多了'],opts:['紫山药配酸柑','焙茶配青柠'],kind:'flavor',versions:[{mix:[12,4]},{mix:[1,5]}]}
-];
-const focusTrip=()=>guidedTrip()&&day()>0;
-const focusCase=()=>focusCases[day()];
-function focusMenu(){
- const action=R.at==='street'&&hasField()?btn('街区挑战','chooseDetour()','','fieldTrip'):R.at==='lab'?btn('自己改配方','freePlate()','','customPlate')+(day()>=2?btn('亲手炸鸡','closePanel();startCooking()','','cookMore'):''):R.at==='night'?btn('查账和调价','leaveCourse(true)','','adjustSales'):'';
- panel(M().town+' · '+(saved?'已保存':'本次未能存档'),'<div class="tools pocketMenu">'+btn('继续玩','closePanel()','','resume')+action+btn('更多玩法','focusExtras()','','moreWays')+btn('回到封面','titlePage()','','home')+'</div>')
-}
-function focusExtras(){
- panel('更多玩法','<div class="tools">'+btn('只在本站自由探索','leaveCourse(true)','','freeHere')+lessonExit()+btn('地图','mapPopup()')+btn('研发手记','journal()')+btn('返回','focusMenu()')+'</div>')
-}
-function chooseDetour(){R.freeHere=true;save();go('detour')}
-function freePlate(){R.freeHere=true;pTab='part';pPage=pFlavorPage=0;save();go('lab')}
-function focusStop(){return R.room<0?(fromShop(0)?1:0):focusCase().stops[R.room]}
-// When a street skit finishes, its observed clue is already in the notebook.
-function focusResume(){
- if(!focusTrip()||R.at!=='street')return false;
- if(studied()){go('board');return true}
- if(R.room>=0&&fromShop(R.room)){enter(1-R.room);return true}
- return false
-}
-function focusClue(k){if(R.room>=0&&k===focusStop())capture(k)}
-function focusStreet(){
- const j=R.room,f=focusCase(),out=j<0,k=focusStop();
- document.querySelectorAll('.stepsHint,.walkDock,.walkTop').forEach(el=>el.remove());
- document.querySelectorAll('.localSpot').forEach(el=>el.hidden=true);
- const n=out?0:1+Number(fromShop(0)||fromShop(1));
- const shop=out?null:M().shops[j],stats=shop?.[8]?.slice(0,3);
- let info='';
- if(!out&&k===2){
-  const [,base,,,unit]=shopMeasure(j);
-  const trend=stats.map((v,i)=>'<b>'+v+'%</b>').join('<i>→</i>');
-  info=`<div class="focusData"><div>${day()===5&&j===0?'Ube 紫山药饮品占比':ticketLabel(j)}</div><div class="focusNumbers">${trend}</div><small>${unit?'每周首购 100 人，7 天内又买同款':'每周抽 100 单'+base.replace('订单','')} · 模拟</small></div>`
- }else if(!out){
-  const words=day()===1?'「姐姐要多加辣。妈妈，我那份可不可以不辣？」':day()===7?(j?'「我们独立开店，酱是自己熬的。」':'「集点卡只和河畔那辆小车通用。」'):shop[6];
-  info=`<div class="focusWords"><div class="quoteGlyph">${stampIcon("chat")}</div><b>${words}</b></div>`
- }
- const text=out?'去'+shopName(k):n===1?'记下，去'+shopName(1-j):'带着线索做决定';
- const action=out?'visitSpot('+k+')':'focusClue('+k+')';
- const id=out?'walk'+k:'takeClue';
- $('play').insertAdjacentHTML('beforeend',`<section class="pDock focusDock"><header><strong>${out?f.ask:k===2?'三周小票':'听听邻桌'}</strong>${out?'':'<small>线索　'+n+'/2</small>'}</header>${info}${pGo(text,action,id)}</section>`)
-}
-function focusSpec(index){
- const f=focusCase(),v=f.versions[index],j=day(),a=orderFor(j===9?(R.homeTarget??0):f.client);
- const mix=v.mix||f.mix||M().ideal;
- const p=v.p??f.p??Math.min(4,a.limit),price=v.price??f.price??18;
- return {a,p,price,mix,part:a.part,base:v.base??a.base,method:v.method??a.method,bite:v.bite??M().style,root:mix[0],src:mix.at(-1)}
-}
-function focusCompare(i){
- const f=focusCase(),s=focusSpec(i);
- let picture=culinary(I(),s,'sgMini');
- if(f.kind==='price')picture='<span class="focusPrice">'+s.price+'<small> 币</small></span>';
- if(f.kind==='pieces')picture=trayBits({p:s.p});
- if(f.kind==='flavor')picture='<span class="focusJars">'+s.mix.map(id=>scentJar(id,id===12?'紫':null)).join('')+'</span>';
- if(f.kind==='case')picture='<span class="focusJars">'+stampIcon('receipt')+(i?stampIcon('receipt'):'')+'</span>';
- return btn(picture+'<b>'+f.opts[i]+'</b>','focusChoose('+i+')','pBottle focusPick','option'+i)
-}
-function focusBoard(){
- if(!studied())return enter(fromShop(0)?1:0);
- if(!R.setPlate)R.part=focusSpec(0).part;
- const f=focusCase(),err=R.separateHint;
- const notes=f.stops.map((k,j)=>{
-  const shop=M().shops[j],trend=k===2?'<span class="focusTrend">'+shop[8].slice(0,3).join('% → ')+'%</span>':'';
-  const text=k===2?ticketLabel(j):f.recap[j];
-  return `<div class="pSlip"><small>${stampIcon(symbols[k])} ${shopName(j)}</small><b>${text}${trend}</b></div>`
- }).join('');
- const prompt=err?'<p class="focusRetry">'+f.again+'</p>':'';
- pStage('pBench focusBoard','轮到你决定',`<div></div><section class="pNotes">${notes}</section><footer>${prompt}<h2>${f.ask}</h2><div class="pRow sgOptions" id="decision" role="group" aria-label="${f.ask}">${focusCompare(0)}${focusCompare(1)}</div></footer>`);
- if(day()===1)guideAim('decision',true)
-}
-function focusChoose(i){
- if(!focusTrip()||R.at!=='board'||!studied()||![0,1].includes(i))return;
- const j=day(),f=focusCase(),s=focusSpec(i);paperTap();
- if(j===7){
-  if(!i){R.separateHint=true;save();return focusBoard()}
-  R.solved=true;R.bins=[0,0,1,2];R.pFiled=4;R.separateHint=false
- }
- const leads=f.stops.map((k,t)=>t*3+k);
- R.links=[leads];
- R.chosen=i;R.client=s.a.i;R.part=s.part;R.finish=s.method;R.base=s.base;R.price=s.price;R.pieces=s.p;R.service=s.a.v;R.bite=s.bite;
- R.setPlate=true;R.hand=null;R.quality=0;R.season=null;
- R.memory=null;
- R.mix=s.mix.map(id=>{
-  const at=sourceFor(id),memory=recollected(id);
-  if(memory>=0&&memory<j){
-   if(!R.recalled.includes(memory))R.recalled.push(memory);
-   R.memory=memory;R.links.push([leads[s.a.i],6+memory])
+// Flying counter assistant. Share the chair's GPU context on small devices.
+let studioGPU=null,botDraw;
+function makeChicken(){
+ const cos=Math.cos,sin=Math.sin;
+ try{
+  if(!studioGPU)getRig();
+  if(!studioGPU||studioGPU.getContext().isContextLost())return null;
+  const T=THREE,sc=new T.Scene(),cam=new T.OrthographicCamera(-2.22,2.22,2.31,-2.31,.1,20);
+  cam.position.set(0,.08,7);cam.lookAt(0,0,0);
+  const mount=(p,x=0,y=0,z=0)=>{const o=new T.Group();p.add(o);o.position.set(x,y,z);return o};
+  const root=mount(sc),head=mount(root,0,.37),arms=[],eyes=[],lids=[];
+  const shell=0xfff1ca,honey=0xffaf24,ochre=0xc46722,cacao=0x422538,red=0xf03329,glaze=0x102638,teal=0x57ffed;
+  const sphere=new T.SphereGeometry(1,42,28),cache=new Map();
+  function shape(p,g,col,x,y,z,a,b,c,theta=0,lit=false){
+   const k=col+':'+lit;
+   if(!cache.has(k))cache.set(k,lit?new T.MeshBasicMaterial({color:col}):new T.MeshStandardMaterial({color:col,metalness:col===ochre?.32:.065,roughness:col===glaze?.24:.37}));
+   const o=new T.Mesh(g,cache.get(k));p.add(o);o.position.set(x,y,z);o.scale.set(a,b,c);o.rotation.z=theta;return o
   }
-  return {id,at}
- });
- R.theory=f.opts[i];go('lab')
+  const bean=(p,...args)=>shape(p,sphere,...args);
+  const tube=(p,c,x,y,z,r,h)=>shape(p,new T.CylinderGeometry(r,r,h,46),c,x,y,z,1,1,1);
+  const hull=new T.SphereGeometry(1,56,38);
+  const pos=hull.attributes.position;
+  for(let i=0;i<pos.count;i++){
+   const q=x=>Math.sign(x)*Math.pow(Math.abs(x),.78);
+   pos.setXYZ(i,q(pos.getX(i)),q(pos.getY(i)),q(pos.getZ(i)))
+  }
+  hull.computeVertexNormals();
+  const oval=(p,...args)=>shape(p,hull,...args);
+  oval(head,shell,0,0,0,1.235,.973,.925);
+  oval(head,honey,0,-.06,.31,1.184,.849,.68);
+  oval(head,cacao,0,-.065,.362,1.121,.783,.67);
+  oval(head,glaze,0,-.045,.45,1.067,.713,.634);
+  for(let i=-1;i<=1;i++){
+   bean(head,red,i*.234,1.025-.055*Math.abs(i),-.04,.178,.362-Math.abs(i)*.071,.222,-i*.54);
+  }
+  for(let side of [-1,1]){
+   const socket=mount(head,side*1.185,-.06,0);
+   bean(socket,cacao,0,0,0,.21,.394,.4);
+   bean(socket,honey,side*.065,0,.015,.196,.362,.37);
+   bean(socket,shell,side*.136,.02,.017,.162,.25,.28);
+   bean(socket,teal,side*.215,.035,.157,.083,.09,.088,0,true);
+   const eye=mount(head,side*.441,.03,1.069);
+   eyes.push(eye);
+   oval(eye,teal,0,0,0,.086,.193,.04,0,true);
+   const lid=mount(head,side*.44,-.01,1.083);lids.push(lid);
+   for(let s of [-1,1])bean(lid,teal,s*.065,0,0,.115,.038,.028,-s*.77,true);
+   for(let i=0;i<3;i++)bean(head,0xff9486,(.592+.083*i)*side,-.2,1.038-i*.015,.024,.063,.032,-.49,true);
+   const wing=mount(root,side*.659,-.751,-.004);arms.push(wing);
+   bean(wing,cacao,0,0,0,.194,.199,.189);
+   bean(wing,honey,side*.147,0,0,.195,.168,.17);
+   oval(wing,shell,side*.441,-.019,0,.391,.21,.259,-side*.055);
+   bean(wing,honey,side*.75,0,0,.123,.132,.168);
+   bean(wing,ochre,side*.583,-.142,.132,.048,.039,.049);
+   bean(root,ochre,.334*side,-1.38,0,.178,.188,.173);
+   bean(root,honey,.36*side,-1.46,.074,.234,.124,.262);
+  }
+  const bill=mount(head,0,-.202,1.08);
+  bean(bill,0xf4771e,0,-.046,0,.17,.108,.162);
+  const lip=bean(bill,honey,0,.026,.07,.212,.102,.198);
+  bean(root,shell,0,-.915,0,.756,.606,.576);
+  tube(root,cacao,0,-1.44,0,.345,.11);
+  tube(root,honey,0,-1.485,0,.32,.063);
+  tube(root,teal,0,-1.542,0,.248,.053);
+  oval(root,red,0,-.572,.002,.751,.196,.59);
+  bean(root,red,.534,-.748,.417,.279,.105,.085,-.777);
+  bean(root,0xcf2022,.474,-.81,.42,.262,.111,.09,-1.215);
+  bean(root,0xff5640,.407,-.642,.554,.141,.135,.135);
+  const brooch=mount(root,0,-1,.579);
+  bean(brooch,ochre,0,0,0,.277,.255,.091);
+  bean(brooch,honey,0,.015,.04,.235,.22,.081);
+  bean(brooch,shell,-.03,.044,.121,.102,.077,.03,.72);
+  bean(brooch,shell,.076,-.05,.116,.024,.081,.03,.87);
+  for(let i of [-1,1])bean(brooch,shell,.124+i*.021,-.087+i*.024,.11,.036,.034,.032);
+  const key=new T.DirectionalLight(0xffeed4,2.03),rim=new T.DirectionalLight(0xffc16b,3.9),fill=new T.DirectionalLight(0x6be9ff,1.18);
+  key.position.set(-3,5,4);rim.position.set(3,2,-4);fill.position.set(1,-4,2);
+  sc.add(key,rim,fill,new T.HemisphereLight(0xfff9ec,0xf9b190,1.38));
+  return (ctx,t,k,age,poke)=>{
+   const hello=k===0,smile=k===2||k===5;
+   const speak=age<2.9?Math.abs(sin(17*t)*cos(8*t)):0,blink=t%3.12>3?.084:1;
+   root.position.y=.064*sin(2.7*t);
+   root.rotation.set(-.105+.04*cos(3*t),sin(t*1.62)*.16+poke*6.283,.033*cos(t*2.4));
+   head.rotation.set(.077+.034*sin(10*t)*speak,.039*cos(4*t),(k===1?.187:0)+.04*sin(3.8*t));
+   lip.position.y=.034+speak*.08;
+   arms[0].rotation.z=hello?-.81+.32*sin(7*t):.22+.18*cos(t*3);
+   arms[1].rotation.z=k===1?-.3:(smile?.54:.08)+.18*sin(t*4);
+   for(const eye of eyes){eye.visible=!smile;eye.scale.y=blink}
+   for(const l of lids)l.visible=smile;
+   studioGPU.render(sc,cam);ctx.clearRect(0,0,690,720);ctx.drawImage(studioGPU.domElement,0,0)
+  }
+ }catch(e){return null}
 }
-function focusPlate(){
- const s=dish(),f=focusCase(),text=f.opts[R.chosen];
- const note=day()===7?'河畔学椒盐，戏院口学剪法。':day()===6&&R.chosen===0?'首尔杯贴上的 Ube，回到菲律宾了。':day()===8?'用泡菜和青柠，配越南蒜酥。':text;
- const side=day()===2?pBtn('我来炸','startCooking()','handCook'):'';
- pStage('pBench sgBench focusPlate','试做新品',pTop('重新选','openWall()')+`<section class="pShow"><h2>${s.label}</h2>${culinary(I(),s,'pFood')}<p>${note}</p></section><footer>${pGo('请 10 位客人试吃','sample()','sample')}${side}</footer>`)
-}
-function focusVote(a){
- const yes=a.vote>=7,f=focusCase(),before=R.trials.at(-2);
- const promote=before&&a.vote>before.vote?'多了 '+(a.vote-before.vote)+' 票！':'可以开摊了！';
- const note=yes?promote:(fitsBrief(clientNow(),a.spec)?oneThing(a):f.again||oneThing(a));
- $('judged').innerHTML=`<section class="pVotes sgVote"><div class="pScore"><b>${a.vote} / 10</b> 人想再吃</div><p>${note}</p>${yes?pGo(R.pieces+' 块装 · '+R.price+' 币开张','focusOpen()','sell'):pGo('再选一次','openWall()','remix')}</section>`;
- pDiner(a.lead,true)
-}
-function focusOpen(){if(!focusTrip()||!passed())return;go('plan');openCounter()}
-function focusPlan(){
- pStage('pBench sgBench','开店',`<div></div><section class="pShow"><h2>${lastTry().spec.label}</h2>${culinary(I(),lastTry().spec,'pFood')}<p>每盒 ${R.pieces} 块 · ${R.price} 币</p></section><footer>${pGo('开张！','openCounter()','open')}</footer>`)
-}
-function focusReport(){
- const a=logDays(),d=a.at(-1),x=totals(a),tokyo=day()===3,week=a.length>1;
- if((week&&tokyo)||(day()===4&&x.sold))return focusResults(a,x);
- const title=d.remaining?'还剩 '+d.remaining+' 盒':'卖光了！';
- const comment=tokyo?'过几天，谁会回来买？':focusCase().opts[R.chosen];
- const next=!x.sold?pGo('调整售价再试','leaveCourse(true);restartTrade()','retrySale'):tokyo&&!week?pGo('再卖 7 天','skipWeek()','fastWeek'):pGo('收摊盖章','claimDay()','collect');
- pStage('pBench sgBench','打烊了',`<div></div><section class="pShow"><h2>${title}</h2>${culinary(I(),lastTry().spec,'pFood')}<div class="pSlip sgTill"><small>${comment}</small><b>今天卖 ${x.sold} 盒　${x.profit>=0?'赚了 ':'亏了 '}${Math.abs(x.profit)} 币</b></div></section><footer>${next}</footer>`,'sets1')
-}
-function focusStamp(){
- const a=R.receipt,j=day();
- pStage('pBench sgBench pEnd','拿到新印章',`<div></div><section class="pShow"><div class="pSeal">✓　${labelAt(j)}　${j+1} / 10</div><h2>${a.name}</h2>${culinary(a.i,a.spec,'pFood')}<p>${j===9?'这次终于轮到自己吃了。':lessonNames[j+1]}</p></section><footer>${pGo(j===9?'揭晓结局':j===8?'回上海':'下一站 · '+labelAt(j+1),"go('after')",'stamp')}</footer>`)
-}
-function simplerEnd(){
- const dest=document.querySelector('.eventBox .actions');if(!dest)return;
- dest.innerHTML=mainButton('和陆砚一起吃','finish(2)','end2')+sub('另一种结局','otherEnds()','moreEnds')
-}
-function otherEnds(){panel('把最后一份留给谁？','<div class="tools">'+endingChoices()+sub('留给自己','finish(0)','end0')+sub('做联名菜单','finish(1)','end1')+'</div>')}
-function hideBookTools(){
- const actions=document.querySelector('.finalNote .actions');if(!actions)return;
- actions.innerHTML=mainButton('晒通关卡','openTripCard()','myPostcard')+sub('回封面','titlePage()','home')
+// Canvas twin for WebViews without hardware acceleration.
+function drawChicken(c,t,k,age,poke){
+ c.clearRect(0,0,690,720);c.save();c.translate(345,355+10*Math.sin(2.7*t));c.rotate(.05*Math.sin(t*2.75)+poke*6.283);
+ function oval(x,y,w,h,light,dark,a=0){
+  c.save();c.translate(x,y);c.rotate(a);c.scale(w,h);
+  const g=c.createRadialGradient(-.29,-.51,.12,0,0,1.2);g.addColorStop(0,light);g.addColorStop(.59,light);g.addColorStop(1,dark);
+  c.fillStyle=g;c.beginPath();c.arc(0,0,1,0,tau);c.fill();c.restore()
+ }
+ const cream='#fff6d6',orange='#ffb533',edge='#bb5b25',blue='#62ffee',ink='#282130';
+ for(let j of [-1,1]){
+  c.save();c.translate(94*j,111);c.rotate(j<0&&k===0?.72+.25*Math.sin(t*7):j*.22*Math.cos(3*t));
+  oval(j*71,0,65,33,cream,'#915441');oval(j*123,0,17,19,orange,edge);c.restore();
+  oval(53*j,211,39,30,orange,edge)
+ }
+ oval(0,137,113,94,cream,edge);oval(0,88,114,35,'#ff4d34','#8e1725');
+ oval(0,156,36,36,orange,edge);oval(0,151,15,17,cream,'#ffecb7');
+ c.rotate(k===1?-.19:.07*Math.cos(3*t));
+ for(let i=-1;i<=1;i++)oval(i*36,-211+10*Math.abs(i),29,50,'#ff5832','#a30f29',i*.53);
+ for(let j of [-1,1])oval(186*j,-40,46,65,orange,edge);
+ oval(0,-61,201,157,cream,'#c66e32');oval(0,-45,182,130,orange,edge);oval(0,-44,170,119,'#294554','#130f21');
+ for(let i of [-1,1]){
+  if(k===2||k===5)for(let s of [-1,1])oval(i*69+s*11,-57,19,6,blue,blue,s*.72);
+  else oval(70*i,-59,14,t%3.1>2.98?4:31,blue,blue);
+  for(let j=0;j<3;j++)oval((91+13*j)*i,-17,4,10,'#ffb28c','#fc7c74',.42)
+ }
+ oval(0,-15,26,18,edge,'#9b3423');oval(0,-27-(age<3?10*Math.abs(Math.sin(14*t)):0),32,16,'#ffdc60','#f78520');c.restore()
 }
 
-function focusName(s){
- const r=focusSpec(R.chosen);
- if(['root','src','method','part','base'].some(k=>r[k]!==s[k]))return null;
- if(hero(s))return M().hero;
- switch(day()){
-  case 1:return '桂花咖椰参巴拌鸡';
-  case 2:return s.method?'青柠咖椰脆翅':'青柠咖椰拌翅';
-  case 3:return '青柠焙茶鸡柳';
-  case 4:return '焙茶花生脆鸡串';
-  case 5:return '焙茶花生辣蜜桶';
-  case 9:return (s.root===12?'紫芋酸柑':'焙茶青柠')+'葱油'+(s.base===1?'鸡饭':'鸡柳')
+// The flight itself is the only required interruption. The tutorial uses
+// the real street, then hands control back to the map. Replays never save.
+const arrivalLines=[
+ ['着陆成功','小岩，你穿越了！','随身行李已送达。转椅一把，拖鞋……一只。',4.2],
+ ['语音识别异常','你说「研究炸鸡」？','信号不好，只听清后两个字。已为您转岗。',4.4],
+ ['返程任务','集齐九枚章，回上海开店','这辆餐车归你了。沿途九座城，每城研发一款新炸鸡。',5.3],
+ ['逛街取材','先逛两家店，各找一条线索','拍菜单、听邻桌、翻小票。先看哪家，你来挑。',4.9],
+ ['研发新品','对照线索，想想做给谁吃','挑风味、部位、做法和包装。可以亲手炸，也能请店员。',5.5],
+ ['通关条件','十人试吃，至少拿到七票','愿意再点就算一票。通过后开摊，卖出一份就盖章。',0]
+];
+function pilotMarkup(replay){
+ return `<section class="airShow ${replay?'airReplay':''}" id="airShow" aria-label="炸鸡系统播报">${fullArt(0)}
+ <header class="airHeader"><span><i></i> 新加坡　·　系统上线</span>${btn(replay?'返回游戏 ×':'跳过介绍 ›','quitAir()','airSkip','airSkip')}</header>
+ <div class="airStage"><div class="airDisk"></div><div class="airGlow"></div>
+ <button type="button" id="petBot" aria-label="戳一下炸鸡导航员"><canvas width="690" height="720" id="pilot"></canvas></button>
+ <div id="petReply" role="status"></div></div>
+ <section class="transmission">
+ <div class="airStrip"><b><i></i>炸鸡导航员 · 小咯</b><span id="airLabel"></span></div>
+ <div class="airLine" aria-live="polite" aria-atomic="true"><h2 id="airTitle"></h2><p id="airText"></p></div>
+ <div class="airDots" aria-hidden="true">${each(arrivalLines.length,i=>'<i><b></b></i>')}</div>
+ <div class="airActions">${btn('‹ 上句','airStep(-1)','airBack','airBack')}${btn('暂停','pauseAir()','airBack','airPause')}${btn('下一句 ›','airStep(1)','airNext','airNext')}</div>
+ </section></section>`
+}
+let radio=null;
+function arrivalShow(){
+ scene('sets1',pilotMarkup(false),'radioScene');animateRadio(false)
+}
+function replayAir(){
+ const sheet=$('sheet');
+ sheet.innerHTML=pilotMarkup(true);
+ if(!sheet.open)sheet.showModal();
+ sheet.scrollTop=0;animateRadio(true)
+}
+function quitAir(){
+ const a=radio;if(!a||!a.node.isConnected)return;
+ radio=null;
+ if(a.replay){closePanel();a.node.remove();return}
+ R.heardPilot=true;go('atlas')
+}
+function pauseAir(){
+ const a=radio;if(!a)return;
+ a.pause=!a.pause;$('airPause').textContent=a.pause?'自动播放':'暂停';
+ a.node.classList.toggle('onHold',a.pause)
+}
+function airStep(d){
+ const a=radio;if(!a||!a.node.isConnected)return;
+ const k=Math.max(0,a.k+d);if(k>=arrivalLines.length)return quitAir();
+ a.k=k;a.age=0;
+ if(!a.replay){R.idx=k;save()}
+ $('petReply').classList.remove('replyNow');
+ const [label,title,text,dur]=arrivalLines[k];
+ $('airLabel').textContent=label;$('airTitle').textContent=title;$('airText').textContent=text;
+ $('airBack').disabled=k===0;$('airPause').style.visibility=dur?'visible':'hidden';
+ $('airNext').textContent=dur?'下一句 ›':a.replay?'返回游戏':'打开地图 →';
+ a.bars.forEach((b,i)=>{b.style.transform='scaleX('+(i<k||i===k&&!dur?1:0)+')'});
+ const line=a.node.querySelector('.airLine');line.classList.remove('receiving');void line.offsetWidth;line.classList.add('receiving');
+ audioEffect(k===1?650:690,k===1?246:1240,.123,.112);
+}
+function animateRadio(replay){
+ const node=$('airShow'),cv=$('pilot'),c=cv.getContext('2d');
+ if(botDraw===undefined)botDraw=makeChicken();
+ const a=radio={node,replay,k:replay?0:Math.min(arrivalLines.length-1,R.idx||0),age:0,pause:false,bars:[...node.querySelectorAll('.airDots b')]};
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let time=0,prev=0,lastFrame=-1,pat=-8,chirp=0;
+ $('petBot').onclick=()=>{
+  pat=time;audioEffect(520,1390,.135,.15);
+  const text=$('petReply');text.textContent=['我不在菜单上！','撤回键在上海。','我的工号？零零鸡。'][chirp++%3];text.classList.add('replyNow')
+ };
+ airStep(0);
+ function motion(now){
+  if(radio!==a||!node.isConnected||replay&&!$('sheet').open)return;
+  const dt=prev?Math.min(.12,(now-prev)*.001):0;prev=now;
+  if(!document.hidden&&(replay||!$('sheet').open)){
+   time+=dt;if(!a.pause)a.age+=dt;
+   if(time-pat>1.65)$('petReply').classList.remove('replyNow');
+   if(time-lastFrame>1/(reduced?14:30)){
+    lastFrame=time;
+    const poke=clamp01((time-pat)*1.45);
+    const args=[c,reduced?0:time,a.k,a.age,reduced?0:ease01(poke)];
+    if(botDraw&&studioGPU&&!studioGPU.getContext().isContextLost()){
+     try{botDraw(...args)}catch(e){botDraw=null;drawChicken(...args)}
+    }else drawChicken(...args)
+   }
+   const dur=arrivalLines[a.k][3];
+   if(dur&&!a.pause){a.bars[a.k].style.transform='scaleX('+Math.min(1,a.age/dur)+')';if(a.age>=dur)airStep(1)}
+  }
+  requestAnimationFrame(motion)
  }
- return null
+ motion(performance.now())
 }
-// Replay the same number of days on a separate ledger. Same traffic seed,
-// recipe and inventory. Recompute costs when changing the portion.
-function focusResults(days,actual){
- const tokyo=day()===3,b=days[0].plan,alt=focusSpec(1-R.chosen);
- const other=priceBatch({...b,...(tokyo?{p:alt.p}:{price:alt.price})});
- const sim=[];for(const d of days)sim.push(playDay(other,sim,d.action,d.tips));
- const compare=totals(sim);
- const value=(plan,x,hypo)=>`<div class="profitRow"><span>${hypo?'如果':'你选'} ${tokyo?plan.p+' 块':plan.price+' 币'}</span><b>${tokyo?x.firstBack+' / '+x.first:x.sold+' 盒'}</b><b>${sign(x.profit)} 币</b></div>`;
- const small=(tokyo?b.p<other.p:b.price<other.price)?actual:compare,big=small===actual?compare:actual;
- const diff=small.profit-big.profit;
- const title=tokyo?(diff?'同价卖，'+(diff>0?'小盒':'大盒')+'多赚 '+Math.abs(diff)+' 币':'两种份量赚得一样多'):(diff?'定价 '+(diff>0?Math.min(b.price,other.price):Math.max(b.price,other.price))+' 币，多赚 '+Math.abs(diff)+' 币':'两种定价赚得一样多');
- const slip=`<div class="pSlip focusTill"><div class="profitRow"><span>${tokyo?'每盒 '+b.price+' 币':'每盒 '+b.p+' 块'}</span><span>${tokyo?'回头 / 首日':'售出'}</span><span>${tokyo?'8 天利润':'利润'}</span></div>${value(b,actual,false)}${value(other,compare,true)}<small>${tokyo?'首日买过的人，7 天内有几人又买了？':'同一天的模拟客流，只换价格。'}</small></div>`;
- pStage('pBench sgBench','打烊对比 · 模拟',`<div></div><section class="pShow"><h2>${title}</h2>${culinary(I(),lastTry().spec,'pFood')}${slip}</section><footer>${pGo('收摊盖章','claimDay()','collect')}</footer>`,'sets1')
+function pilotBtn(){return btn('重听系统介绍','replayAir()','','hearAgain')}
+function warmWorld(){
+ if(homeOpen||R.sideFilm!=null)return;
+ if(!Object.values(images)[0]?.startsWith('./a/'))return;
+ const j=day(),street=['cityeast','citysea','citylast'][Math.floor(j/4)];
+ let ids=[];
+ if(['intro','portal','briefing','atlas','returnHome'].includes(R.at))ids=[street];
+ if(['cold','atlas','briefing','street','extra'].includes(R.at))ids.push(...(j===0?['citylast']:['vShop0','vShop1']));
+ if(R.at==='street')ids.push('sets2','sets1');
+ if(['lab','fusion','taste','plan'].includes(R.at))ids.push('shop','pieces');
+ if(['result','after'].includes(R.at)&&j<9)ids.push(['cityeast','citysea','citylast'][Math.floor((j+1)/4)]);
+ for(const id of new Set(ids)){
+  if(!images[id]||warmedPlates.has(id))continue;
+  const pic=new Image();pic.decoding='async';pic.fetchPriority='low';
+  warmedPlates.set(id,pic);pic.onerror=()=>warmedPlates.delete(id);pic.src=images[id]
+ }
 }
+const warmedPlates=new Map();
+
+
+// Guidance changes what is highlighted, not what can be chosen.
+function landingSpot(j){return route[j].block}
+function landCTA(j){return ['去逛早市','去逛椰香街','去巷口看看','去逛便利店','去炭火长街','去汉江边','去彩车总站','去逛夜市','去渡口','去弄堂摆摊'][j]+'　→'}
+function onwardLabel(j){return j===9?'揭晓结局':farewell().length?'收好印章　→':j===8?'回上海　→':'去'+labelAt(j+1)+'　→'}
+const steer=(el,all=false)=>{
+ if(!el||el.disabled||el.classList.contains('glint'))return;
+ el.classList.add('glint');if(all)el.classList.add('allChoices')
+};
+function roamScene(kind){
+ if(homeOpen||R.sideFilm!=null)return;
+ if(kind==='spinScene')steer($('spinStart'));
+ if(kind==='shopShift'&&palm())steer($('rush0'));
+ if(kind.startsWith('strolling')&&palm()){
+  const dock=document.querySelector('.pDock');
+  const to=$('deduce')||$('otherDoor');
+  if(to)steer(to);
+  else if(R.room<0)steer(dock.querySelector('.target')||dock.querySelector('.pRow'),!fromShop(0)&&!fromShop(1));
+  else steer(dock.querySelector('.target'));
+  // Use the same locations and handlers as the full street for point-and-walk.
+  const len=R.room<0?2:3;
+  for(let i=0;i<len;i++){
+   const h=$('hot'+i),b=$('walk'+i);if(!h||!b)continue;
+   h.hidden=false;h.classList.add('roamSpot');
+   const label=b.querySelector('b').textContent;
+   h.setAttribute('aria-label',label);
+   h.innerHTML='<b>'+stampIcon(R.room<0?'menu':symbols[i])+'<span>'+label+'</span></b>';
+   if(b.classList.contains('target')&&!to)h.classList.add('hiSpot')
+  }
+ }
+ if(!palm()){
+  if(R.at==='board'&&readyBoard())steer($('toLab'));
+  if(R.at==='fusion'&&unlocked())steer($('adopt'));
+  if(R.at==='lab')steer($('handCook'));
+  return
+ }
+ switch(R.at){
+  case 'board':steer($('toLab'));break;
+  case 'offer':break;
+  case 'fusion':
+   if(unlocked())steer($('adopt'));else steer(document.querySelector('.pBottles'),true);
+   break;
+  case 'lab':steer(document.querySelector('.pTabs'),true);break;
+  case 'plan':steer($('open'));break;
+  case 'night':steer($('collect')||$('retrySale'));break;
+  case 'result':steer($('stamp'));break
+ }
+}
+function pageTips(){
+ const a=R.at,k=day();
+ if(a==='street')return [R.room>=0?'点菜单、邻桌或小票，记下一条。':'点招牌进店，也可以点街面走动。',k===7&&!R.solved?'两家店都去听听集点规则。':studied()?'线索够了，去对照。还想查？每家能记三条。':'两家店各找一条，就能去研发。'];
+ if(a==='board')return ['把两家店的发现放在一起，想想客人需要什么。','同店有多条线索时，点卡片就能换。'];
+ if(a==='offer')return ['选一位食客，照顾他的用餐习惯。','也可以自己摆摊，直接听试吃客的。'];
+ if(a==='hands')return [['从亮点向下划刀。','把三块鸡肉拖进粉碗。','拖进锅，指针到金色区就翻面、捞起。','按目标加料，在碗里画一圈。','做好了，端去试吃。'][R.hand?.stage||0],'操作时点「跳过烹饪」可以请店员帮忙。'];
+ if(a==='rush')return ['顾客陆续到窗口取餐。','卖完可以补炸，有剩余可以打折，也能直接打烊。'];
+ if(a==='result')return ['印章收好了。','想留住这道新品，点「带回店里」。'];
+ if(a==='fusion')return ['当地风味已经打底，点一瓶加进去。',k?'翻旧行囊，找以前遇到的味道。':'再点一次，就能把它拿掉。'];
+ if(a==='lab')return ['点部位、做法或包装，下方会换一排选项。','亲手下厨，或请店员直接送去试吃。'];
+ if(a==='taste')return ['点爱心听反馈。十人里有七人愿再点，就能开店。','没通过？换一处试试，也可以回街上找线索。'];
+ if(a==='plan')return ['用加减号改份量和价格。点「备货和卖法」调出餐。','留意要卖几盒才回本。'];
+ if(a==='night')return ['卖出一份就能收摊盖章。','想看复购，继续卖到第八天。'];
+ return ['每家店找一条线索，想想做给谁吃。','研发炸鸡，拿到七票，再开摊卖出一份。']
+}
+function tipsNow(){
+ const [first,second]=pageTips();
+ panel('小咯提示','<div class="roamTip"><p>'+first+'</p><p>'+second+'</p></div>'+pGo('知道了','closePanel()')+pBtn('重听系统介绍','replayAir()','hearAgain'))
+}
+function plateTile(key,i,pic,s){
+ if(key==='base'&&[4,6,7].includes(i))return culinary(I(),{...s,base:i},'wrapTile');
+ return `<i style="background-image:${bg(pic)}"></i>`
+}
+function dayButtons(full,sold){
+ const goOn=full?'':pBtn('再卖一天','tradeTomorrow()','tomorrow')+pBtn('卖到第 8 天','skipWeek()','fastWeek');
+ const done=R.store?pGo('本轮结账','cashDesk()','wrapCycle'):pGo(sold?'收摊盖章':'重新试卖',sold?'claimDay()':'restartTrade()',sold?'collect':'retrySale');
+ return (goOn?'<div class="pRow">'+goOn+'</div>':'')+done
+}
+function deltaHint(a){
+ const before=R.trials.at(-2);
+ if(!before)return '';
+ const diff=a.vote-before.vote;
+ return '<small class="voteChange">'+(diff?(diff>0?'多':'少')+Math.abs(diff)+'票':'票数持平')+'</small>'
+}
+function shortTaste(i){return ['参巴','焙茶','花生','咖椰','酸柑','青柠','九层塔','辣蜜','葱油','蒜酥','桂花','白胡椒','紫芋','茉莉','斑斓','椰乳','梅姜','椰糖','咸蛋黄','酸梅','咖啡','泡菜','鱼露'][i]||flavors[i]}
+function shortBase(i){return ['参巴','焙茶','花生','咖椰','酸柑','冬阴','椒盐','辣蜜','葱油','蒜酥'][i]||flavors[i]}
 
 titlePage();</script></body></html>
