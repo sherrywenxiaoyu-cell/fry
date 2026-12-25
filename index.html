@@ -2182,6 +2182,49 @@ button:disabled{opacity:.53;cursor:default}
  .chairPoster{background-position:center,center 13%}
  #app.launchScreen .launch{bottom:12%}
 }
+
+#sheet:has(.matinee){width:min(940px,95vw);max-height:92dvh;overscroll-behavior:contain}
+#sheet:has(.matinee) .panelHead{position:sticky;top:0;z-index:4;background:#251827;padding:11px 20px}
+#sheet:has(.matinee) .modalbody{padding:15px 21px}
+.matinee .epStats,.matinee .epFine{color:#fce2ba;font:14px/1.5 var(--font);margin:0 0 14px;display:flex;align-items:center;justify-content:space-between}
+.matinee .epStats b{font-size:18px;color:#ffce81}
+.matinee .epFine{font-size:13px;margin:14px 0 0}
+.matinee .laneList{grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.matinee .laneCard{grid-template-columns:30% minmax(0,1fr) 18px;gap:9px;min-height:80px;padding-right:9px}
+.matinee .shopWindow{grid-row:auto;min-height:82px}
+.matinee .shopWindow .liveWorld{width:180%;left:-40%}
+.matinee .shopWindow .streetFx{display:none}
+.matinee .epName{display:grid;gap:6px;padding:10px 0}
+.matinee .laneCard strong{font-size:16px;color:#fff1cd;line-height:1.35}
+.matinee .laneCard small{font:12px/1.35 var(--font);color:#f4bf7a;padding:0}
+.matinee .epPlay{text-align:center;color:#ffcf8b;font-size:14px}
+.matinee .watched .epPlay{color:#a7fce3;font-size:18px}
+.matinee .watched{border-color:#72ffe773}
+.matinee .laneCard:focus-visible{outline:2px solid #ffdb8b}
+@media(max-width:900px){.matinee .laneList{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){
+ #sheet:has(.matinee) .modalbody{padding:10px 12px}
+ .matinee .laneList{gap:8px}
+ .matinee .laneCard{display:block;position:relative;min-height:105px;padding:0}
+ .matinee .shopWindow{height:53px;min-height:50px;width:100%}
+ .matinee .shopWindow .liveWorld{width:100%;left:0}
+ .matinee .epName{padding:7px 6px 9px;gap:3px}
+ .matinee .laneCard strong{font-size:clamp(13px,3.8vw,16px)}
+ .matinee .laneCard small{font-size:11px}
+ .matinee .epPlay{position:absolute;right:6px;top:6px;width:24px;height:24px;border-radius:50%;background:#251824d9;line-height:24px;font-size:11px}
+ .matinee .epStats{margin-bottom:10px}
+ #app.laneChoosing #play .laneKeys button{min-width:0;font-size:13px;line-height:1.35;padding:6px 8px}
+}
+
+
+@media(max-width:560px){
+ .matinee .laneCard{min-height:95px}
+ .matinee .laneList{gap:7px}
+ .matinee .shopWindow{height:clamp(41px,5.35dvh,52px);min-height:0}
+ .matinee .epName{padding-block:6px}
+ .laneFilm .laneSlug{max-width:58vw;font-size:12px;padding:6px 9px}
+}
+@media(max-width:375px){.laneFilm .laneSlug span{display:none}}
 </style></head><body><div id="app"></div><dialog id="sheet"></dialog><audio id="theme"></audio><script>'use strict';const images={"shop":"./a/23409a80e570ea5d.webp","wing0":"./a/54e5bbf586f253aa.webp","wing1":"./a/e53c1fd326564a07.webp","wing2":"./a/26ec1867dd6959fc.webp","wing3":"./a/21cf894d1b0d03cf.webp","wing4":"./a/47a1137dafe1a6db.webp","wing5":"./a/2c8531779e5c4341.webp","wing6":"./a/16647690ba88148a.webp","wing7":"./a/e20cbc979238297a.webp","wing8":"./a/c27b4e434f2680a1.webp","wing9":"./a/1e078c19fc6ef3bf.webp","wing10":"./a/d1789869c95de3e5.webp","wing11":"./a/21f4b9452250369c.webp","wing12":"./a/7d8e8ccd95fc7800.webp","wing13":"./a/315c728f50f87d80.webp","wing14":"./a/f77aafd58a55768e.webp","ga0":"./a/3ffb9ab66cf628f7.webp","ga1":"./a/9416ddd5c1d0cbaa.webp","ga2":"./a/42c5e250572c51f7.webp","ga3":"./a/f376d3fac1b4b7b1.webp","ga4":"./a/ae41ea951f39a4d5.webp","ga5":"./a/f67ab2c68c7999b0.webp","ga6":"./a/e85f581206be26a5.webp","ga7":"./a/549729fc82885828.webp","ga8":"./a/2ec5f7bc14d3b1ab.webp","ga9":"./a/e812439678833fbc.webp","ga10":"./a/b70eb5287d896d12.webp","ga11":"./a/8c641918edd8e536.webp","ga12":"./a/48e4e7464227cb37.webp","ga13":"./a/957ddabf29dea748.webp","ga14":"./a/8c1528fe683f62d3.webp","ga15":"./a/c3750dcd8ad96bf0.webp","ga16":"./a/cad641173d1e7ea4.webp","ga17":"./a/f5f45b279babc09d.webp","ga18":"./a/194432ac02d71b32.webp","ga19":"./a/3c7d4c2d78849824.webp","ga20":"./a/c6410b6438ef1e56.webp","ga21":"./a/e43de52b117f8238.webp","ga22":"./a/af3ae25a9eaf7752.webp","ga23":"./a/871ca6a1b1408c8d.webp","ga24":"./a/f9ba0e5f923098b4.webp","gb0":"./a/60b1dcff2e907a08.webp","gb1":"./a/d62485c22acc8a91.webp","gb2":"./a/27f4ac8ede87fa4a.webp","gb3":"./a/df2e317b94e9aded.webp","gb4":"./a/ac788de02a99d855.webp","gb5":"./a/3108256b0128ed80.webp","gb6":"./a/ef2a6b4b8d50aa59.webp","gb7":"./a/9feffd891eb12a7c.webp","gb8":"./a/7c590213f7a1ec44.webp","gb9":"./a/cf7caf690d2bce17.webp","gb10":"./a/bf91e7447ae16765.webp","gb11":"./a/e82b8992323341eb.webp","gb12":"./a/e043b365d63c8690.webp","gb13":"./a/d19849138e221b19.webp","gb14":"./a/444b5ab42daaaf61.webp","gb15":"./a/fed305fa56ca7ef7.webp","gb16":"./a/605d4de47acd9197.webp","gb17":"./a/fd92838c840d375a.webp","gb18":"./a/00aaf45aead9a0e1.webp","gb19":"./a/1c013a8b9e8c4f39.webp","gb20":"./a/c2bb8051d855fa7a.webp","gb21":"./a/85b02943ff1456b6.webp","gb22":"./a/3e3f0035d7816015.webp","gb23":"./a/a8a16ff140df4dfc.webp","gb24":"./a/8196993f77a3f11b.webp","base0":"./a/967e7908b1728511.webp","base1":"./a/0369893c678676b8.webp","base2":"./a/ad15e31c8d80ec91.webp","base3":"./a/393cb7a569959f7a.webp","base4":"./a/3ac2f2422447d8ea.webp","base5":"./a/2ace5ebf310be206.webp","base6":"./a/6963b91dc54aef9f.webp","base7":"./a/cee25ed93deab244.webp","base8":"./a/1c12b6f84711c01a.webp","base9":"./a/85121b1f7ef9f2aa.webp","base10":"./a/ccdaaf04a8ebf84d.webp","sets0":"./a/9d02bd152cbf4658.webp","sets1":"./a/a763890a3100e5ba.webp","sets2":"./a/0d950b99f707f7e4.webp","sets3":"./a/acdb443ebb70f8c5.webp","lu0":"./a/6fff5bac1ad90687.webp","lu1":"./a/84799fc5b52d9ee5.webp","lu2":"./a/f0a3218b9a3fbdac.webp","lu3":"./a/fcde68c86a50a059.webp","lu4":"./a/4711df838e59052c.webp","lu5":"./a/76dba447d1a5d061.webp","lu6":"./a/9b2004231ce67c5c.webp","lu7":"./a/566465a59f61c003.webp","lu8":"./a/e4e6d61718497fa4.webp","lu9":"./a/ec36aaebfdb51dcb.webp","lu10":"./a/a2c67cd5720b6660.webp","lu11":"./a/549fbfe688e502b3.webp","sherry0":"./a/4641511a9bec47de.webp","sherry1":"./a/b5accae90c048b1e.webp","sherry2":"./a/cb31756e2a7bfbf4.webp","sherry3":"./a/066a8c439c045ffe.webp","sherry4":"./a/18fc524f64ca1816.webp","sherry5":"./a/72de8b9aa9ed2915.webp","sherry6":"./a/e7c801b887c7b558.webp","sherry7":"./a/d641babd1b6ef3a7.webp","sherry8":"./a/a15eaefbd96f401b.webp","sherry9":"./a/fbb16641636f1c1d.webp","sherry10":"./a/1d812cbfde3a10ef.webp","sherry11":"./a/ded78faadf0412b2.webp","tool0":"./a/55faf52488221cd5.webp","tool1":"./a/0ea479da6cc28f20.webp","tool2":"./a/1512121b1c1d2b88.webp","tool3":"./a/1b43047c3a70c2df.webp","tool4":"./a/27cf9aab73b2d945.webp","tool5":"./a/ea00584cb6c57320.webp","tool6":"./a/036152f13d26d6d2.webp","tool7":"./a/5fabb052b6519721.webp","tool8":"./a/bd4463236756da32.webp","raw0":"./a/fc2b3d30d2a5c7c3.webp","raw1":"./a/48d86cfefb320573.webp","raw2":"./a/4ea77c8ae9c56fd0.webp","raw3":"./a/888d1d058659f210.webp","raw4":"./a/eab69e40c60b0773.webp","raw5":"./a/c989ba40f305fec3.webp","raw6":"./a/808634143abfbbd4.webp","raw7":"./a/a3f947f3bdb13234.webp","raw8":"./a/ae273ff986062c0d.webp","raw9":"./a/fe0a7b729bc1111f.webp","raw10":"./a/7e6cbcece6bf91d7.webp","raw11":"./a/2146ae8d53bcb26b.webp","raw12":"./a/eca533dc08759313.webp","raw13":"./a/f40ad3b00018ddf1.webp","raw14":"./a/b07769daa540ce98.webp","scene":"./a/569e49f638b86867.jpg","arrive":"./a/709b12184aded1e1.jpg","cityeast":"./a/6f0dfec18333adaa.jpg","citysea":"./a/830b29165860f26e.jpg","citylast":"./a/2918c27eb8e7dbb6.jpg","vShop0":"./a/7eddf78a16bc1629.jpg","vShop1":"./a/c31f5c9a62f25939.jpg","pieces":"./a/9ddf99a2b857564a.png"};
 /*The MIT License
 
@@ -2487,7 +2530,7 @@ function titlePage(){
  scene('arrive',`<div class="chairPoster" role="img" aria-label="小岩连人带转椅冲进新加坡街市，一只小黄鸡从脚边弹了起来"></div>
  <div class="launch"><h1 aria-label="${gameName}">${emblem()}</h1>
  ${btn('<i></i>'+label+'<i></i>',exists?'continueStory()':'newStory()','playGold','start')}
- <div class="moreModes">${btn('自由经营','shopLobby()','freeMode','freeMode')+btn('首尔番外','previewEpisode()','freeMode alt','bonusFilm')}</div>
+ <div class="moreModes">${btn('自由经营','shopLobby()','freeMode','freeMode')+btn('番外篇','filmLibrary()','freeMode alt','bonusFilm')}</div>
  ${exists?'<small>'+ (R.at==='ending'?'上海 · 通关纪念册':!R.crossed?'上海 · 序章':allStamps()?'上海 · 归程':(R.at==='atlas'?labelAt(wins()):M().town)+' · '+wins()+'/10')+'</small>':''}</div>
  <nav class="coverNav">${exists?btn("回看穿越","watchIntro()","screenTest","replaySpin"):""}${btn("快速试玩","quickStart()","screenTest","tryTokyo")}${dot(muted?'mute':'vol','声音设置','sound()','audioCover')}${dot('menu','游戏菜单','titleMenu()','titleMenu')}</nav>`,'coverpage launchScreen');
 
@@ -3111,8 +3154,8 @@ function practice(j){episodeMode=true;homeOpen=false;startDay(j);R.crossed=true;
 function selectEpisode(){
  panel('单站练习',`<p>练习时提供前站的风味样品，不覆盖主线存档。</p><div class="tools">${route.map((c,j)=>btn(pad(j+1)+'　'+c.town,'practice('+j+')','','ep'+j)).join('')}</div>`)
 }
-function titleMenu(){panel('旅行背包',`<div class="tools">${btn('邀请朋友开店','openTripCard(true)','','inviteTrip')+btn('街角乌龙','lanePage()','','shortcuts')+btn('自由经营','shopLobby()')+btn('首尔番外','previewEpisode()')+btn('彩蛋试映','previewSponsor()','','sponsorClip')+btn('单站练习','selectEpisode()','','episodes')+btn('研发图鉴','journal()')+btn('结局收藏','gallery()')+btn('玩法说明','help()')+(readSave(disk)?btn('重新开始','restartAsk()','','restart'):'')}</div>${sub('回到封面','closePanel()')}`)}
-function menu(){if(R.store)return panel('自由经营 · '+M().town,`<p>${saved?'独立存档':'存档失败，请检查本地空间'}　·　第 ${R.store.cycles+1} 轮</p><div class="tools">${btn('餐车与菜单','shopLog()','','journal')+btn('玩法说明','help()')+btn(R.fastServe?'亲手出餐':'自动出餐','R.fastServe=!R.fastServe;save();menu()')+btn('回封面','titlePage()','','home')}</div>${nav('继续游戏','closePanel()','resume')}`);panel('休息一下',`<p>${episodeMode?'单站练习 · 不影响故事进度':saved?'已自动保存　·　'+wins()+' 枚印章':'浏览器未允许存档，请换支持本机存储的浏览器'}</p><div class="tools">${btn('研发图鉴','journal()','','journal')+btn('玩法说明','help()')+btn('巡游地图','mapPopup()')+btn('另存随身游戏','portableSave()','','backup',episodeMode?'disabled':'')+btn(R.fastServe?'切为亲手出餐':'切为自动出餐','R.fastServe=!R.fastServe;save();menu()')+btn('返回封面','titlePage()','','home')}</div>${nav('继续游戏','closePanel()','resume')}`)}
+function titleMenu(){panel('旅行背包',`<div class="tools">${btn('邀请朋友开店','openTripCard(true)','','inviteTrip')+btn('番外篇','filmLibrary()','','shortcuts')+btn('自由经营','shopLobby()')+btn('单站练习','selectEpisode()','','episodes')+btn('研发图鉴','journal()')+btn('结局收藏','gallery()')+btn('玩法说明','help()')+(readSave(disk)?btn('重新开始','restartAsk()','','restart'):'')}</div>${sub('回到封面','closePanel()')}`)}
+function menu(){if(R.sideFilm!=null)return panel('番外篇','<div class="tools">'+btn('继续看','closePanel()')+btn('重看这篇','playMatinee(R.sideFilm)')+btn('选其他番外','returnToFilms()')+btn('返回封面','titlePage()')+'</div>');if(R.store)return panel('自由经营 · '+M().town,`<p>${saved?'独立存档':'存档失败，请检查本地空间'}　·　第 ${R.store.cycles+1} 轮</p><div class="tools">${btn('餐车与菜单','shopLog()','','journal')+btn('玩法说明','help()')+btn(R.fastServe?'亲手出餐':'自动出餐','R.fastServe=!R.fastServe;save();menu()')+btn('回封面','titlePage()','','home')}</div>${nav('继续游戏','closePanel()','resume')}`);panel('休息一下',`<p>${episodeMode?'单站练习 · 不影响故事进度':saved?'已自动保存　·　'+wins()+' 枚印章':'浏览器未允许存档，请换支持本机存储的浏览器'}</p><div class="tools">${btn('研发图鉴','journal()','','journal')+btn('玩法说明','help()')+btn('巡游地图','mapPopup()')+btn('另存随身游戏','portableSave()','','backup',episodeMode?'disabled':'')+btn(R.fastServe?'切为亲手出餐':'切为自动出餐','R.fastServe=!R.fastServe;save();menu()')+btn('返回封面','titlePage()','','home')}</div>${nav('继续游戏','closePanel()','resume')}`)}
 function help(){panel('开摊小抄',`<p>故事模式集齐十枚章。每站有两张委托，先去打听，也能直接送一家。想走轻松路线就选自己摆摊。</p><p>听邻桌选口味，调查委托线索能借部位和做法。推理墙连两店的 ✦ 或连上旧手记并用那份食材，开摊时核对预订单。定价、份量、卖法都影响下单。</p><p>打烊时拆开餐盒，试着只改一样。确认重开才替换这一站的流水。自由经营按城市单独存档，每轮最多 8 天。轮末能续卖或研发新品，点右上角轮次可改店名、翻旧菜单。<br>金色 ✦ 标出有趣的店。在店里收下一条线索，就可能撞见乌龙。可跳过，在「找线索」重看。调味台和装盘页能试做街边灵感，试吃时点「单项盲测」换个做法。<br>点「找线索」可以直接去调查。发亮的招牌是建议路线。也可以点街道、店门或下方招牌走动。方向键或 WASD 移动，靠近后按 E。进店能拍菜单、听邻桌、看出餐和小票。点另一家店名可直接换店。</p><p>两家店各记 1 条就能试做。连线选填。手调时点调料瓶加量，满三格再点归零。试吃可点每位头像看第一口到第三口。点左右两张卡对照，或把旧手记钉到墙上。点右上角喇叭可以分别调节音乐、人声和操作音。台北要核对同名门店。其他九站都有街区小游戏，做完可去送样。装盘时点「试用」可带入打样做法。</p><p>拖动瓶子、配菜和鸡肉，或直接点选。想找沿途收过的东西，可以自己翻旧手记。设计第一口，押几票试试看。手工烹饪有奖励，赶时间可以交给店员。试吃不足七票时，可以回街上进店回访，或在盲测台只换一样东西，看谁愿意改票。</p><p>开店前可以定块数、卖价、包装和备货。打烊后可以自己调下一天，或按今天的计划快进到第 8 天。第 1 天买过的人，接下来 7 天又付过钱才算首批回购。每站可在卖出后提早收摊。</p><p>菜单里的「另存随身游戏」会下载一份带有当前进度的离线游戏，换电脑打开它即可接着玩。</p><p>每站以 18 币试吃，十人里至少七人愿按原价再买，且营业卖出一份才盖章。集九枚回上海，汇合九站经验做最后一道招牌。经营数据、店铺与对话均为模拟。</p>${nav('收好','closePanel()')}`)}
 const endNames=['深夜的第一盏灯','十城联名菜单','两个人的第十一单','金牌研发搭档','街角的人气王','全程独家赞助商','利润高手','跨国融合料理大师'];
 function gallery(){panel('八张结局照片',endNames.map((x,j)=>`<div class="record"><b>${shelf().includes(j)?'✓ '+x:'◇ 未解锁'}</b>　${['今晚自己收摊','把手记做成菜单','和陆砚一起吃','和陆砚吃饭，至少三站亲手做完全套','余额非负，联名菜单累计售出 105 份','上海收摊欠账，揭晓神秘赞助商','盈利达到 500 币，选扩店','至少三站融合两种外来风味，选写食谱'][j]}</div>`).join('')+sub('返回','closePanel()'))}
@@ -3122,7 +3165,7 @@ function place(){
  if(['intro','portal'].includes(a))return ['上海　·　23:47','家中'];
  if(a==='atlas')return ['GAOYAN　／　旅行手记','亚洲炸鸡巡游图'];
  if(a==='sponsor')return ['上海　·　特别鸣谢','神秘来宾'];if(a==='ending'||a==='last')return ['上海　·　收摊之后','第十一单'];
- return [(R.store?'自由经营':episodeMode?'练习':pad(day()+1)+' / 10')+'　'+c.town,(a==='street'&&R.room>=0?c.shops[R.room][0]+'　'+(day()===caseDay?'取材改编':''):({offer:'样品送哪家',corner:laneHere()?.title,extra:day()===5?'当红炸子鸡':'九味初稿',street:c.block,board:'推理墙',fusion:'调味台',lab:'新品试作',hands:'手作厨房',taste:'试吃现场',plan:'开摊计划',outlet:'出餐窗口',rush:'营业中',night:'打烊手账',result:'收摊账本',split:'第一佳 · 核对门店',detour:'街区奇遇'})[a]||c.episode)]
+ return [(R.store?'自由经营':R.sideFilm!=null?'番外篇':episodeMode?'练习':pad(day()+1)+' / 10')+'　'+c.town,(a==='street'&&R.room>=0?c.shops[R.room][0]+'　'+(day()===caseDay?'取材改编':''):({offer:'样品送哪家',corner:laneHere()?.title,extra:day()===5?'当红炸子鸡':'九味初稿',street:c.block,board:'推理墙',fusion:'调味台',lab:'新品试作',hands:'手作厨房',taste:'试吃现场',plan:'开摊计划',outlet:'出餐窗口',rush:'营业中',night:'打烊手账',result:'收摊账本',split:'第一佳 · 核对门店',detour:'街区奇遇'})[a]||c.episode)]
 }
 function go(a){
  if(a==='cold'&&[5,9].includes(day())&&!R.store){a='extra';R.filmIdx=0}
@@ -5018,7 +5061,7 @@ function miniPoster(kind){
 }
 function previewEpisode(){practice(5);R.previewComedy=true;R.filmIdx=0;go('extra')}
 function leaveEpisode(){
- if(R.previewComedy)return titlePage();
+ if(R.previewComedy)return returnToFilms();
  if(day()===5){R.metStar=true;R.autograph=R.filmIdx>=33;R.filmIdx=0;go('detour')}
  else{R.homeTarget??=0;R.filmIdx=0;go('detour')}
 }
@@ -5026,7 +5069,7 @@ function filmTurn(choose){
  const home=day()===9,f=home?homeFilm:cameoMovie(),k=R.filmIdx||0;
  if(f[k][3]&&choose==null)return;
  if(choose!=null){if(home)R.homeTarget=choose;else if(f[k][2]==='prop')R.prop=choose;else R.question=choose;paperTap()}
- if(k===f.length-1)return leaveEpisode();
+ if(k===f.length-1){if(R.sideFilm!=null)rollCredits();return leaveEpisode()}
  R.filmIdx=k+1;save();render()
 }
 function premiere(){
@@ -5037,8 +5080,8 @@ function premiere(){
  const subtitle=home?'弄堂试吃会':k<4?'第一幕　汉江排队王':k<13?'第二幕　唯粉还是团粉':k<28?'第三幕　十五秒签售':'尾声　两袋外卖';
  scene('sets1',fullArt(day())+`<div class="concert ${spotlight?'lit':''} ${prop}"><div class="beams"></div>${miniPoster(prop)}${act}<div class="sparkRain">${each(23,i=>'<i style="--i:'+i+';left:'+(i*47%101)+'%"></i>')}</div></div>
  <div class="actName">${subtitle}</div>
- ${btn(R.previewComedy?'退出番外':'▶▶ 跳过这段','leaveEpisode()','skipLine','skip')}
- <button class="say" id="next" onclick="filmTurn()">${bubble(whoName,line)}<span class="more">${choices?'选一个 ↓':k===film.length-1?(home?'重新开火':R.previewComedy?'回到封面':'去核对订单'):'继续　◆'}</span></button>
+ ${btn(R.previewComedy?'返回番外篇':'▶▶ 跳过这段','leaveEpisode()','skipLine','skip')}
+ <button class="say" id="next" onclick="filmTurn()">${bubble(whoName,line)}<span class="more">${choices?'选一个 ↓':k===film.length-1?(R.previewComedy?'返回番外篇':home?'重新开火':'去核对订单'):'继续　◆'}</span></button>
  ${choices?'<div class="epChoice">'+choices.map((c,i)=>btn(c,'filmTurn('+i+')','cta','option'+i)).join('')+'</div>':''}`,'cinema extraScene'+(choices?' hasChoice':''));
  if(!extra)actCharacter(document.querySelector('.speakCel'),['impact','flour','freeze'].includes(prop)?'challenge':k%3?'scene':'raise',line);
  else{const el=document.querySelector('.showGuest');frameLoop(el,t=>{if(t>1000){changeFace(el,star&&[16,25,34].includes(k)?3:k===13?4:0);return false}changeFace(el,[0,0,3,0,3,0,0][Math.floor(t/155)])})}
@@ -5766,7 +5809,7 @@ function backJoke(){
  return '没事阿姨，我也能静音。还可以帮她做会议纪要。'
 }
 
-const laneHere=()=>lanes[day()];
+const laneHere=()=>lanes[day()]||(R.sideFilm!=null?revisitShorts[day()]:null);
 function laneOpen(){return !!laneHere()&&!R.alley&&!R.passedLane&&!R.stamp&&!logDays().length&&!R.store}
 function tryScene(n){
  if(!laneOpen()||laneHere().room!==Math.floor(n/3))return false;
@@ -5818,16 +5861,18 @@ function catchBeat(c){
 function cornerPlay(){
  const t=laneHere(),c=R.corner,d=day();if(!t||!c)return go('street');
  const story=t.script(c.branch||0),finish=c.k>=story.length;
+ const cinema=R.sideFilm!=null;
+ if(finish&&cinema)rollCredits();
  const [speaker,line,prop,beat]=finish?[0,t.memo,'note','finish']:(d===4&&catchBeat(c)||story[c.k]);
  const name=['小岩','陆砚',t.guest][speaker],actors=['sherry','lu'];
  const label=speaker===0?'left':speaker===1?'right':'both';
  const who=finish?'小岩的手记':name;
  const pair=actors.map((k,i)=>'<div class="laneCast '+(i?'onR':'onL')+(i===speaker?' talking':'')+'">'+actorSlot(k,'laneActor')+'</div>').join('');
  const picking=beat==='ask'||beat==='catch'||finish&&!c.replay;
- const keys=beat==='ask'?t.choices.map((w,i)=>btn(w,'advanceCorner('+i+')','cta','reply'+i)).join(''):beat==='catch'?btn('咬一口！','advanceCorner(2)','cta','snapBite'):finish&&!c.replay?
+ const keys=finish&&cinema?sideFilmActions():beat==='ask'?t.choices.map((w,i)=>btn(w,'advanceCorner('+i+')','cta','reply'+i)).join(''):beat==='catch'?btn('咬一口！','advanceCorner(2)','cta','snapBite'):finish&&!c.replay?
  [d*2,d*2+1].map((id,i)=>btn('试试'+sparkData(id).short,'endScene('+id+')','cta','planSpark'+i)).join('')+sub('只记下，先逛逛','endScene(0)','takeNote'):'';
- const s=finish?c.replay?'继续逛街':'想先试哪种？随时能改':beat==='ask'?'轮到你了':beat==='catch'?'盯住虾片':'继续　◆';
- const sticker=finish?t.token:c.k===0?'✓ '+names[c.n%3]+'已收好':stampWord(d,c.k,prop);
+ const s=finish&&cinema?'看完啦':finish?c.replay?'继续逛街':'想先试哪种？随时能改':beat==='ask'?'轮到你了':beat==='catch'?'盯住虾片':'继续　◆';
+ const sticker=finish?t.token:cinema&&c.k===0?'':c.k===0?'✓ '+names[c.n%3]+'已收好':stampWord(d,c.k,prop);
  const sceneTitle=shopName(Math.floor(c.n/3));
  scene('sets1',fullArt(d,t.room)+`<div class="laneCamera ${label} ${beat==='hit'?'whoops':''} ${finish?'lastBeat':''}">
    ${pair}
@@ -5835,22 +5880,15 @@ function cornerPlay(){
    ${beat==='hit'?'<div class="shockStreak"></div>':''}
   </div>
   <div class="laneSlug"><span>${sceneTitle}</span>　${finish?"灵感":pad(c.k+1)+" / "+story.length}</div>
-  ${btn(finish?'回街上':'▶▶ 跳过这段',finish?'endScene(0)':'endScene()','skipLine','skip')}
-  <button class="say" id="next" onclick="advanceCorner()" ${picking?'aria-disabled="true"':''}>${bubble(who,c.k===0?clueOpener(d,c.n,line):line)}<span class="more">${s}</span></button>
+  ${btn(cinema?'返回番外篇':finish?'回街上':'▶▶ 跳过这段',cinema?'returnToFilms()':finish?'endScene(0)':'endScene()','skipLine','skip')}
+  <button class="say" id="next" onclick="advanceCorner()" ${picking?'aria-disabled="true"':''}>${bubble(who,!cinema&&c.k===0?clueOpener(d,c.n,line):line)}<span class="more">${s}</span></button>
   ${picking?'<div class="laneKeys">'+keys+'</div>':''}`,'cinema laneFilm'+(picking?' laneChoosing':''));
- document.querySelectorAll('.laneActor').forEach((el,i)=>actCharacter(el,i!==speaker?beat==='hit'?'wait':'poster':beat==='hit'?'challenge':beat==='ask'?'raise':finish?'give':c.k===0?'turn':'scene',c.k===0?clueOpener(d,c.n,line):line));
+ document.querySelectorAll('.laneActor').forEach((el,i)=>actCharacter(el,i!==speaker?beat==='hit'?'wait':'poster':beat==='hit'?'challenge':beat==='ask'?'raise':finish?'give':c.k===0?'turn':'scene',!cinema&&c.k===0?clueOpener(d,c.n,line):line));
  if(beat==='hit'){audioEffect(570,79,.29,.26);voiceCue('eh',.58,1.04)}
  else if(beat==='ha')voiceCue('laugh',.54);
  else if(beat==='ouch')audioEffect(310,85,.22,.15);
  else if(prop==='clang'||prop==='coin')ping(1);
  else if(prop==='cut'||finish)paperTap();
-}
-function lanePage(){
- const cards=Object.keys(lanes).map(Number).map(j=>{
- const a=lanes[j],done=R.archive[j]?.alley||day()===j&&R.alley;
- return btn('<div class="shopWindow">'+artwork(j,a.room)+'</div><strong>'+route[j].town+' · '+(done?'✓ ':'')+a.title+'</strong><small>'+a.hint+'　›</small>','dropIn('+j+')','laneCard','shortcut'+j)
- }).join('');
- panel('街角乌龙',`<p>选一站进店，拍张菜单、听一句邻桌，或记下出餐小票。每次练习都能换个接法，也可以接着研发。不会覆盖主线。</p><div class="laneList">${cards}</div>`)
 }
 function dropIn(j){
  if(!lanes[j])return;
@@ -6060,7 +6098,7 @@ function finishExtra(g,id,r,x,y,method){
  }
  g.restore()
 }
-const propOf=[,, 'umbrella','egg','swing',null,'jeep','shear','phin','pc'];
+const propOf=['tissue','sambal', 'umbrella','egg','swing',null,'jeep','shear','phin','pc'];
 function stampWord(j,k,p){
  return ({rain:'防水 100%',float:'水，一滴没漏。',menu:'最后 1 份',spoon:'儿童专用',jeep:k===7?'原来是车钱':'下一站',coin:k>7?'净负债　1 只翅':'融资中',cut:'咔嚓！',clang:'叮 × 18',drip:'慢慢滴',pc:'正在开会',crumb:'咔嚓！'})[p]||''
 }
@@ -6085,6 +6123,9 @@ function scrapArt(p,d){
  const food=`<g transform="translate(8 31) scale(.91)">${wing}</g>`;
  let s;
  switch(p){
+ case 'tissue':s=group(box(18,72,188,104,'#318c81',22)+box(18,65,188,95,'#68cfc1',22)+oval(109,91,52,13,'#2a635d')+path('M78 95L44 35Q76 12 108 41L150 20L144 91Q108 103 78 95','#fffbea',4,'#f0dcbd')+say(112,139,'留 座',26,milk),'waver');break;
+ case 'wrap':s=group(wing+path('M20 120L202 98L169 190L56 195Z','#39836e',4,'#316251')+say(113,167,'趁热吃',23,milk),'bobWing');break;
+ case 'sambal':s=each(3,i=>{const x=[60,158,109][i],y=[80,80,150][i];return group(oval(x,y,49,35,'#e5b783')+oval(x,y-7,49,34,milk)+oval(x,y-9,40,25,'#b32c16')+each(9,a=>disk(x+Math.sin(a*3.55)*29,y-8+Math.cos(a*2.8)*13,3,gold)),i===2?'waver':'bobWing')});break;
  case 'rain':case 'umbrella':s=each(11,i=>`<path class="rainCut" style="animation-delay:-${i*.17}s" d="M${i*20+5} ${i*17%120}l-7 18" stroke="#c5f3ff" stroke-width="4"/>`)+group(umbrella,'waver');break;
  case 'float':case 'box':s=box(10,90,202,83,'#fff9de',17)+group(wing,'bobWing')+path('M14 132Q68 114 114 133T209 132L199 183H25Z','#85cfebed',4,'#fff4da')+each(9,i=>disk(28+i*29%164,145+i*7%26,3,'white'));break;
  case 'spice':s=box(50,23,120,167,milk)+box(56,30,108,153,rose)+say(110,80,'ต้มยำ',31,milk)+say(110,125,'冬阴功',25,milk)+say(110,155,'乾',18);break;
@@ -6457,11 +6498,11 @@ function takeBow(answer){
  if(R.at!=='sponsor')return;
  if(R.idx===9&&answer==null)return;
  if(answer!=null)R.banter=answer;
- if(R.idx===sponsorText().length-1)return finishSponsor();
+ if(R.idx===sponsorText().length-1){if(R.sideFilm!=null)rollCredits();return finishSponsor()}
  R.idx++;save();render()
 }
 function finishSponsor(){
- if(R.clip)return titlePage();
+ if(R.clip)return returnToFilms();
  if(!allStamps()||balance()>=0)return;
  R.end=5;storeEnd(5);go('ending')
 }
@@ -6473,8 +6514,8 @@ function sponsorScene(){
  scene('sets1',fullArt(9,-1,true)+(who===2?'':actorSlot(key,'speakCel'))+(receipt?bill:'')+
  (k===14?'<div class="payCard">叮！　收到一份炸鸡钱<small>陆砚　·　转账备注 ＊＊＊＊</small></div>':'')+
  `<div class="actName">${R.clip?'彩蛋试映　·　示例账本':'上海　／　收摊之后'}</div>
- ${btn(R.clip?'退出试映':'▶▶ 跳到结尾','finishSponsor()','skipLine','skip')}
- <button class="say" id="next" onclick="takeBow()" ${choice?'disabled':''}>${bubble(['小岩','陆砚','上海 · 夜'][who],words)}<span class="more">${k===6?'翻开账本':choice?'小岩决定……':k===15?R.clip?'回到封面':'收下结局':'继续'}　◆</span></button>
+ ${btn(R.clip?'返回番外篇':'▶▶ 跳到结尾','finishSponsor()','skipLine','skip')}
+ <button class="say" id="next" onclick="takeBow()" ${choice?'disabled':''}>${bubble(['小岩','陆砚','上海 · 夜'][who],words)}<span class="more">${k===6?'翻开账本':choice?'小岩决定……':k===15?R.clip?'返回番外篇':'收下结局':'继续'}　◆</span></button>
  ${choice?'<div class="epChoice">'+btn('我能撤资吗？','takeBow(0)','cta','option0')+btn('我要冠名！','takeBow(1)','cta','option1')+'</div>':''}`,'cinema curtain'+(k===7?' revealHit':''));
  const a=document.querySelector('.speakCel');if(a)actCharacter(a,k===7?'give':k%2?'turn':'scene',words);
  if(k===6)paperTap();if(k===7){audioEffect(470,77,.29,.22);voiceCue('eh',.61)}if(k===11)voiceCue('laugh',.48);if(k===14)ping();
@@ -6482,7 +6523,7 @@ function sponsorScene(){
 function quickStart(){
  panel('今天想先去哪儿？',`<div class="shortTrips">
  ${[[4,'雅加达','只送一份样品，哪家肯接？'],[6,'马尼拉','紫芋鸡翅亏了，救得回来吗？'],[3,'东京','小盒装涨价，谁还会再买？'],[7,'台北','两家第一佳，同名的小票怎么分？']].map(([j,c,t])=>btn('<b>'+c+'</b><small>'+t+'</small>',j===6?'rescueDemo()':'practice('+j+')','tripButton','jump'+j)).join('')}
- </div><p>单站试玩，不覆盖冒险存档。想完整体验请选择封面的「故事模式」。</p><div class="actions">${sub('十站任选','selectEpisode()','allChapters')+sub('彩蛋试映','previewSponsor()','sneak')+sub('返回','closePanel()')}</div>`)
+ </div><p>单站试玩，不覆盖冒险存档。想完整体验请选择封面的「故事模式」。</p><div class="actions">${sub('十站任选','selectEpisode()','allChapters')+sub('番外篇','filmLibrary()','sneak')+sub('返回','closePanel()')}</div>`)
 }
 function rescueDemo(){
  episodeMode=true;homeOpen=false;startDay(6);
@@ -8913,5 +8954,89 @@ async function copyTripLink(withCaption=false){
  }
  $('cardHint').textContent=withCaption?'战帖和游戏链接已复制，去微信粘贴吧。':'游戏链接已复制，去微信粘贴吧。'
 }
+
+// These two return visits take place after the pair have met. No new main-story gates.
+const revisitShorts={
+ 0:{room:0,title:'纸巾也要点单吗',token:'一包面纸',hint:'熟食中心，四位贵宾已入座',guest:'阿姐',choices:['先招呼客人','先占个座'],memo:'早餐试作只包住饭团下半截，让人一只手拿着吃。下一轮数数，等车的人还要几张纸巾？',script:c=>[
+ [0,'陆砚！上回我从天上掉进这条街，这回我连早餐摊的位子都订好了。','tissue'],
+ [1,'你订了四个位子？','tissue'],
+ [0,'准确地讲，是四位顾客已经到了。每个座位上都有一包纸巾。','tissue'],
+ [1,'那你打算……','tissue','ask'],
+ [0,c?'我也占一个。糟糕，没纸巾了。陆砚，借我一样你肯定会回来拿的东西。':'早上好！原味、黑椒、加辣……这位清风先生，您是第一次来吧？','tissue'],
+ [1,c?'小岩，把我放下来。':'你给每包纸巾都倒了杯水？','tissue','ouch'],
+ [2,'哎哟，纸巾是人家放在这里占位的啦。刚去买咖啡，一会儿就回来。','tissue','hit'],
+ [0,c?'我知道。我正在放一包一米八的。':'不好意思。我刚才还问它们有没有忌口。','tissue','ha'],
+ [2,'我只剩一只手。帮我拿着咖啡，我好把这份饭团剥开。','wrap'],
+ [0,'别拆完，沿这条线撕一下。上半截露出来，手捏下面。这样。','wrap'],
+ [2,'好耶！那我的纸巾就不用拆了。小妹，再包一个给我。','wrap'],
+ [1,'你刚才听清了？那是这桌第一位回头客。','tissue'],
+ [0,'听清了。是清风先生的家属。','tissue','ha']
+ ]},
+ 1:{room:1,title:'一份不辣，三份辣',token:'三小碟参巴',hint:'吉隆坡的客人把辣酱退回来了',guest:'常客',choices:['把辣酱收走','把辣酱分开'],memo:'酱分开放，同一桶就能照顾三种吃法。下次只改蘸碟的数量，看看多人桌会不会再点一桶。',script:c=>[
+ [0,'重回吉隆坡的第一单。三位，一桶鸡，不要辣。好记。','wrap'],
+ [2,'等一下，加三份参巴。','sambal'],
+ [0,'陆砚，我的耳朵好像还在新加坡。你帮我确认一下。','sambal'],
+ [1,'客人说，不要辣。还说，参巴不要少。','sambal'],
+ [2,'咦？你怎么把酱全浇上去了？','sambal','ask'],
+ [0,c?'懂了！三碟分开放。第一碟微辣，第二碟中辣，第三碟……':'对不起！这桶我自己吃，马上给您换一桶不辣的。','sambal'],
+ [2,c?'三碟一样辣。':'好的。还有，我的参巴呢？','sambal','hit'],
+ [0,'我想给这张单子请个翻译。','sambal'],
+ [2,'我喜欢先咬一口脆的，我妹妹喜欢蘸一点，那个穿蓝衣服的……','sambal'],
+ [1,'他在用炸鸡给参巴当勺子。','sambal','ha'],
+ [2,'上次我们三个共用一碟。等我把鸡吹凉，碟子已经洗干净了。','sambal'],
+ [0,'所以「不要辣」是跟鸡说的，「三份辣」是跟人说的。明白了！','sambal'],
+ [2,'小妹，再来一桶。这回要四份。','sambal'],
+ [0,'又来了一位？','sambal'],
+ [2,'没有。我看你俩站这儿半天了，筷子一直在我碟子上空盘旋。','sambal','ha']
+ ]}
+};
+const extraIndexKey=disk+'.sidefilms',extraSeen=()=>readSave(extraIndexKey,[]);
+let matineeScroll=0;
+function rollCredits(){
+ if(R?.sideFilm==null)return;
+ write(extraIndexKey,[...new Set([...extraSeen(),R.sideFilm])])
+}
+function returnToFilms(){
+ if(R?.sideFilm==null)return titlePage();
+ const no=R.sideFilm;
+ titlePage();filmLibrary(no)
+}
+function filmLibrary(focus=null){
+ const done=extraSeen(),posters=route.map((city,j)=>{
+  const film=j===5?{title:'当红炸子鸡'}:lanes[j]||revisitShorts[j];
+  return [j,region(j),film.title,j]
+ });
+ posters.push([9,'上海 · 试吃会','九味初稿',10],[9,'上海 · 结局彩蛋','神秘赞助商',11]);
+ if(focus==null)matineeScroll=0;
+ const cards=posters.map(([j,place,name,key])=>btn(
+  '<div class="shopWindow">'+artwork(j,key===10?0:key===11?1:-1,key===11)+'</div><span class="epName"><small>'+place+'</small><strong>'+name+'</strong></span><span class="epPlay">'+(done.includes(key)?'✓':'▶')+'</span>',
+  'playMatinee('+key+')','laneCard'+(done.includes(key)?' watched':''),'short'+key)).join('');
+ panel('番外篇','<div class="matinee"><div class="epStats"><b>十城放映室</b><span>看完 '+done.length+' / '+posters.length+' 篇</span></div><div class="laneList">'+cards+'</div><div class="epFine">任选一篇，直接开演。选择不影响主线，也不会提前解锁结局。</div></div>');
+ if(focus!=null){
+  $('sheet').scrollTop=matineeScroll;
+  $('short'+focus)?.focus({preventScroll:true});
+  $('short'+focus)?.scrollIntoView({block:'nearest'})
+ }
+}
+function playMatinee(id){
+ matineeScroll=$('sheet').scrollTop;
+ const j=Math.min(id,9);
+ if(id<0||id>11||!Number.isInteger(id))return;
+ const history=j===9?readSave(disk)?.archive?.slice(0,9)||[]:[];
+ homeOpen=false;episodeMode=true;previewing=false;startDay(j,history);
+ R.crossed=true;R.sideFilm=id;R.homeTarget=0;
+ if(id===11){R.clip=true;go('sponsor');return}
+ if(id===5||id===10){R.previewComedy=true;R.filmIdx=0;go('extra');return}
+ const l=laneHere();R.room=l.room;R.corner={n:l.room*3,k:0};go('corner')
+}
+function sideFilmActions(){
+ return mainButton('返回番外篇','returnToFilms()','filmsBack')+sub('换个选法','playMatinee(R.sideFilm)','filmRetry')+sub('去店里逛逛','visitAfterFilm()','visitFilm')
+}
+function visitAfterFilm(){
+ const j=day(),r=laneHere().room;
+ if(j<2){startDay(j);R.crossed=true;R.visitOnly=true;enter(r);return}
+ dropIn(j)
+}
+
 
 titlePage();</script></body></html>
